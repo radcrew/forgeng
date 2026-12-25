@@ -29,6 +29,7 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
     title: "Forgeng",
     links: [
       { label: "About", href: "/about" },
+      { label: "RadCrew team", href: "https://radcrew.org" },
       { label: "Contact", href: "/contact" },
       { label: "FAQ", href: "/faq" },
     ],

@@ -2,8 +2,9 @@
 export { Hero } from "./hero";
 export { Problem } from "./problem";
 export { Journey } from "./journey";
+export { Team } from "./team";
+export { Projects } from "./projects";
 export { Achievements } from "./achievements";
 export { TopStudents } from "./top-students";
-export { People } from "./people";
 export { Help } from "./help";
 export { TopQuestions } from "./top-questions";

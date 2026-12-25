@@ -39,8 +39,8 @@ export function Footer() {
               <span className="u-display text-xl text-paper">Forgeng</span>
             </Link>
             <p className="mt-5 max-w-xs leading-relaxed text-white/60">
-              We pay talented graduates to become software engineers. No fees and no experience
-              needed.
+              A fully funded, remote apprenticeship for graduates with potential. Run by the
+              RadCrew engineering team.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}

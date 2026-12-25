@@ -13,7 +13,7 @@ const Page = () => (
     eyebrow="About us"
     title={
       <>
-        Why we <Accent>pay</Accent> people to learn.
+        Why we <Accent>fund</Accent> people to learn.
       </>
     }
     intro="Talent is everywhere, but the chance to learn is not. We give that chance to graduates who are ready to work for it."

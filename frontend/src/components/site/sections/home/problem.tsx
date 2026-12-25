@@ -18,7 +18,7 @@ export function Problem() {
               Talent is everywhere. <Accent>Chances are not.</Accent>
             </>
           }
-          intro="Many graduates have the drive to become great engineers. What they do not have is money, experience, or a way in."
+          intro="Many graduates have the drive to become great engineers. What they lack is funding, experience, or a way in."
         />
 
         <ol className="mt-14 grid gap-5 md:grid-cols-3">
@@ -37,8 +37,8 @@ export function Problem() {
         </ol>
 
         <p className="u-display mt-16 max-w-4xl text-3xl leading-tight text-paper sm:text-4xl lg:text-5xl">
-          So we remove all three. We <span className="text-forge">pay you</span> while you learn, we
-          give you real work, and we put it on your record.
+          Forgeng removes all three. We <span className="text-forge">fund your training</span>, give
+          you real work, and help you build a track record that employers trust.
         </p>
       </Container>
     </Section>

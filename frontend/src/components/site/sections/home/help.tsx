@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, GraduationCap, HandCoins, MessagesSquare } from "lucide-react";
 
-import { Accent, Container, Section, SectionHeading } from "@components/site/ui";
-import { HELP_WAYS, SUPPORT_LINK } from "@constants/site";
+import { Accent, Container, LogoStrip, SampleNote, Section, SectionHeading } from "@components/site/ui";
+import { HELP_WAYS, SUPPORT_LINK, SUPPORTERS } from "@constants/site";
 
 // One tint and icon per way, written out in full so Tailwind can see them.
 const LOOKS = [
@@ -25,7 +25,7 @@ export function Help() {
               Help forge the next <Accent>engineer.</Accent>
             </>
           }
-          intro="Students never pay. People like you make that possible, with money, time, or a first job."
+          intro="Students never pay tuition. Supporters make that possible, with funding, time, or a first role."
         />
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -51,6 +51,13 @@ export function Help() {
             );
           })}
         </ul>
+
+        <div className="mt-20 border-t border-line pt-12">
+          <LogoStrip label="Backed by supporters and partners" items={SUPPORTERS} />
+          <div className="mt-6 text-center">
+            <SampleNote>Sample names</SampleNote>
+          </div>
+        </div>
       </Container>
     </Section>
   );

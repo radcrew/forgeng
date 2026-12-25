@@ -1,4 +1,5 @@
 export { Badge } from "./badge";
+export { BrowserFrame } from "./browser-frame";
 export { ButtonLink, buttonStyles } from "./button";
 export { Card } from "./card";
 export { CardScroller } from "./card-scroller";

@@ -3,8 +3,9 @@ import {
   Help,
   Hero,
   Journey,
-  People,
   Problem,
+  Projects,
+  Team,
   TopQuestions,
   TopStudents,
 } from "@components/site/sections/home";
@@ -17,9 +18,10 @@ const Page = () => (
     <Hero />
     <Problem />
     <Journey />
+    <Team />
+    <Projects />
     <Achievements />
     <TopStudents />
-    <People />
     <Help />
     <TopQuestions />
   </>

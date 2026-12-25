@@ -90,7 +90,7 @@ const Page = () => (
             eyebrow="Section heading"
             title={
               <>
-                We <Highlight>pay you</Highlight> to become an engineer
+                A <Highlight>fully funded</Highlight> path to engineering
               </>
             }
             intro="The intro under a heading. It says in one or two plain sentences why the section matters."

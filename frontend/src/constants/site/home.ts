@@ -11,16 +11,16 @@ export interface HomeProblem {
 /** Why talented graduates stay stuck, in their own terms. */
 export const PROBLEMS: HomeProblem[] = [
   {
-    title: "No money to study",
-    text: "Courses cost money, and so does rent. Most graduates have to take any outside job, and learning stops.",
+    title: "Financial barriers",
+    text: "Training is expensive, and so is daily life. Many graduates have to take any job they can find, and learning stops.",
   },
   {
-    title: "No experience, no job",
-    text: "Every junior job asks for experience. But you cannot get experience without a first job.",
+    title: "The experience gap",
+    text: "Junior roles ask for experience, but experience needs a first role. Talented people get stuck in that loop.",
   },
   {
-    title: "Freelancing is closed to beginners",
-    text: "Freelance sites reward reviews and history. A new account with no reviews almost never wins work.",
+    title: "Platforms favor track records",
+    text: "Freelance marketplaces reward reviews and history. A new profile with no record rarely wins a first project.",
   },
 ];
 
@@ -44,9 +44,9 @@ export const JOURNEY: JourneyStep[] = [
     outcome: "A place in the next cohort",
   },
   {
-    title: "Get paid to learn",
-    text: "Work on real tasks with a cohort. Senior engineers review every submission, line by line.",
-    outcome: "A monthly stipend and real experience",
+    title: "Train on real work",
+    text: "Work remotely on real product tasks with your cohort. RadCrew engineers review every submission, line by line.",
+    outcome: "Real experience, with a monthly stipend",
   },
   {
     title: "Get hired",
@@ -63,7 +63,7 @@ export interface Achievement {
 /** Sample numbers until the program has real ones. */
 export const ACHIEVEMENTS: Achievement[] = [
   { value: "64", label: "graduates forged across three cohorts" },
-  { value: "$0", label: "paid by any student, ever" },
+  { value: "0", label: "tuition fees, for every student" },
   { value: "2,900", label: "code reviews by working engineers" },
   { value: "78%", label: "of graduates hired within six months" },
 ];
@@ -108,19 +108,6 @@ export const TOP_STUDENTS: TopStudent[] = [
   },
 ];
 
-export interface Mentor {
-  name: string;
-  photo: SitePhoto;
-  role: string;
-}
-
-/** Sample mentors until real ones agree to be featured. */
-export const MENTORS: Mentor[] = [
-  { name: "Martin H.", photo: PHOTOS.engineerOffice, role: "Staff engineer, 15 years" },
-  { name: "Sofia R.", photo: PHOTOS.womanLaptop, role: "Senior frontend engineer" },
-  { name: "Jonas B.", photo: PHOTOS.youngManGlasses, role: "Backend engineer and former student" },
-];
-
 /** Sample company and fund names for the supporter strip. */
 export const SUPPORTERS = [
   "Northwind",
@@ -142,7 +129,7 @@ export interface HelpWay {
 export const HELP_WAYS: HelpWay[] = [
   {
     title: "Donate",
-    text: "Your gift pays a student's stipend, so they can learn instead of taking any job they can find.",
+    text: "Your gift funds a student's stipend, so they can learn instead of taking any job they can find.",
     action: "Make a donation",
   },
   {
@@ -170,8 +157,8 @@ export interface Question {
 /** The questions people ask most before they apply. The full list is on /faq. */
 export const TOP_QUESTIONS: Question[] = [
   {
-    question: "Is it really free?",
-    answer: "Yes. Students never pay a fee. Selected students also get a monthly stipend for as long as they keep pace with the program.",
+    question: "Is it really fully funded?",
+    answer: "Yes. There is no tuition. Selected students also receive a monthly stipend for as long as they keep pace with the program.",
   },
   {
     question: "Do I need experience or a computer science degree?",
@@ -179,10 +166,10 @@ export const TOP_QUESTIONS: Question[] = [
   },
   {
     question: "How do you choose students?",
-    answer: "A person reads every application. If yours stands out, we send a short task and then have a conversation with you. You hear back within a week.",
+    answer: "A RadCrew engineer reads every application. If yours stands out, we send a short task and then have a conversation with you. You hear back within a week.",
   },
   {
-    question: "Where does the money come from?",
-    answer: "From donors, sponsors, and partner companies, and from graduates who give back once they are hired.",
+    question: "Is the program remote?",
+    answer: "Yes, fully. You train from home with a cohort and with RadCrew engineers, using the same tools a remote team uses at work.",
   },
 ];
