@@ -556,6 +556,14 @@
   letter-spacing: -0.01em;
 }
 
+/* Warm light behind the home hero, like the glow of a forge: ember low on
+   the right, peach high on the left. Kept faint so ink text stays sharp. */
+.s-hero-glow {
+  background:
+    radial-gradient(48rem 28rem at 85% 75%, hsl(16 88% 52% / 0.12), transparent 70%),
+    radial-gradient(40rem 26rem at 10% 10%, hsl(24 100% 88% / 0.55), transparent 70%);
+}
+
 /* An endless logo strip. The list is rendered twice and moved by half its
    width, so the loop has no visible seam. */
 @keyframes s-marquee {
