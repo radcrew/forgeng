@@ -86,6 +86,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Browser extensions such as Grammarly add attributes to <html> and <body>
+// before React loads. suppressHydrationWarning ignores attribute differences
+// on these two tags only; mismatches inside the page still warn.
 const RootLayout = ({
   children,
 }: Readonly<{
@@ -94,8 +97,9 @@ const RootLayout = ({
   <html
     lang="en"
     className={`${archivo.variable} ${newsreader.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    suppressHydrationWarning
   >
-    <body className="min-h-full">
+    <body className="min-h-full" suppressHydrationWarning>
       <AppProviders>
         {children}
         <NavigationLoader />
