@@ -87,6 +87,18 @@
   --color-tint-rose: hsl(330 62% 95%);
   --color-tint-coral: hsl(14 72% 94%);
 
+  /* Public site. A warm forge palette: cream and sand grounds, ink for text
+     and the main action, and the ember orange as the fire. `forge-deep` is
+     the ember darkened to clear AA as text on cream. `glow` is the soft peach
+     behind a highlighted word. */
+  --color-cream: #fbf7ef;
+  --color-sand: #f3ecdf;
+  --color-line: #e8dfcf;
+  --color-forge: #f0531c;
+  --color-forge-deep: #b13a0b;
+  --color-glow: #ffdcc4;
+  --font-accent: var(--font-site-serif), Georgia, serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -528,6 +540,57 @@
   font-weight: 650;
   letter-spacing: -0.012em;
   line-height: 1.15;
+}
+
+/* ---------------------------------------------------------------------------
+   Public site
+   Building blocks for the pages under app/(site). They are prefixed `s-` so
+   they never collide with the older landing classes above.
+   --------------------------------------------------------------------------- */
+
+/* The italic serif accent word in a headline: "They're forged." */
+.s-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* An endless logo strip. The list is rendered twice and moved by half its
+   width, so the loop has no visible seam. */
+@keyframes s-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.s-marquee {
+  animation: s-marquee 40s linear infinite;
+}
+
+.s-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.s-marquee-mask:hover .s-marquee {
+  animation-play-state: paused;
+}
+
+/* Sideways card rows scroll by touch or trackpad. The bar is hidden because
+   the row has its own arrow buttons. */
+.s-scroller {
+  scrollbar-width: none;
+}
+
+.s-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-marquee {
+    animation: none;
+  }
 }
 
 /* Figures line up in columns and against each other. */
