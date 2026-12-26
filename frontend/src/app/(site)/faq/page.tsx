@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@components/site/sections";
-import { Accent } from "@components/site/ui";
+import { FaqHero, FaqLibrary } from "@components/site/sections/faq";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -9,15 +8,10 @@ export const metadata: Metadata = {
 };
 
 const Page = () => (
-  <PageIntro
-    eyebrow="FAQ"
-    title={
-      <>
-        Questions, <Accent>answered.</Accent>
-      </>
-    }
-    intro="Answers for students and for supporters. If your question is not here, write to us."
-  />
+  <>
+    <FaqHero />
+    <FaqLibrary />
+  </>
 );
 
 export default Page;

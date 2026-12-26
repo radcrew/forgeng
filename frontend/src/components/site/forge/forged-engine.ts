@@ -47,6 +47,7 @@ const POSES: Record<ForgedKind, [number, number, number]> = {
   hammer: [0.18, -0.25, -0.5],
   ingot: [0.55, -0.5, 0.05],
   key: [0.35, -0.4, -0.5],
+  tongs: [0.3, -0.35, -0.38],
 };
 
 interface Item {

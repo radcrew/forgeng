@@ -157,28 +157,3 @@ export const HELP_WAYS: HelpWay[] = [
     action: "Meet our graduates",
   },
 ];
-
-export interface Question {
-  question: string;
-  answer: string;
-}
-
-/** The questions people ask most before they apply. The full list is on /faq. */
-export const TOP_QUESTIONS: Question[] = [
-  {
-    question: "Is it really fully funded?",
-    answer: "Yes. There is no tuition. Selected students also receive a monthly stipend for as long as they keep pace with the program.",
-  },
-  {
-    question: "Do I need experience or a computer science degree?",
-    answer: "No. We choose people for their potential, their positive mind, and their drive. Many of our students start with almost no coding experience.",
-  },
-  {
-    question: "How do you choose students?",
-    answer: "A RadCrew engineer reads every application. If yours stands out, we send a short task and then have a conversation with you. You hear back within a week.",
-  },
-  {
-    question: "Is the program remote?",
-    answer: "Yes, fully. You train from home with a cohort and with RadCrew engineers, using the same tools a remote team uses at work.",
-  },
-];

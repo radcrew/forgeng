@@ -1,4 +1,5 @@
 export * from "./about";
+export * from "./faq";
 export * from "./guides";
 export * from "./home";
 export * from "./learn";

@@ -4,9 +4,10 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 
 // The special forged objects, built from simple solids. There are only a few,
 // so each one keeps its meaning: the Forgeng mark, the anvil where the work
-// happens, the hammer that shapes it, the ingot of raw metal, and the key. Quieter background shapes are drawn in CSS (see ui/drift.tsx).
+// happens, the hammer that shapes it, the ingot of raw metal, the key, and
+// the tongs. Quieter background shapes are drawn in CSS (see ui/drift.tsx).
 
-export type ForgedKind = "mark" | "anvil" | "hammer" | "ingot" | "key";
+export type ForgedKind = "mark" | "anvil" | "hammer" | "ingot" | "key" | "tongs";
 
 const EXTRUDE = { depth: 0.42, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 4 };
 
@@ -82,6 +83,16 @@ function key() {
   return join([bow, shaft, tooth, tip]);
 }
 
+/** A smith's tongs, which handle hot metal safely: the hard questions, answered. */
+function tongs() {
+  const arm = (side: 1 | -1) =>
+    join([bar(-2.2, 0.5 * side, 0.7, -0.06 * side, 0.17), bar(0.7, -0.06 * side, 1.75, 0.2 * side, 0.2)])
+      .scale(1, 1, 0.45)
+      .translate(0, 0, 0.11 * side);
+  const rivet = new CylinderGeometry(0.17, 0.17, 0.5, 24).rotateX(Math.PI / 2).translate(0.47, 0, 0);
+  return join([arm(1), arm(-1), rivet]);
+}
+
 /** A smith's hammer: the work and the reviews that shape a student. */
 function hammer() {
   const head = new RoundedBoxGeometry(1.9, 0.66, 0.66, 4, 0.1).translate(0.15, 1.15, 0);
@@ -109,7 +120,7 @@ function anvil() {
   return new ExtrudeGeometry(side, { depth: 0.95, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
 }
 
-const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry, anvil, hammer, ingot, key };
+const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry, anvil, hammer, ingot, key, tongs };
 
 /** Builds a forged object, centered on its middle. */
 export const forgedGeometry = (kind: ForgedKind) => BUILDERS[kind]().center();

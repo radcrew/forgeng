@@ -62,7 +62,7 @@ export function GuideLibrary() {
   const shown = GUIDES.filter((guide) => filter === "Everyone" || guide.audience === filter);
 
   return (
-    <Section className="pt-4 sm:pt-6 lg:pt-8">
+    <Section className="bg-transparent pt-4 sm:pt-6 lg:pt-8">
       <Container>
         <div role="group" aria-label="Show guides for" className="flex flex-wrap gap-2">
           {FILTERS.map((option) => (
