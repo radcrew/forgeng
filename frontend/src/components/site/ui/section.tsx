@@ -6,7 +6,7 @@ const TONES: Record<SectionTone, string> = {
   cream: "bg-cream text-ink",
   sand: "bg-sand text-ink",
   white: "bg-white text-ink",
-  ink: "bg-ink text-paper",
+  ink: "s-on-dark bg-ink text-paper",
 };
 
 interface SectionProps {

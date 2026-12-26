@@ -87,17 +87,20 @@
   --color-tint-rose: hsl(330 62% 95%);
   --color-tint-coral: hsl(14 72% 94%);
 
-  /* Public site. A warm forge palette: cream and sand grounds, ink for text
-     and the main action, and the ember orange as the fire. `forge-deep` is
-     the ember darkened to clear AA as text on cream. `glow` is the soft peach
-     behind a highlighted word. */
-  --color-cream: #fbf7ef;
-  --color-sand: #f3ecdf;
-  --color-line: #e8dfcf;
+  /* Public site. A warm cream ground, ink for text and the main action, and
+     the ember orange as the brand fire. `forge-deep` is the ember darkened to
+     clear AA as text on cream, so it colors the accent word in headlines.
+     The four panel colors fill the numbered steps; ink text passes AA on each. */
+  --color-cream: #fff9e8;
+  --color-sand: #f8efd6;
+  --color-line: #ecdfbe;
   --color-forge: #f0531c;
   --color-forge-deep: #b13a0b;
   --color-glow: #ffdcc4;
-  --font-accent: var(--font-site-serif), Georgia, serif;
+  --color-panel-amber: #ffc54d;
+  --color-panel-teal: #5cbfa8;
+  --color-panel-rose: #f48a9e;
+  --color-panel-sky: #7db8ec;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -548,12 +551,40 @@
    they never collide with the older landing classes above.
    --------------------------------------------------------------------------- */
 
-/* The italic serif accent word in a headline: "They're forged." */
-.s-accent {
-  font-family: var(--font-accent);
-  font-style: italic;
+/* The public site sets its own type inside its wrapper, so the signed-in app
+   keeps Archivo. Headings are light and tightly spaced. */
+.s-site {
+  font-family: var(--font-site-body), system-ui, sans-serif;
+}
+
+.s-site .u-display {
+  font-family: var(--font-site-display), system-ui, sans-serif;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.045em;
+}
+
+.s-site .u-title {
+  font-family: var(--font-site-display), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* The accent word in a headline, as in "They're forged.", set in the brand
+   color. On dark grounds it switches to the bright ember, which passes there. */
+.s-accent {
+  color: var(--color-forge-deep);
+}
+
+.s-on-dark .s-accent {
+  color: var(--color-forge);
+}
+
+/* The small spaced capitals above a section title. */
+.s-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 /* Warm light behind the home hero, like the glow of a forge: ember low on
@@ -562,6 +593,24 @@
   background:
     radial-gradient(48rem 28rem at 85% 75%, hsl(16 88% 52% / 0.12), transparent 70%),
     radial-gradient(40rem 26rem at 10% 10%, hsl(24 100% 88% / 0.55), transparent 70%);
+}
+
+/* Soft 3D shapes for decoration, drawn with gradients only, so there are no
+   image files to load. The block is a tilted rounded cube of ember light. */
+.s-shape-block {
+  border-radius: 1.75rem;
+  background: linear-gradient(140deg, #ffb07a 0%, var(--color-forge) 55%, var(--color-forge-deep) 100%);
+  box-shadow:
+    inset -14px -18px 30px rgb(0 0 0 / 0.18),
+    inset 10px 12px 24px rgb(255 255 255 / 0.35),
+    0 30px 60px -30px rgb(177 58 11 / 0.6);
+  transform: rotate(-16deg);
+}
+
+.s-shape-sphere {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #fff1c2 0%, var(--color-panel-amber) 45%, #c98a12 100%);
+  box-shadow: 0 30px 60px -30px rgb(201 138 18 / 0.7);
 }
 
 /* An endless logo strip. The list is rendered twice and moved by half its
@@ -595,9 +644,23 @@
   display: none;
 }
 
+/* The story row moves slower than the logo strip, so people can read it. */
+.s-marquee-slow {
+  animation-duration: 70s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .s-marquee {
     animation: none;
+  }
+
+  /* Without motion the story row scrolls by hand instead. */
+  .s-marquee-mask:has(.s-marquee-slow) {
+    overflow-x: auto;
+  }
+
+  .s-marquee-slow > [aria-hidden="true"] {
+    display: none;
   }
 }
 

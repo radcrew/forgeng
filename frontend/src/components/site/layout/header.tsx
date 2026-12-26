@@ -37,7 +37,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="relative mx-auto max-w-[80rem]">
-        <div className="flex h-16 items-center justify-between gap-4 rounded-full border border-line bg-white/85 pr-2.5 pl-5 shadow-[0_12px_32px_-24px_rgba(11,12,14,0.45)] backdrop-blur-md">
+        <div className="flex h-16 items-center justify-between gap-4 rounded-full border border-white/70 bg-[#fffdf6]/80 pr-2.5 pl-5 shadow-[0_16px_40px_-28px_rgba(11,12,14,0.35)] backdrop-blur-xl">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
             <Logo size={28} />
             <span className="u-display text-xl text-ink">Forgeng</span>

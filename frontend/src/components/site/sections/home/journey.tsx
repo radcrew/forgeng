@@ -1,59 +1,66 @@
-import { ArrowRight, HeartHandshake } from "lucide-react";
+import { HeartHandshake } from "lucide-react";
 
-import { Accent, ButtonLink, Container, Section, SectionHeading } from "@components/site/ui";
+import { Accent, ButtonLink, Container, PhotoFrame, Section, SectionHeading } from "@components/site/ui";
 import { JOURNEY } from "@constants/site";
 
+// One color per step, written out in full so Tailwind can see the classes.
+const PANELS = ["bg-panel-amber", "bg-panel-teal", "bg-panel-rose", "bg-panel-sky"];
+
 /**
- * The path as one diagram: four steps, each with what you have at the end of
- * it, and a band below that closes the circle with giving back.
+ * The path as four numbered panels. On wide screens each panel sticks a little
+ * lower than the one before, so they stack up as the page scrolls and every
+ * step number stays in view. A dark band closes the circle with giving back.
  */
 export function Journey() {
   return (
     <Section id="how-it-works">
       <Container>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="How it works"
-            title={
-              <>
-                From your first application to your <Accent>first job.</Accent>
-              </>
-            }
-          />
-          <ButtonLink href="/program" variant="outline" arrow className="self-start lg:self-auto">
-            See the full program
-          </ButtonLink>
-        </div>
+        <SectionHeading
+          align="center"
+          eyebrow="How it works"
+          title={
+            <>
+              From your first application to your <Accent>first job.</Accent>
+            </>
+          }
+          intro="Four steps, fully funded from start to finish."
+        />
 
-        <div className="mt-14 rounded-[2rem] border border-line bg-white p-3 shadow-[0_30px_60px_-40px_rgba(11,12,14,0.35)] sm:p-4">
-          <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {JOURNEY.map((step, index) => (
-              <li key={step.title} className="relative flex flex-col rounded-3xl bg-cream p-6 sm:p-7">
-                <span className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-sm font-bold text-paper">
-                    {index + 1}
-                  </span>
-                  {index < JOURNEY.length - 1 && (
-                    <ArrowRight aria-hidden="true" className="hidden h-5 w-5 text-steel xl:block" />
-                  )}
-                </span>
-                <h3 className="u-title mt-6 text-2xl text-ink">{step.title}</h3>
-                <p className="mt-3 flex-1 leading-relaxed text-graphite">{step.text}</p>
-                <p className="mt-6 rounded-2xl border border-dashed border-forge/40 bg-white px-4 py-3 text-sm">
-                  <span className="block text-xs font-semibold tracking-wider text-forge-deep uppercase">
-                    You get
-                  </span>
-                  <span className="mt-1 block font-medium text-ink">{step.outcome}</span>
-                </p>
-              </li>
-            ))}
-          </ol>
+        <ol className="mt-14 space-y-6 lg:space-y-10">
+          {JOURNEY.map((step, index) => (
+            <li
+              key={step.title}
+              className={`rounded-[2rem] p-6 shadow-[0_-12px_40px_-24px_rgba(11,12,14,0.35)] sm:p-10 lg:sticky ${PANELS[index]}`}
+              style={{ top: `calc(6.5rem + ${index * 3.5}rem)` }}
+            >
+              <h3 className="s-eyebrow text-ink">
+                <span className="u-nums mr-3">{String(index + 1).padStart(2, "0")}</span>
+                {step.title}
+              </h3>
+              <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-12">
+                <div>
+                  <p className="u-display text-3xl leading-tight text-ink sm:text-4xl">{step.text}</p>
+                  <p className="mt-6 inline-flex flex-col rounded-2xl bg-white/45 px-5 py-3">
+                    <span className="s-eyebrow text-ink/60">You get</span>
+                    <span className="mt-1 font-semibold text-ink">{step.outcome}</span>
+                  </p>
+                </div>
+                <PhotoFrame
+                  photo={step.photo}
+                  aspect="aspect-[16/10]"
+                  sizes="(min-width: 1024px) 45vw, 90vw"
+                />
+              </div>
+            </li>
+          ))}
+        </ol>
 
-          <div className="mt-3 flex flex-col gap-4 rounded-3xl bg-ink p-6 text-paper sm:flex-row sm:items-center sm:p-7">
+        <div className="s-on-dark mt-6 flex flex-col gap-6 rounded-[2rem] bg-ink p-6 text-paper sm:p-10 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex gap-5">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forge text-ink">
               <HeartHandshake aria-hidden="true" className="h-6 w-6" />
             </span>
-            <p className="text-lg leading-relaxed">
+            <p className="max-w-2xl text-lg leading-relaxed">
               <span className="font-semibold">Then you give back.</span>{" "}
               <span className="text-white/70">
                 Graduates support the next cohort, so the forge keeps running for the people who
@@ -61,6 +68,9 @@ export function Journey() {
               </span>
             </p>
           </div>
+          <ButtonLink href="/program" variant="light" arrow className="self-start lg:self-auto">
+            See the full program
+          </ButtonLink>
         </div>
       </Container>
     </Section>

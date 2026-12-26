@@ -1,8 +1,6 @@
 import { cn } from "@utils";
 
-import { Badge } from "./badge";
-
-/** The italic serif word in a headline, as in "They're forged." */
+/** The key word in a headline, set in the brand color, as in "They're forged." */
 export function Accent({ children }: { children: React.ReactNode }) {
   return <span className="s-accent">{children}</span>;
 }
@@ -42,14 +40,16 @@ export function SectionHeading({
 
   return (
     <div className={cn(centered && "mx-auto text-center", "max-w-3xl", className)}>
-      {eyebrow && <Badge tone={tone}>{eyebrow}</Badge>}
+      {eyebrow && (
+        <p className={cn("s-eyebrow", tone === "ink" ? "text-white/55" : "text-ink/55")}>{eyebrow}</p>
+      )}
       <Title
         className={cn(
           "u-display text-balance",
-          eyebrow && "mt-6",
+          eyebrow && "mt-5",
           level === 1
-            ? "text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl"
-            : "text-4xl leading-[1.05] sm:text-5xl lg:text-[3.5rem]",
+            ? "text-[2.75rem] leading-[1] sm:text-6xl lg:text-[5.5rem]"
+            : "text-4xl leading-[1.04] sm:text-5xl lg:text-[3.25rem]",
           tone === "ink" ? "text-paper" : "text-ink",
         )}
       >

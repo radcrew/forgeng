@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@components/site/sections";
-import { Accent } from "@components/site/ui";
+import { AboutApproach, AboutHero, AboutStories, AboutTeam } from "@components/site/sections/about";
 
 export const metadata: Metadata = {
   title: "About",
@@ -9,15 +8,12 @@ export const metadata: Metadata = {
 };
 
 const Page = () => (
-  <PageIntro
-    eyebrow="About us"
-    title={
-      <>
-        Why we <Accent>fund</Accent> people to learn.
-      </>
-    }
-    intro="Talent is everywhere, but the chance to learn is not. We give that chance to graduates who are ready to work for it."
-  />
+  <>
+    <AboutHero />
+    <AboutStories />
+    <AboutApproach />
+    <AboutTeam />
+  </>
 );
 
 export default Page;

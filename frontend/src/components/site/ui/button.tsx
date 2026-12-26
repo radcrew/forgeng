@@ -10,7 +10,7 @@ export const buttonStyles = cva(
     variants: {
       variant: {
         /** The main action on light grounds. */
-        primary: "bg-ink text-paper hover:bg-forge hover:text-ink",
+        primary: "bg-ink text-paper hover:bg-graphite",
         /** The fire color. Ink text, because white on ember fails contrast. */
         forge: "bg-forge text-ink hover:bg-ink hover:text-paper",
         /** A quieter second choice next to a primary button. */

@@ -31,6 +31,10 @@ const COLORS = [
   { name: "glow", className: "bg-glow", note: "Highlighted words" },
   { name: "quench", className: "bg-quench", note: "Brand cyan, used rarely" },
   { name: "line", className: "bg-line", note: "Borders and rules" },
+  { name: "panel-amber", className: "bg-panel-amber", note: "Step panel one" },
+  { name: "panel-teal", className: "bg-panel-teal", note: "Step panel two" },
+  { name: "panel-rose", className: "bg-panel-rose", note: "Step panel three" },
+  { name: "panel-sky", className: "bg-panel-sky", note: "Step panel four" },
 ];
 
 const PORTRAITS = [

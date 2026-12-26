@@ -29,6 +29,7 @@ export interface JourneyStep {
   text: string;
   /** What the student has at the end of the step. */
   outcome: string;
+  photo: SitePhoto;
 }
 
 /** The path from a first application to a job, and then giving back. */
@@ -37,21 +38,25 @@ export const JOURNEY: JourneyStep[] = [
     title: "Apply",
     text: "Tell us who you are and why you want this. It takes about ten minutes, and it is free.",
     outcome: "Your application is read by a person",
+    photo: PHOTOS.hackathon,
   },
   {
     title: "Get selected",
     text: "We look for potential, a positive mind, and drive. Not for a degree or a long CV.",
     outcome: "A place in the next cohort",
+    photo: PHOTOS.whiteboardSession,
   },
   {
     title: "Train on real work",
     text: "Work remotely on real product tasks with your cohort. RadCrew engineers review every submission, line by line.",
     outcome: "Real experience, with a monthly stipend",
+    photo: PHOTOS.pairCoding,
   },
   {
     title: "Get hired",
     text: "Graduate with shipped work, mentor references, and help with interviews.",
     outcome: "A first job as an engineer",
+    photo: PHOTOS.developersAtDesks,
   },
 ];
 
@@ -68,43 +73,54 @@ export const ACHIEVEMENTS: Achievement[] = [
   { value: "78%", label: "of graduates hired within six months" },
 ];
 
-export interface TopStudent {
+export interface Voice {
   name: string;
-  photo: SitePhoto;
-  before: string;
-  now: string;
+  /** What the person does now, shown under the name. */
+  role: string;
   quote: string;
+  photo: SitePhoto;
 }
 
-/** Sample students until real graduates agree to be featured. */
-export const TOP_STUDENTS: TopStudent[] = [
+/**
+ * Graduates and supporters in their own words. Sample people until real ones
+ * agree to be featured.
+ */
+export const VOICES: Voice[] = [
   {
     name: "Amara O.",
+    role: "Backend engineer, former retail shift lead",
+    quote: "The stipend let me leave my night shifts and train full time.",
     photo: PHOTOS.womanBlazer,
-    before: "Retail shift lead",
-    now: "Backend engineer",
-    quote: "The stipend let me quit my night shifts and study full time.",
+  },
+  {
+    name: "Martin H.",
+    role: "Staff engineer and monthly donor",
+    quote: "Someone gave me a first chance. Now I fund one every month.",
+    photo: PHOTOS.engineerOffice,
   },
   {
     name: "Daniel C.",
-    photo: PHOTOS.manSmiling,
-    before: "Stuck on tutorials",
-    now: "Frontend engineer",
+    role: "Frontend engineer, former self-taught learner",
     quote: "Real tasks taught me more in a month than a year of videos.",
+    photo: PHOTOS.manSmiling,
   },
   {
     name: "Lena M.",
-    photo: PHOTOS.womanWhiteShirt,
-    before: "Call center agent",
-    now: "QA automation engineer",
+    role: "QA automation engineer, former call center agent",
     quote: "Every review showed me exactly what a senior engineer would do.",
+    photo: PHOTOS.womanWhiteShirt,
+  },
+  {
+    name: "Sofia R.",
+    role: "Startup founder, hired two graduates",
+    quote: "They shipped in their first week. They had done it all before.",
+    photo: PHOTOS.womanLaptop,
   },
   {
     name: "Grace M.",
+    role: "Data engineer, former biology graduate",
+    quote: "No computer science degree, and nobody cared. They cared that I kept going.",
     photo: PHOTOS.womanBraids,
-    before: "Biology graduate",
-    now: "Data engineer",
-    quote: "No CS degree, and nobody cared. They cared that I kept going.",
   },
 ];
 

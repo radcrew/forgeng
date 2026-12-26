@@ -15,7 +15,7 @@ const LOOKS = [
 /** For visitors who are not students: four clear ways to help. */
 export function Help() {
   return (
-    <Section tone="white" id="help">
+    <Section id="help">
       <Container>
         <SectionHeading
           align="center"
