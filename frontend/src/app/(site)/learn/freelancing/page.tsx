@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@components/site/sections";
-import { Accent } from "@components/site/ui";
+import { FreeJourney, FreePricing, FreeProfile, FreeProposal } from "@components/site/sections/freelancing";
+import { TrackHero } from "@components/site/sections/learn";
 
 export const metadata: Metadata = {
   title: "Freelancing",
-  description: "Set up a strong profile, write proposals that win, price your work, and earn great reviews.",
+  description:
+    "Build a strong freelance profile, write proposals that win, price your work, and keep clients coming back.",
 };
 
 const Page = () => (
-  <PageIntro
-    eyebrow="Freelancing"
-    title={
-      <>
-        Win clients, <Accent>and keep them.</Accent>
-      </>
-    }
-    intro="Set up a strong profile, write proposals that win, price your work, and earn great reviews."
-  />
+  <>
+    <TrackHero
+      name="Freelancing"
+      headline={["Win clients,", "and keep them."]}
+      intro="Many engineers start their career with freelance work. You learn to find good clients, win their trust, and deliver like a professional."
+      glows={["rose", "teal"]}
+    >
+      <FreeProfile />
+    </TrackHero>
+    <FreeProposal />
+    <FreePricing />
+    <FreeJourney />
+  </>
 );
 
 export default Page;
