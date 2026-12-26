@@ -11,10 +11,10 @@ interface ForgedProps {
 }
 
 /**
- * The place for a special forged object, the mark or the anvil. This renders
- * only an empty box. ForgedScene draws the object over it in 3D, arriving hot
- * and cooling to steel blue. The box is hidden on phones, where an object
- * would cover the text, and the scene then draws nothing for it.
+ * The place for a special forged object, such as the mark, the anvil, or the
+ * hammer. This renders only an empty box. ForgedScene draws the object over
+ * it in 3D, arriving hot and cooling to steel blue. Where the box is hidden,
+ * so the object would not cover text, the scene draws nothing for it.
  */
 export function Forged({ kind, size, className }: ForgedProps) {
   return (

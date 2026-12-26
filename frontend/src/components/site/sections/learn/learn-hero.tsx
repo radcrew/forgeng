@@ -12,7 +12,7 @@ export function LearnHero() {
       <Glow color="rose" className="top-40 -right-40 h-[26rem] w-[26rem]" />
       <Drift shape="rivet" size={2.5} delay={5} className="top-20 right-[36%]" />
       <Drift shape="bar" size={10} depth="far" delay={1} className="top-[24rem] right-[30%]" />
-      <Forged kind="ingot" size={16} className="top-24 right-[7%] md:hidden lg:block" />
+      <Forged kind="ingot" size={16} className="top-24 right-[7%] md:hidden xl:block" />
 
       <Container>
         <div className="u-rise max-w-3xl">
@@ -21,7 +21,7 @@ export function LearnHero() {
             Everything you need to <Accent>get hired.</Accent>
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-graphite sm:text-xl">
-            Pick a role, learn the skills and habits companies expect, and practise finding work.
+            Pick a role, learn the skills and habits companies expect, and practice finding work.
             Everything is learned on real tasks, with real reviews.
           </p>
         </div>

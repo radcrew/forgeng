@@ -67,8 +67,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const LEGAL_LINKS: SiteLink[] = [
-  { label: "Terms of Service", href: "/terms" },
-  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of service", href: "/terms" },
+  { label: "Privacy policy", href: "/privacy" },
 ];
 
 export const CONTACT_EMAIL = "hello@forgeng.com";

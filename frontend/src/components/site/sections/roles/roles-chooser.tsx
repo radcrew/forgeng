@@ -26,7 +26,7 @@ export function RolesChooser() {
               Start from what you <Accent>enjoy.</Accent>
             </>
           }
-          intro="Most people do not know their role on day one. That is fine. In the first level you try several, and your mentor helps you choose."
+          intro="Most people do not know their role on day one. That is fine. In the first level, you try several roles, and your mentor helps you choose one."
         />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {HINTS.map((hint) => (

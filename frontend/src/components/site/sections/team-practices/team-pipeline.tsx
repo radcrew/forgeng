@@ -21,14 +21,14 @@ export function TeamPipeline() {
         />
 
         <ol className="relative mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <span aria-hidden="true" className="absolute top-6 right-[8%] left-[8%] hidden h-0.5 bg-[#2f9e6b]/40 lg:block" />
+          <span aria-hidden="true" className="absolute top-6 right-[8%] left-[8%] hidden h-0.5 bg-leaf/40 lg:block" />
           {PIPELINE_STEPS.map((step, index) => {
             const last = index === PIPELINE_STEPS.length - 1;
             return (
               <li key={step.title} className="relative flex flex-col items-center text-center">
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-full ring-4 ring-cream ${
-                    last ? "bg-forge text-ink" : "bg-[#2f9e6b] text-white"
+                    last ? "bg-forge text-ink" : "bg-leaf text-white"
                   }`}
                 >
                   <Check aria-hidden="true" className="h-5 w-5" strokeWidth={3} />

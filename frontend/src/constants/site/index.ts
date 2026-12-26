@@ -9,6 +9,7 @@ export * from "./learn-details";
 export * from "./learn-tracks";
 export * from "./mindset";
 export * from "./navigation";
+export * from "./panels";
 export * from "./photos";
 export * from "./program";
 export * from "./radcrew";

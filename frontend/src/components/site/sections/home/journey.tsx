@@ -31,7 +31,7 @@ export function Journey() {
                 Four stages. One <Accent>engineer.</Accent>
               </>
             }
-            intro="Every stage is fully funded, fully remote, and led by working engineers. This is exactly what happens, and what you walk away with."
+            intro="Every stage is fully funded, fully remote, and led by working engineers. This is what happens, and what you walk away with."
           />
           <ButtonLink href="/program" variant="outline" arrow className="bg-white/70">
             See the full program

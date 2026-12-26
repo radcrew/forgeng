@@ -81,7 +81,7 @@ export function GuideLibrary() {
           ))}
         </div>
 
-        <ul className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <ul className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5 sm:max-lg:[&>li:last-of-type:nth-of-type(odd)]:col-span-2">
           {shown.map((guide) => (
             <GuideSheet key={guide.title} guide={guide} sheet={GUIDES.indexOf(guide) + 1} />
           ))}

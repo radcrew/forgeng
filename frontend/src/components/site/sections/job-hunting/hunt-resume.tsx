@@ -1,6 +1,6 @@
 import { Check, X } from "lucide-react";
 
-import { AutoTabs, Container, Section } from "@components/site/ui";
+import { AutoTabs, CheckItem, PanelHeading, PanelSection, panelStyles } from "@components/site/ui";
 import { RESUME_RULES, RESUME_VERSIONS } from "@constants/site";
 import { cn } from "@utils";
 
@@ -18,16 +18,16 @@ function ResumePage({ version, good }: { version: Version; good: boolean }) {
           <span className="h-2.5 w-24 rounded-full bg-ink/20" />
         </span>
       </div>
-      <p className="s-eyebrow mt-6 text-ink/50">Summary</p>
+      <p className="s-eyebrow mt-6 text-ink/70">Summary</p>
       <p className="mt-2 leading-relaxed text-ink">{version.summary}</p>
-      <p className="s-eyebrow mt-6 text-ink/50">Experience</p>
+      <p className="s-eyebrow mt-6 text-ink/70">Experience</p>
       <ul className="mt-3 grid gap-3">
         {version.lines.map((line) => (
           <li key={line} className="flex items-start gap-3 leading-relaxed text-ink">
             <span
               className={cn(
                 "mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
-                good ? "bg-[#2f9e6b] text-white" : "bg-forge/15 text-forge-deep",
+                good ? "bg-leaf text-white" : "bg-forge/15 text-forge-deep",
               )}
             >
               <Mark aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
@@ -36,7 +36,7 @@ function ResumePage({ version, good }: { version: Version; good: boolean }) {
           </li>
         ))}
       </ul>
-      <p className="s-eyebrow mt-6 text-ink/50">Skills</p>
+      <p className="s-eyebrow mt-6 text-ink/70">Skills</p>
       <p className="mt-2 text-sm leading-relaxed text-graphite">{version.skills}</p>
     </div>
   );
@@ -54,30 +54,22 @@ export function HuntResume() {
   }));
 
   return (
-    <Section id="resume" className="scroll-mt-24 pt-0 pb-4 sm:pt-0 sm:pb-5 lg:pt-0 lg:pb-5">
-      <Container size="wide">
-        <div className="grid gap-10 rounded-[2.5rem] bg-panel-amber p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14 lg:p-14">
-          <div>
-            <p className="s-eyebrow text-ink">1 · The resume</p>
-            <h2 className="u-display mt-6 text-4xl leading-[1.04] text-ink sm:text-5xl">Ten seconds to be read.</h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
-              A recruiter looks at a resume for a few seconds. You build yours from the real work you ship here, and a
-              mentor reviews it line by line until it is ready.
-            </p>
-            <ul className="mt-8 grid gap-3">
-              {RESUME_RULES.map((rule) => (
-                <li key={rule} className="flex items-start gap-3 font-medium text-ink">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink/90 text-paper">
-                    <Check aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={3} />
-                  </span>
-                  {rule}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <AutoTabs label="Resume versions" tabs={tabs} seconds={7} />
+    <PanelSection id="resume" joined>
+      <div className={`${panelStyles("amber")} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14`}>
+        <div>
+          <PanelHeading eyebrow="1 · The resume" title="Ten seconds to be read." />
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
+            A recruiter looks at a resume for a few seconds. You build yours from the real work you ship here, and a
+            mentor reviews it line by line until it is ready.
+          </p>
+          <ul className="mt-8 grid gap-3">
+            {RESUME_RULES.map((rule) => (
+              <CheckItem key={rule}>{rule}</CheckItem>
+            ))}
+          </ul>
         </div>
-      </Container>
-    </Section>
+        <AutoTabs label="Resume versions" tabs={tabs} seconds={7} />
+      </div>
+    </PanelSection>
   );
 }

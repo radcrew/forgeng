@@ -56,7 +56,7 @@ function CohortSeats() {
  */
 export function Help() {
   return (
-    <Section id="help">
+    <Section id="help" className="isolate">
       <Glow color="rose" className="top-1/3 -right-40 h-[32rem] w-[32rem]" />
 
       <Container size="wide">

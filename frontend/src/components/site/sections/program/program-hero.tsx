@@ -15,7 +15,7 @@ export function ProgramHero() {
       <Glow color="sky" className="top-40 -right-40 h-[26rem] w-[26rem]" />
       <Drift shape="ring" size={8} depth="far" delay={3} className="top-[22rem] right-[34%]" />
       <Drift shape="rivet" size={2.5} delay={6} className="top-16 right-[38%]" />
-      <Forged kind="hammer" size={17} className="top-20 right-[7%] md:hidden lg:block" />
+      <Forged kind="hammer" size={17} className="top-20 right-[7%] md:hidden xl:block" />
 
       <Container>
         <div className="u-rise max-w-3xl">

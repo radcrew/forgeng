@@ -1,8 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import { FolderGit2, Globe, IdCard, ListChecks, MailCheck, Scale } from "lucide-react";
 
-/** The four stages of a job hunt, shown as a tracker in the hero. */
-export const HUNT_STAGES = ["Resume", "Cover letter", "Interviews", "Offer"];
+/** The four stages of a job hunt, shown as a tracker in the hero. Each one jumps to its section. */
+export const HUNT_STAGES: { name: string; target: string }[] = [
+  { name: "Resume", target: "#resume" },
+  { name: "Cover letter", target: "#cover-letter" },
+  { name: "Interviews", target: "#interviews" },
+  // The offer is covered by the last section, the toolkit.
+  { name: "Offer", target: "#toolkit" },
+];
 
 /**
  * One resume, before and after a review, as an example for students. The
@@ -57,7 +63,7 @@ export const COVER_LETTER: { mark?: number; text: string }[] = [
 
 export const COVER_RULES = ["Under 200 words", "One proof for each requirement", "End with an easy next step"];
 
-/** The usual interview rounds, and how students practise each one. */
+/** The usual interview rounds, and how students practice each one. */
 export const INTERVIEW_ROUNDS: { title: string; text: string; practice: string }[] = [
   { title: "Recruiter call", text: "Tell your story in two minutes, and ask good questions.", practice: "Mock calls with a mentor" },
   { title: "Technical screen", text: "Solve a problem out loud, and explain your thinking.", practice: "Weekly practice problems" },

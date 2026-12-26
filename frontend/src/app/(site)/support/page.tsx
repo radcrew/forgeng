@@ -5,7 +5,7 @@ import { Accent } from "@components/site/ui";
 
 export const metadata: Metadata = {
   title: "Support us",
-  description: "Donate, mentor, hire a graduate, or sponsor a student. Every kind of help keeps the program free.",
+  description: "Sponsor a seat, give monthly, mentor, or hire a graduate. Every kind of help keeps the program fully funded.",
 };
 
 const Page = () => (
@@ -16,7 +16,7 @@ const Page = () => (
         Help forge the next <Accent>engineer.</Accent>
       </>
     }
-    intro="Donate, mentor, hire a graduate, or sponsor a student. Every kind of help keeps the program free."
+    intro="Sponsor a seat, give monthly, mentor, or hire a graduate. Every kind of help keeps the program fully funded."
   />
 );
 

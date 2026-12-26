@@ -1,5 +1,5 @@
 import { Accent, Badge, ButtonLink, Container, Drift, Glow } from "@components/site/ui";
-import { APPLY_LINK, PROGRAM_LEVELS, type Skill, type SkillDetail, type SkillGroup } from "@constants/site";
+import { APPLY_LINK, levelFor, type Skill, type SkillDetail, type SkillGroup } from "@constants/site";
 
 interface SkillHeroProps {
   skill: Skill;
@@ -13,7 +13,7 @@ interface SkillHeroProps {
  * like a sample on a workbench.
  */
 export function SkillHero({ skill, group, detail }: SkillHeroProps) {
-  const level = PROGRAM_LEVELS[skill.level - 1];
+  const level = levelFor(skill.level);
   const facts = ["Learned on real tasks", "Reviewed by working engineers"];
 
   return (
@@ -26,11 +26,11 @@ export function SkillHero({ skill, group, detail }: SkillHeroProps) {
       {/* The skill's element tile, large and tilted, at the edge of the hero. */}
       <div
         aria-hidden="true"
-        className={`absolute top-36 left-[2.5%] hidden w-52 -rotate-[9deg] flex-col rounded-[2rem] p-6 shadow-[0_40px_80px_-40px_rgba(11,12,14,0.45)] ring-1 ring-white/70 backdrop-blur-sm xl:flex ${group.tile}`}
+        className={`absolute top-36 left-[2.5%] hidden w-52 -rotate-[9deg] flex-col rounded-[2rem] p-6 shadow-[0_40px_80px_-40px_rgba(11,12,14,0.45)] ring-1 ring-white/70 backdrop-blur-sm min-[90rem]:flex ${group.tile}`}
       >
-        <span className="flex items-center justify-between text-sm font-semibold text-ink/55">
+        <span className="flex items-center justify-between text-sm font-semibold text-ink/70">
           {group.name}
-          <span className="h-3.5 w-3.5 rounded-full ring-2 ring-white/80" style={{ background: level?.colors[1] }} />
+          <span className="h-3.5 w-3.5 rounded-full ring-2 ring-white/80" style={{ background: level.colors[1] }} />
         </span>
         <span className="u-display mt-6 text-8xl leading-none text-ink">{skill.symbol}</span>
         <span className="mt-5 font-semibold text-ink">{skill.name}</span>
@@ -55,8 +55,8 @@ export function SkillHero({ skill, group, detail }: SkillHeroProps) {
           </div>
           <ul className="mt-10 flex flex-wrap justify-center gap-2 text-sm font-semibold text-ink">
             <li className="flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 ring-1 ring-white">
-              <span className="h-3 w-3 rounded-full" style={{ background: level?.colors[1] }} />
-              First used in level {skill.level}, {level?.title}
+              <span className="h-3 w-3 rounded-full" style={{ background: level.colors[1] }} />
+              First used in level {skill.level}, {level.title}
             </li>
             {facts.map((fact) => (
               <li key={fact} className="rounded-full bg-white/70 px-4 py-2 ring-1 ring-white">

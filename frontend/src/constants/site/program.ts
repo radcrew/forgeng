@@ -19,7 +19,7 @@ export interface ProgramLevel {
   unlocks: string;
 }
 
-export const PROGRAM_LEVELS: ProgramLevel[] = [
+export const PROGRAM_LEVELS: [ProgramLevel, ProgramLevel, ProgramLevel, ProgramLevel] = [
   {
     temper: "Straw",
     colors: ["#fbe9b7", "#ecc66f", "#b98d34"],
@@ -90,3 +90,21 @@ export const STIPEND_RULES = [
   { title: "Ship every week", text: "Open at least one pull request each week, however small." },
   { title: "Speak early", text: "Tell your mentor when life gets in the way. We will work it out together." },
 ];
+
+/**
+ * The background of a level card. Pale straw keeps its full gradient under
+ * dark text. The darker tempers start from their middle color, so white text
+ * on them stays readable.
+ */
+export const temperGradient = ([light, middle, dark]: ProgramLevel["colors"], index: number) =>
+  index === 0
+    ? `linear-gradient(150deg, ${light}, ${middle} 45%, ${dark})`
+    : `linear-gradient(150deg, ${middle}, ${dark})`;
+
+/** A level's number, from 1 to 4. */
+export type LevelNumber = 1 | 2 | 3 | 4;
+
+const LEVEL_INDEX = { 1: 0, 2: 1, 3: 2, 4: 3 } as const;
+
+/** The level with this number. It always exists, so callers need no check. */
+export const levelFor = (number: LevelNumber) => PROGRAM_LEVELS[LEVEL_INDEX[number]];

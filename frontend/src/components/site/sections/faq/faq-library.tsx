@@ -43,6 +43,7 @@ export function FaqLibrary() {
   const topics = FAQ_TOPICS.map((topic) => ({ ...topic, questions: topic.questions.filter(matches) })).filter(
     (topic) => topic.questions.length > 0,
   );
+  const found = topics.reduce((count, topic) => count + topic.questions.length, 0);
 
   return (
     <Section className="bg-transparent pt-4 sm:pt-6 lg:pt-8">
@@ -50,7 +51,7 @@ export function FaqLibrary() {
         <div className="grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <label className="flex items-center gap-3 rounded-full bg-white/80 px-5 py-3 ring-1 ring-white focus-within:ring-2 focus-within:ring-ink">
-              <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-ink/50" />
+              <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-ink/70" />
               <span className="sr-only">Search the questions</span>
               <input
                 type="search"
@@ -62,7 +63,8 @@ export function FaqLibrary() {
             </label>
             <nav aria-label="Topics" className="mt-5">
               <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
-                {FAQ_TOPICS.map((topic) => (
+                {/* Only the topics a search leaves on the page, so every link has somewhere to go. */}
+                {topics.map((topic) => (
                   <li key={topic.id}>
                     <a
                       href={`#${topic.id}`}
@@ -79,7 +81,7 @@ export function FaqLibrary() {
           <div className="space-y-14">
             {topics.map((topic) => (
               <section key={topic.id} id={topic.id} aria-labelledby={`${topic.id}-title`} className="scroll-mt-28">
-                <h2 id={`${topic.id}-title`} className="s-eyebrow text-ink/55">
+                <h2 id={`${topic.id}-title`} className="s-eyebrow text-ink/70">
                   {topic.topic}
                 </h2>
                 <ul className="mt-3 divide-y divide-line border-y border-line">
@@ -90,8 +92,13 @@ export function FaqLibrary() {
               </section>
             ))}
 
+            {/* Always in the page, so screen readers announce each change of the results. */}
+            <p role="status" className="sr-only">
+              {words ? `${found} ${found === 1 ? "question matches" : "questions match"} your search.` : ""}
+            </p>
+
             {topics.length === 0 && (
-              <p role="status" className="rounded-[2rem] bg-white/80 p-8 text-lg leading-relaxed text-graphite">
+              <p className="rounded-[2rem] bg-white/80 p-8 text-lg leading-relaxed text-graphite">
                 No question matches &ldquo;{query.trim()}&rdquo;. Write to us at{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ink underline underline-offset-4">
                   {CONTACT_EMAIL}

@@ -431,7 +431,7 @@ export const SKILL_DETAILS: Record<string, SkillDetail> = {
   teamwork: {
     headline: ["Plan, share,", "and ask for help."],
     intro: "Software is built by teams. Knowing how to plan together, share progress, and ask for help early matters as much as writing code.",
-    how: "You work in a cohort with a weekly rhythm, so teamwork is something you practise every day, not a lesson.",
+    how: "You work in a cohort with a weekly rhythm, so teamwork is something you practice every day, not a lesson.",
     steps: [
       { title: "Plan together", text: "Break the week's work into small tasks with your cohort." },
       { title: "Share progress", text: "Say what is done and what is blocked, early and honestly." },
@@ -454,10 +454,10 @@ export const SKILL_DETAILS: Record<string, SkillDetail> = {
   interviews: {
     headline: ["Show what you can do,", "calmly."],
     intro: "A good interview is a conversation about your work. With shipped features to talk about, you are not guessing. You are explaining what you did.",
-    how: "In the last level, you practise with senior engineers who interview people as part of their job.",
+    how: "In the last level, you practice with senior engineers who interview people as part of their job.",
     steps: [
       { title: "Tell your story", text: "Explain your journey and your shipped work in a few minutes." },
-      { title: "Solve out loud", text: "Practise coding problems while you explain your thinking." },
+      { title: "Solve out loud", text: "Practice coding problems while you explain your thinking." },
       { title: "Mock interviews", text: "Full practice interviews, with honest feedback after each one." },
     ],
     result: "You walk in ready.",

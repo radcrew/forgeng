@@ -13,7 +13,7 @@ export interface PathRow {
 }
 
 export const PATH_ROWS: PathRow[] = [
-  { label: "No tuition to pay", has: [true, true, false] },
+  { label: "No tuition", has: [true, true, false] },
   { label: "A monthly stipend while you learn", has: [false, true, false] },
   { label: "Real product work, not practice projects", has: [false, true, false] },
   { label: "Senior review on every task", has: [false, true, false] },
@@ -122,7 +122,7 @@ export const FORGE_STEPS: ForgeStep[] = [
   { name: "Heat", text: "Apply and get selected" },
   { name: "Hammer", text: "Train on real work, reviewed line by line" },
   { name: "Quench", text: "Get hired, with the team behind you" },
-  { name: "Temper", text: "Give back and forge the next one" },
+  { name: "Pass on", text: "Give back and forge the next one" },
 ];
 
 /** The cohort supporters are funding now. Placeholder numbers until launch. */

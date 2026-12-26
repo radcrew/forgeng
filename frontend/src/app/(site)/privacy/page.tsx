@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@components/legal";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Privacy policy",
   description:
     "How Forgeng collects, uses, and protects your personal information across our website, applications, and apprenticeship programs.",
 };
 
 const PrivacyPage = () => (
   <LegalPage
-    title="Privacy Policy"
+    title="Privacy policy"
     lastUpdated="June 6, 2026"
     intro="This Privacy Policy explains what information Forgeng collects, how we use it, and the choices you have. It applies to our website, applications, and apprenticeship programs."
   >

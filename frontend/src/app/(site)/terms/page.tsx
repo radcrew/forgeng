@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@components/legal";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: "Terms of service",
   description:
     "The terms that govern your use of Forgeng's website, applications, and software engineering apprenticeship program.",
 };
 
 const TermsPage = () => (
   <LegalPage
-    title="Terms of Service"
+    title="Terms of service"
     lastUpdated="June 6, 2026"
     intro="These Terms of Service govern your access to and use of Forgeng's website, applications, and apprenticeship programs. By creating an account or applying to a cohort, you agree to these terms."
   >

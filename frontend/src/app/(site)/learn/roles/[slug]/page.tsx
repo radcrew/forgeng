@@ -27,8 +27,8 @@ const Page = async ({ params }: RolePageProps) => {
   return (
     <>
       <RoleHero role={role} family={family} />
-      <RoleDay role={role} panel={family.panels[0]} />
-      <RoleWork role={role} panel={family.panels[1]} />
+      <RoleDay role={role} color={family.panels[0]} />
+      <RoleWork role={role} color={family.panels[1]} />
       <RolePath role={role} />
     </>
   );

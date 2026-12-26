@@ -101,6 +101,13 @@
   --color-panel-teal: #5cbfa8;
   --color-panel-rose: #f48a9e;
   --color-panel-sky: #7db8ec;
+  /* Green for checks and passing states. `leaf-deep` passes AA as text on
+     white, and `leaf-soft` is the light green used on dark grounds. */
+  --color-leaf: #2f9e6b;
+  --color-leaf-deep: #1f7a50;
+  --color-leaf-soft: #9fe3c2;
+  /* The warm white of cards that sit on cream. */
+  --color-paper-warm: #fffdf6;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -259,15 +266,13 @@
    Shared by the marketing pages and the signed-in app.
    --------------------------------------------------------------------------- */
 
-/* Default leading suits the many small display usages (labels, card titles).
-   `.u-tight` opts the big headlines into display leading — a class rather than
-   a Tailwind `leading-*` utility, because `.u-display` outranks
-   single-class utilities and would otherwise win. */
+/* The default leading (set in a layer below) suits the many small display
+   usages, such as labels and card titles. `.u-tight` opts the big headlines
+   into display leading, and a `leading-*` utility can set any other value. */
 .u-display {
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.022em;
-  line-height: 1.08;
 }
 
 .u-tight {
@@ -542,7 +547,18 @@
   font-family: var(--font-display);
   font-weight: 650;
   letter-spacing: -0.012em;
-  line-height: 1.15;
+}
+
+/* The default line heights sit in a layer, so a `leading-*` utility on the
+   same element wins. Unlayered, they would beat every utility. */
+@layer components {
+  .u-display {
+    line-height: 1.08;
+  }
+
+  .u-title {
+    line-height: 1.15;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -587,17 +603,6 @@
   text-transform: uppercase;
 }
 
-/* Warm light behind the home hero, like the glow of a forge: ember low on
-   the right, peach high on the left. Kept faint so ink text stays sharp. */
-.s-hero-glow {
-  background:
-    radial-gradient(48rem 28rem at 85% 75%, hsl(16 88% 52% / 0.12), transparent 70%),
-    radial-gradient(40rem 26rem at 10% 10%, hsl(24 100% 88% / 0.55), transparent 70%);
-}
-
-/* The placeholder box of a forged object, such as the hammer. ForgedScene
-   draws the object over it. --k scales every object with the screen: smaller
-   on tablets, full size on wide screens. */
 /* The filling bar inside the playing tab of an auto-playing tab list (see
    ui/auto-tabs.tsx). With reduced motion it never runs, so nothing plays. */
 .s-autotab-bar {
@@ -684,6 +689,9 @@
   }
 }
 
+/* The placeholder box of a forged object, such as the hammer. ForgedScene
+   draws the object over it. --k scales every object with the screen: smaller
+   on tablets, full size on wide screens. */
 .s-forged {
   --k: 0.6;
 }
@@ -731,36 +739,23 @@
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
 
-.s-marquee-mask:hover .s-marquee {
+.s-marquee-mask:hover .s-marquee,
+.s-marquee-mask[data-paused] .s-marquee {
   animation-play-state: paused;
 }
 
-/* Sideways card rows scroll by touch or trackpad. The bar is hidden because
-   the row has its own arrow buttons. */
-.s-scroller {
-  scrollbar-width: none;
-}
-
-.s-scroller::-webkit-scrollbar {
-  display: none;
-}
-
-/* The story row moves slower than the logo strip, so people can read it. */
-.s-marquee-slow {
-  animation-duration: 70s;
-}
-
+/* Without motion the strip stands still and scrolls by hand, and the copy
+   made for the loop is hidden. */
 @media (prefers-reduced-motion: reduce) {
   .s-marquee {
     animation: none;
   }
 
-  /* Without motion the story row scrolls by hand instead. */
-  .s-marquee-mask:has(.s-marquee-slow) {
+  .s-marquee-mask {
     overflow-x: auto;
   }
 
-  .s-marquee-slow > [aria-hidden="true"] {
+  .s-marquee > [aria-hidden="true"] {
     display: none;
   }
 }

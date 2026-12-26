@@ -17,7 +17,7 @@ export function RoleHero({ role, family }: { role: Role; family: RoleFamily }) {
       <Drift shape="bar" size={11} delay={2} className="top-28 right-[5%]" />
       <Drift shape="rivet" size={3} depth="far" delay={6} className="right-[14%] bottom-16" />
 
-      <div aria-hidden="true" className="absolute top-36 left-[2.5%] hidden w-64 -rotate-[8deg] xl:block">
+      <div aria-hidden="true" className="absolute top-36 left-[2.5%] hidden w-64 -rotate-[8deg] min-[90rem]:block">
         <JobCard role={role} className="shadow-[0_40px_80px_-40px_rgba(11,12,14,0.45)]" />
       </div>
 

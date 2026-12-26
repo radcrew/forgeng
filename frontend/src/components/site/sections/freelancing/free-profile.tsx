@@ -16,7 +16,7 @@ export function FreeProfile() {
         <div className="min-w-0 flex-1">
           <figcaption className="flex items-center gap-2 text-sm font-semibold text-graphite">
             Your profile
-            <BadgeCheck aria-hidden="true" className="h-4 w-4 text-[#2f9e6b]" />
+            <BadgeCheck aria-hidden="true" className="h-4 w-4 text-leaf-deep" />
           </figcaption>
           <p className="u-title mt-1 text-2xl leading-tight text-ink">{title}</p>
         </div>

@@ -306,6 +306,9 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
       puff.dispose();
       light.dispose();
       renderer.dispose();
+      // Give the WebGL context back now, not at garbage collection, so visits
+      // back and forth never reach the browser's limit of live contexts.
+      renderer.forceContextLoss();
     },
   };
 }

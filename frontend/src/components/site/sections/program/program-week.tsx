@@ -1,10 +1,10 @@
-import { Accent, Container, Drift, Section, SectionHeading } from "@components/site/ui";
+import { Accent, Container, Drift, SampleNote, Section, SectionHeading } from "@components/site/ui";
 import { PROGRAM_WEEK } from "@constants/site";
 
 /**
- * A normal week as one card with five days, split by thin lines. A thin line of heat runs along
- * the top, from cool on Monday to forge orange on Friday, the day students
- * show what they shipped.
+ * A normal week as one card with five days, split by thin lines. A thin line
+ * of heat runs along the top, from cool on Monday to forge orange on Friday,
+ * the day students show what they shipped.
  */
 export function ProgramWeek() {
   return (
@@ -30,11 +30,8 @@ export function ProgramWeek() {
             className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-panel-sky via-panel-amber to-forge"
           />
           {PROGRAM_WEEK.map(({ day, title, text, icon: Icon }) => (
-            <li
-              key={day}
-              className="bg-[#fffdf6] p-7 sm:p-8"
-            >
-              <p className="s-eyebrow text-ink/55">{day}</p>
+            <li key={day} className="bg-paper-warm p-7 sm:p-8">
+              <p className="s-eyebrow text-ink/70">{day}</p>
               <span className="mt-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-paper">
                 <Icon aria-hidden="true" className="h-5 w-5" />
               </span>
@@ -43,6 +40,7 @@ export function ProgramWeek() {
             </li>
           ))}
         </ol>
+        <SampleNote className="mt-6">A sample week, until the first cohort starts</SampleNote>
       </Container>
     </Section>
   );

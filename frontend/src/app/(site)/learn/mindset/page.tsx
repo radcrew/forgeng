@@ -14,7 +14,7 @@ const Page = () => (
     <TrackHero
       name="Mindset"
       headline={["Think like the engineers", "companies keep."]}
-      intro="Skills get you hired. Mindset gets you trusted. These are the habits US and Canadian companies look for, and you practise them on every task."
+      intro="Skills get you hired. Mindset gets you trusted. These are the habits US and Canadian companies look for, and you practice them on every task."
       glows={["teal", "rose"]}
     >
       <MindMap />

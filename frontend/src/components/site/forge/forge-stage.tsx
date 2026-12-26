@@ -8,7 +8,7 @@ import { FORGE_STEPS } from "@constants/site";
 /**
  * The forge in the home page hero. The section is several screens tall, and
  * its dark panel stays pinned while the visitor scrolls, so the scroll drives
- * the forge: heat, hammer, quench, and temper.
+ * the forge: heat, hammer, quench, and pass on.
  *
  * three.js loads only in the browser, after the page is ready. People who ask
  * for less motion see the finished mark and all four steps, with no pinning.
@@ -21,13 +21,24 @@ export function ForgeStage() {
   useEffect(() => {
     let cancelled = false;
     let destroy: (() => void) | undefined;
-    void import("./forge-engine").then(({ createForge }) => {
-      const root = stage.current;
-      if (cancelled || !root || !canvas.current) return;
-      const forge = createForge(root, canvas.current, Array.from(root.querySelectorAll<HTMLElement>("[data-forge-step]")));
-      if (forge) destroy = forge.destroy;
-      else root.dataset.forge = "off";
-    });
+    const off = () => {
+      if (stage.current) stage.current.dataset.forge = "off";
+    };
+    // A landscape phone is too short for the pinned forge, so it shows the steps only.
+    if (window.matchMedia("(max-height: 31.25rem)").matches) {
+      off();
+      return;
+    }
+    import("./forge-engine")
+      .then(({ createForge }) => {
+        const root = stage.current;
+        if (cancelled || !root || !canvas.current) return;
+        const forge = createForge(root, canvas.current, Array.from(root.querySelectorAll<HTMLElement>("[data-forge-step]")));
+        if (forge) destroy = forge.destroy;
+        else off();
+      })
+      // If the 3D code cannot load, the panel shows the steps only, as without WebGL.
+      .catch(off);
     return () => {
       cancelled = true;
       destroy?.();

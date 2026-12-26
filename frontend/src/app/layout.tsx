@@ -34,17 +34,17 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Forgeng — Software Engineering Apprenticeship",
+    default: "Forgeng: a software engineering apprenticeship",
     template: "%s | Forgeng",
   },
   description:
-    "A rigorous, mentor-led apprenticeship for aspiring software engineers in the US and Canada. Complete real projects, earn a monthly stipend, get expert code reviews, and grow into a professional engineer — no CS degree required.",
+    "A fully funded, mentor-led apprenticeship for graduates anywhere, working with US and Canadian teams. Complete real projects with a monthly stipend while you learn, get code reviews from working engineers, and grow into a professional engineer. No CS degree required.",
   keywords: [
     "software engineering apprenticeship",
     "learn software engineering",
     "mentorship for developers",
     "coding apprenticeship",
-    "earn while you learn programming",
+    "stipend while you learn programming",
     "software engineering cohort",
     "developer training program",
     "no CS degree required",
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "Forgeng — Software Engineering Apprenticeship",
+    title: "Forgeng: a software engineering apprenticeship",
     description:
-      "A rigorous, mentor-led apprenticeship where you earn a monthly stipend while learning software engineering. Complete real projects, get expert code reviews, no CS degree required.",
+      "A fully funded, mentor-led apprenticeship with a monthly stipend while you learn software engineering. Complete real projects and get code reviews from working engineers. No CS degree required.",
     url: "/",
     siteName: "Forgeng",
     images: [{ url: "/logo.png", alt: "Forgeng" }],
@@ -79,9 +79,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Forgeng — Software Engineering Apprenticeship",
+    title: "Forgeng: a software engineering apprenticeship",
     description:
-      "A rigorous, mentor-led apprenticeship where you earn a monthly stipend while learning software engineering.",
+      "A fully funded, mentor-led apprenticeship with a monthly stipend while you learn software engineering.",
     images: ["/logo.png"],
   },
 };

@@ -1,10 +1,8 @@
 import { MapPin } from "lucide-react";
 
-import type { Role } from "@constants/site";
+import { PANEL_COLORS } from "@components/site/ui";
+import { familyOf, type Role } from "@constants/site";
 import { cn } from "@utils";
-
-// The dot color of each family, matching its first panel.
-const FAMILY_DOT = { engineering: "bg-panel-amber", data: "bg-panel-sky", design: "bg-panel-rose" } as const;
 
 /**
  * A role drawn as a job post: the job a student trains for. The Roles page
@@ -20,7 +18,7 @@ export function JobCard({ role, className }: { role: Role; className?: string })
     >
       <p className="flex items-center justify-between gap-3 text-xs font-semibold text-graphite">
         <span className="flex items-center gap-2">
-          <span aria-hidden="true" className={cn("h-2.5 w-2.5 rounded-full", FAMILY_DOT[role.family])} />
+          <span aria-hidden="true" className={cn("h-2.5 w-2.5 rounded-full", PANEL_COLORS[familyOf(role).panels[0]])} />
           Junior role
         </span>
         <span className="flex items-center gap-1">

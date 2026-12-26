@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { Container, Section } from "@components/site/ui";
+import { Container, panelStyles, Section } from "@components/site/ui";
 import { ROLE_FAMILIES, ROLES } from "@constants/site";
 
 import { JobCard } from "./job-card";
@@ -16,7 +16,7 @@ export function RolesBoard() {
             <section
               key={family.id}
               aria-labelledby={`family-${family.id}`}
-              className={`grid gap-8 rounded-[2.5rem] p-6 sm:p-10 lg:grid-cols-[17rem_1fr] lg:p-12 ${family.panels[0]}`}
+              className={`${panelStyles(family.panels[0])} grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14`}
             >
               <div>
                 <h2 id={`family-${family.id}`} className="u-display text-3xl leading-tight text-ink sm:text-4xl">
@@ -24,7 +24,7 @@ export function RolesBoard() {
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink/75">{family.text}</p>
               </div>
-              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 sm:max-xl:[&>li:last-of-type:nth-of-type(odd)]:col-span-2">
                 {ROLES.filter((role) => role.family === family.id).map((role) => (
                   <li key={role.slug}>
                     <Link

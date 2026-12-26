@@ -16,6 +16,8 @@ import { Forged } from "@components/site/forge";
 import { Accent, ButtonLink, Container, Glow } from "@components/site/ui";
 import { APPLY_LINK, CONTACT_EMAIL, FOOTER_COLUMNS, LEGAL_LINKS, SOCIAL_LINKS } from "@constants/site";
 
+import { CurrentYear } from "./current-year";
+
 // The reasons people write to the team, so each visitor sees their own.
 const REASONS = [
   { icon: GraduationCap, label: "Questions about applying" },
@@ -42,7 +44,7 @@ function ContactPanel() {
       {/* The anvil, where the work happens together. */}
       <Forged kind="anvil" size={19} className="top-1/2 right-[7%] -translate-y-1/2 md:hidden lg:block" />
       <div className="relative max-w-xl">
-        <p className="s-eyebrow text-ink/70">Let&apos;s talk</p>
+        <p className="s-eyebrow text-ink">Let&apos;s talk</p>
         <h2 id="contact-title" className="u-display mt-5 text-5xl leading-[1] sm:text-6xl">
           We are here to help.
         </h2>
@@ -73,15 +75,13 @@ function ContactPanel() {
 }
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="relative isolate pt-8 pb-6 sm:pb-8">
       <Glow color="forge" className="top-0 left-1/2 h-[30rem] w-[min(60rem,100%)] -translate-x-1/2" />
       <Container size="wide">
         <ContactPanel />
 
-        <div className="mt-6 rounded-[2rem] bg-[#fffdf6] px-6 py-10 shadow-[0_20px_50px_-40px_rgba(11,12,14,0.4)] sm:px-10 sm:py-12 lg:px-12">
+        <div className="mt-6 rounded-[2rem] bg-paper-warm px-6 py-10 shadow-[0_20px_50px_-40px_rgba(11,12,14,0.4)] sm:px-10 sm:py-12 lg:px-12">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
             <div>
               <Link href="/" className="inline-flex items-center gap-2.5">
@@ -101,7 +101,7 @@ export function Footer() {
 
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
-                <p className="s-eyebrow text-ink/55">{column.title}</p>
+                <p className="s-eyebrow text-ink/70">{column.title}</p>
                 <ul className="mt-5 space-y-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
@@ -116,7 +116,7 @@ export function Footer() {
 
             <div className="sm:col-span-2 lg:col-span-1">
               <ButtonLink href={APPLY_LINK.href} arrow>
-                Apply now
+                Apply as a student
               </ButtonLink>
             </div>
           </div>
@@ -141,7 +141,7 @@ export function Footer() {
 
           <div className="mt-8 flex flex-col gap-5 border-t border-line pt-6 text-sm text-steel md:flex-row md:items-center md:justify-between">
             <p>
-              © {year} Forgeng. Run by the RadCrew engineering team. Photos from Unsplash.
+              © <CurrentYear /> Forgeng. Run by the RadCrew engineering team. Photos from Unsplash.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <ul className="flex gap-6">

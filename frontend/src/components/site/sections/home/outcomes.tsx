@@ -27,7 +27,7 @@ function HiredRing({ percent }: { percent: number }) {
         cy="50"
         r={radius}
         fill="none"
-        stroke="#16a34a"
+        stroke="var(--color-leaf)"
         strokeWidth="11"
         strokeLinecap="round"
         strokeDasharray={`${(length * percent) / 100} ${length}`}
@@ -120,7 +120,7 @@ export function Outcomes() {
         <article className="relative mt-6 rounded-[2rem] bg-white/80 p-6 shadow-[0_30px_70px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-10 lg:p-14">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
-              <p className="s-eyebrow text-ink/55">Beyond the forge</p>
+              <p className="s-eyebrow text-ink/70">Beyond the forge</p>
               <h3 className="u-display mt-5 text-4xl leading-[1.04] text-ink sm:text-5xl">
                 Certifications that open doors.
               </h3>
@@ -154,7 +154,7 @@ export function Outcomes() {
         {/* The circle of giving back, in one contained dark panel. */}
         <article className="s-on-dark relative mt-6 overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-paper sm:px-12 sm:py-20">
           <div className="relative mx-auto max-w-2xl">
-            <p className="s-eyebrow text-white/55">Paid forward</p>
+            <p className="s-eyebrow text-white/55">Passed forward</p>
             <h3 className="u-display mt-5 text-4xl leading-[1.04] sm:text-5xl">
               Forged here, now <Accent>forging others.</Accent>
             </h3>

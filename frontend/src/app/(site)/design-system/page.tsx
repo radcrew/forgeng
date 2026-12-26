@@ -4,11 +4,11 @@ import {
   Accent,
   Badge,
   ButtonLink,
-  Card,
-  CardScroller,
+  CheckItem,
   Container,
-  Highlight,
   LogoStrip,
+  panelStyles,
+  PanelHeading,
   PhotoFrame,
   SampleNote,
   Section,
@@ -35,23 +35,11 @@ const COLORS = [
   { name: "panel-teal", className: "bg-panel-teal", note: "Step panel two" },
   { name: "panel-rose", className: "bg-panel-rose", note: "Step panel three" },
   { name: "panel-sky", className: "bg-panel-sky", note: "Step panel four" },
+  { name: "leaf", className: "bg-leaf", note: "Checks and passing states" },
+  { name: "paper-warm", className: "bg-paper-warm", note: "Cards on cream" },
 ];
 
-const PORTRAITS = [
-  { photo: PHOTOS.womanBlazer, name: "Amara O.", role: "Backend engineer" },
-  { photo: PHOTOS.manSmiling, name: "Daniel C.", role: "Frontend engineer" },
-  { photo: PHOTOS.womanWhiteShirt, name: "Lena M.", role: "QA automation engineer" },
-  { photo: PHOTOS.womanBraids, name: "Grace M.", role: "Data engineer" },
-  { photo: PHOTOS.youngManGlasses, name: "Tomas R.", role: "Mobile engineer" },
-];
-
-const SCENES = [
-  PHOTOS.pairCoding,
-  PHOTOS.developersAtDesks,
-  PHOTOS.whiteboardSession,
-  PHOTOS.hackathon,
-  PHOTOS.chalkboardPlanning,
-];
+const SCENES = [PHOTOS.whiteboardSession, PHOTOS.chalkboardPlanning, PHOTOS.helpingHand];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -94,7 +82,7 @@ const Page = () => (
             eyebrow="Section heading"
             title={
               <>
-                A <Highlight>fully funded</Highlight> path to engineering
+                A <Accent>fully funded</Accent> path to engineering
               </>
             }
             intro="The intro under a heading. It says in one or two plain sentences why the section matters."
@@ -128,7 +116,7 @@ const Page = () => (
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Badge live>Applications open</Badge>
-          <Badge>Free for students</Badge>
+          <Badge>Fully funded</Badge>
           <SampleNote />
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-4 rounded-3xl bg-ink p-8">
@@ -142,52 +130,16 @@ const Page = () => (
         </div>
       </Block>
 
-      <Block title="Cards and photos">
-        <div className="grid gap-6 md:grid-cols-3">
-          <Card href="#">
-            <PhotoFrame
-              photo={PHOTOS.pairCoding}
-              aspect="aspect-[16/10]"
-              sizes="(min-width: 768px) 30vw, 100vw"
-              className="rounded-none"
-            />
-            <div className="p-6">
-              <p className="u-title text-xl text-ink">A card that is a link</p>
-              <p className="mt-2 text-graphite">It lifts a little on hover.</p>
-            </div>
-          </Card>
-          <Card className="p-6">
-            <p className="u-display text-5xl text-ink">64</p>
-            <p className="mt-3 font-semibold text-ink">A plain card</p>
-            <p className="mt-1 text-graphite">For a number, a step, or a short fact.</p>
-          </Card>
-          <PhotoFrame
-            photo={PHOTOS.whiteboardSession}
-            aspect="aspect-[4/5] md:aspect-auto"
-            sizes="(min-width: 768px) 30vw, 100vw"
-            caption={<p className="font-semibold">A photo with a caption</p>}
-          />
+      <Block title="Panels">
+        <div className={`grid gap-10 lg:grid-cols-2 lg:items-center ${panelStyles("amber")}`}>
+          <div>
+            <PanelHeading eyebrow="A panel" title="Big, colored, and almost full width." />
+          </div>
+          <ul className="grid gap-3">
+            <CheckItem>A checklist line</CheckItem>
+            <CheckItem>Another line, a little longer, to show the wrap</CheckItem>
+          </ul>
         </div>
-      </Block>
-
-      <Block title="Sideways card scroller">
-        <CardScroller label="Sample students">
-          {PORTRAITS.map((p) => (
-            <PhotoFrame
-              key={p.name}
-              photo={p.photo}
-              aspect="aspect-[4/5]"
-              focus="top"
-              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 80vw"
-              caption={
-                <>
-                  <p className="u-title text-lg">{p.name}</p>
-                  <p className="text-sm text-white/75">{p.role}</p>
-                </>
-              }
-            />
-          ))}
-        </CardScroller>
       </Block>
 
       <Block title="Logo strip">
@@ -195,10 +147,10 @@ const Page = () => (
       </Block>
 
       <Block title="Photo set">
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid gap-4 sm:grid-cols-3">
           {SCENES.map((photo) => (
             <li key={photo.src}>
-              <PhotoFrame photo={photo} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 18vw, 45vw" className="rounded-2xl" />
+              <PhotoFrame photo={photo} aspect="aspect-[4/3]" sizes="(min-width: 640px) 30vw, 100vw" className="rounded-2xl" />
             </li>
           ))}
         </ul>

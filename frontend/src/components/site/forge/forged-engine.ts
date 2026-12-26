@@ -12,7 +12,7 @@ import {
 } from "three";
 
 import { canDraw3D, FORGED_STEEL, glowColor, glowStrength, RAW_STEEL, studioLight } from "./metal";
-import { type ForgedKind, forgedGeometry } from "./shapes";
+import { type ForgedKind, forgedGeometry, isForgedKind } from "./shapes";
 
 /*
  * Draws the forged objects of the public site, such as the hammer and the
@@ -134,7 +134,8 @@ export function createForgedEngine(canvas: HTMLCanvasElement): ForgedEngine | nu
   const scan = () => {
     clear();
     document.querySelectorAll<HTMLElement>("[data-forged]").forEach((box, index) => {
-      const kind = box.dataset.forged as ForgedKind;
+      const kind = box.dataset.forged;
+      if (!isForgedKind(kind)) return;
       const geometry = forgedGeometry(kind);
       geometry.computeBoundingBox();
       const size = geometry.boundingBox!.getSize(new Vector3());
@@ -237,6 +238,8 @@ export function createForgedEngine(canvas: HTMLCanvasElement): ForgedEngine | nu
       clear();
       light.dispose();
       renderer.dispose();
+      // Give the WebGL context back now, not at garbage collection.
+      renderer.forceContextLoss();
     },
   };
 }

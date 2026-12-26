@@ -6,7 +6,7 @@ import { JobCard } from "./job-card";
 // Three posts fanned out, one from each family, like offers on a desk.
 const FAN = [
   { slug: "ui-ux-designer", className: "top-0 right-0 rotate-[6deg]" },
-  { slug: "ai-engineer", className: "top-28 right-44 -rotate-[6deg]" },
+  { slug: "ai-engineer", className: "top-28 right-24 -rotate-[6deg] xl:right-44" },
   { slug: "frontend-engineer", className: "top-56 right-6 rotate-[2deg]" },
 ];
 

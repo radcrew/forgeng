@@ -19,7 +19,7 @@ const DIFF = [
 
 const LINE_STYLES: Record<string, string> = {
   "-": "bg-[#f0531c]/15 text-[#ffb59a]",
-  "+": "bg-[#2f9e6b]/20 text-[#9fe3c2]",
+  "+": "bg-leaf/20 text-leaf-soft",
   " ": "text-white/60",
 };
 
@@ -29,7 +29,7 @@ function ReviewCard() {
     <figure className="overflow-hidden rounded-[2rem] bg-ink text-paper shadow-[0_40px_80px_-40px_rgba(11,12,14,0.6)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
         <p className="font-semibold">Round the total after tax</p>
-        <span className="flex items-center gap-1.5 rounded-full bg-[#2f9e6b]/20 px-3 py-1 text-xs font-semibold text-[#9fe3c2]">
+        <span className="flex items-center gap-1.5 rounded-full bg-leaf/20 px-3 py-1 text-xs font-semibold text-leaf-soft">
           <Check aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={3} />
           Approved
         </span>

@@ -20,7 +20,7 @@ export const FAQ_TOPICS: QuestionTopic[] = [
     questions: [
       {
         question: "Do I need experience or a computer science degree?",
-        answer: "No. We choose people for their potential, their positive mind, and their drive. You can start with almost no coding experience.",
+        answer: "No. We choose people for their potential, their positive attitude, and their drive. You can start with almost no coding experience.",
         top: true,
       },
       {

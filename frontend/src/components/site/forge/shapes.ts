@@ -124,3 +124,6 @@ const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry,
 
 /** Builds a forged object, centered on its middle. */
 export const forgedGeometry = (kind: ForgedKind) => BUILDERS[kind]().center();
+
+/** True for a name that has a forged shape, so a wrong data value is skipped instead of throwing. */
+export const isForgedKind = (value: string | undefined): value is ForgedKind => value !== undefined && value in BUILDERS;

@@ -1,9 +1,11 @@
+import type { PanelColor } from "./panels";
+
 /** The three families of roles. Each family has its own two panel colors. */
 export interface RoleFamily {
   id: "engineering" | "data" | "design";
   name: string;
   text: string;
-  panels: [string, string];
+  panels: [PanelColor, PanelColor];
 }
 
 export const ROLE_FAMILIES: RoleFamily[] = [
@@ -11,19 +13,19 @@ export const ROLE_FAMILIES: RoleFamily[] = [
     id: "engineering",
     name: "Engineering",
     text: "You build the product: the screens, the servers, and the apps.",
-    panels: ["bg-panel-amber", "bg-panel-teal"],
+    panels: ["amber", "teal"],
   },
   {
     id: "data",
     name: "Data, AI, and cloud",
     text: "You make the product smart, reliable, and fast to ship.",
-    panels: ["bg-panel-sky", "bg-panel-amber"],
+    panels: ["sky", "amber"],
   },
   {
     id: "design",
     name: "Design",
     text: "You decide how the product looks, feels, and works for people.",
-    panels: ["bg-panel-rose", "bg-panel-sky"],
+    panels: ["rose", "sky"],
   },
 ];
 

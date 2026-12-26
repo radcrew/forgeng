@@ -10,7 +10,7 @@ const FORGE_COLUMN = 1;
 /** One mark in the table: a check for yes, a cross for no. */
 function Mark({ yes, path }: { yes: boolean; path: string }) {
   return yes ? (
-    <span className="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-[#16a34a]">
+    <span className="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-leaf">
       <Check aria-label={`${path}: yes`} className="h-3.5 w-3.5 text-white" strokeWidth={3.5} />
     </span>
   ) : (

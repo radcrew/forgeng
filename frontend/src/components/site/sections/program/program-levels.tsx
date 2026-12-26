@@ -14,7 +14,7 @@ function TemperSwatch({ level }: { level: ProgramLevel }) {
         aria-hidden="true"
         className="absolute inset-y-0 left-[18%] w-1/4 -skew-x-12 bg-gradient-to-r from-white/0 via-white/35 to-white/0"
       />
-      <span className="s-eyebrow absolute bottom-4 left-5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+      <span className="s-eyebrow absolute bottom-4 left-5 rounded-full bg-white/85 px-2.5 py-1 text-ink">
         {level.temper}
       </span>
     </div>
@@ -56,7 +56,7 @@ export function ProgramLevels() {
           className="mx-2 hidden h-2 rounded-full lg:block"
           style={{ background: `linear-gradient(90deg, ${scale})` }}
         />
-        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4">
+        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-6 xl:grid-cols-4">
           {PROGRAM_LEVELS.map((level, index) => (
             <li
               key={level.title}
@@ -64,14 +64,14 @@ export function ProgramLevels() {
             >
               <TemperSwatch level={level} />
               <div className="flex flex-1 flex-col px-4 pt-6 pb-5 sm:px-5">
-                <p className="s-eyebrow text-ink/55">
+                <p className="s-eyebrow text-ink/70">
                   <span className="u-nums">Level {String(index + 1).padStart(2, "0")}</span>
                   <span className="mx-2 text-ink/25">·</span>
                   {level.weeks}
                 </p>
                 <h3 className="u-display mt-3 text-3xl text-ink">{level.title}</h3>
-                <p className="mt-3 leading-relaxed text-graphite">{level.text}</p>
-                <dl className="mt-auto grid gap-3 border-t border-ink/10 pt-5 text-sm [&:not(:first-child)]:mt-6">
+                <p className="mt-3 mb-6 leading-relaxed text-graphite">{level.text}</p>
+                <dl className="mt-auto grid gap-3 border-t border-ink/10 pt-5 text-sm">
                   {(
                     [
                       ["You build", level.build],
@@ -80,7 +80,7 @@ export function ProgramLevels() {
                     ] as const
                   ).map(([term, value]) => (
                     <div key={term} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                      <dt className="font-semibold text-ink/55">{term}</dt>
+                      <dt className="font-semibold text-ink/70">{term}</dt>
                       <dd className="font-medium text-ink">{value}</dd>
                     </div>
                   ))}

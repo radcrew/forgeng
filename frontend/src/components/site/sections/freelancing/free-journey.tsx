@@ -16,7 +16,7 @@ function JourneyStep({ step, index }: { step: (typeof CLIENT_JOURNEY)[number]; i
       <ul className="grid gap-2">
         {step.tips.map((tip) => (
           <li key={tip} className="flex items-center gap-4 rounded-[1.5rem] bg-white/85 p-5 font-medium text-ink ring-1 ring-white">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2f9e6b] text-white">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-leaf text-white">
               <Check aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
             </span>
             {tip}

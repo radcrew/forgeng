@@ -1,3 +1,6 @@
+import type { PanelColor } from "./panels";
+import type { LevelNumber } from "./program";
+
 /**
  * The skills a junior engineer needs at work, shown as an alloy: each skill
  * is an element tile, and the four groups mix into one engineer. `level` is
@@ -9,7 +12,7 @@ export interface Skill {
   symbol: string;
   name: string;
   text: string;
-  level: 1 | 2 | 3 | 4;
+  level: LevelNumber;
 }
 
 export interface SkillGroup {
@@ -18,7 +21,7 @@ export interface SkillGroup {
   /** The tile color, written out in full so Tailwind can see the class. */
   tile: string;
   /** The two solid panel colors on each skill page of this group. */
-  panels: [string, string];
+  panels: [PanelColor, PanelColor];
   skills: Skill[];
 }
 
@@ -27,7 +30,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     name: "Languages",
     text: "The words you write software in.",
     tile: "bg-panel-amber/45",
-    panels: ["bg-panel-amber", "bg-panel-teal"],
+    panels: ["amber", "teal"],
     skills: [
       { symbol: "Ts", slug: "typescript", name: "TypeScript", text: "Safe, readable code for the web.", level: 1 },
       { symbol: "Py", slug: "python", name: "Python", text: "Scripts, data, and back ends.", level: 2 },
@@ -38,7 +41,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     name: "Product",
     text: "The parts real users touch.",
     tile: "bg-panel-sky/40",
-    panels: ["bg-panel-sky", "bg-panel-amber"],
+    panels: ["sky", "amber"],
     skills: [
       { symbol: "Re", slug: "react", name: "React", text: "Interfaces built from small parts.", level: 1 },
       { symbol: "Nx", slug: "nextjs", name: "Next.js", text: "Full web apps, fast by default.", level: 2 },
@@ -50,7 +53,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     name: "Craft",
     text: "How professionals work every day.",
     tile: "bg-panel-teal/35",
-    panels: ["bg-panel-teal", "bg-panel-rose"],
+    panels: ["teal", "rose"],
     skills: [
       { symbol: "Gt", slug: "git", name: "Git", text: "Branches, pull requests, history.", level: 1 },
       { symbol: "Te", slug: "testing", name: "Testing", text: "Prove it works, keep it working.", level: 1 },
@@ -63,7 +66,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     name: "People",
     text: "What gets you hired and keeps you growing.",
     tile: "bg-panel-rose/35",
-    panels: ["bg-panel-rose", "bg-panel-sky"],
+    panels: ["rose", "sky"],
     skills: [
       { symbol: "En", slug: "english", name: "English", text: "Clear in meetings and in writing.", level: 1 },
       { symbol: "Wr", slug: "writing", name: "Writing", text: "Docs and messages people read.", level: 2 },

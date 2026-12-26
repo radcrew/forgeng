@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -18,20 +18,28 @@ export const navTabStyles = (active: boolean) =>
 /**
  * A header tab with a large menu panel below the bar, for wide screens. It
  * opens on hover, or with the small arrow button for keyboard users, and it
- * closes on Escape, when focus leaves it, or when a link is followed.
+ * closes on Escape, when focus leaves it, or when a link is followed. A menu
+ * opened with the button stays open when the mouse moves away, and Escape
+ * returns focus to the button.
  */
 export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
   const pathname = usePathname() ?? "/";
   // The panel remembers the page it was opened on, so it closes by itself
-  // as soon as a link moves to another page.
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === pathname;
+  // as soon as a link moves to another page. It also remembers whether the
+  // button opened it, so moving the mouse away does not close it then.
+  const [openOn, setOpenOn] = useState<{ page: string; byClick: boolean } | null>(null);
+  const open = openOn?.page === pathname;
+  const byClick = open && openOn?.byClick === true;
   const panelId = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenOn(null);
+      if (event.key !== "Escape") return;
+      if (panel.current?.contains(document.activeElement)) toggle.current?.focus();
+      setOpenOn(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -41,8 +49,12 @@ export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
 
   return (
     <li
-      onMouseEnter={() => setOpenOn(pathname)}
-      onMouseLeave={close}
+      onMouseEnter={() => {
+        if (!open) setOpenOn({ page: pathname, byClick: false });
+      }}
+      onMouseLeave={() => {
+        if (!byClick) close();
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close();
       }}
@@ -52,8 +64,9 @@ export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
           {item.label}
         </Link>
         <button
+          ref={toggle}
           type="button"
-          onClick={() => setOpenOn(open ? null : pathname)}
+          onClick={() => setOpenOn(byClick ? null : { page: pathname, byClick: true })}
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={`${item.label} menu`}
@@ -63,11 +76,12 @@ export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
         </button>
       </div>
 
-      {open && item.menu && (
+      {item.menu && (
         // The top padding bridges the gap below the bar, so the pointer can
         // move into the panel without closing it. The panel is solid, because
-        // a blur inside the blurred bar would not show.
-        <div id={panelId} className="absolute inset-x-0 top-full pt-2">
+        // a blur inside the blurred bar would not show. It is always in the
+        // page, hidden when closed, so the button always points to it.
+        <div ref={panel} id={panelId} hidden={!open} className="absolute inset-x-0 top-full pt-2">
           <div className="grid gap-2 rounded-[2rem] border border-white bg-paper p-3 shadow-[0_30px_60px_-30px_rgba(11,12,14,0.45)] lg:grid-cols-[1fr_17rem]">
             <ul className="grid gap-1 sm:grid-cols-2">
               {item.menu.map(({ name, href, short, icon: Icon, glow }) => (

@@ -31,8 +31,8 @@ const Page = async ({ params }: SkillPageProps) => {
   return (
     <>
       <SkillHero skill={skill} group={group} detail={detail} />
-      <SkillHow skill={skill} detail={detail} panel={group.panels[0]} />
-      <SkillWork detail={detail} panel={group.panels[1]} />
+      <SkillHow skill={skill} detail={detail} color={group.panels[0]} />
+      <SkillWork detail={detail} color={group.panels[1]} />
       <SkillPath skill={skill} detail={detail} />
     </>
   );

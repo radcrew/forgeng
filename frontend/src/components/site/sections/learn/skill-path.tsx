@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Accent, ButtonLink, Container, Drift, Section, SectionHeading } from "@components/site/ui";
-import { findSkill, PROGRAM_LEVELS, type Skill, type SkillDetail } from "@constants/site";
+import { findSkill, PROGRAM_LEVELS, type Skill, type SkillDetail, temperGradient } from "@constants/site";
 import { cn } from "@utils";
 
 /**
@@ -33,14 +33,13 @@ export function SkillPath({ skill, detail }: { skill: Skill; detail: SkillDetail
               <li
                 key={level.temper}
                 className={cn(
-                  "rounded-3xl p-5 transition-opacity",
-                  // Pale straw needs dark text. The darker tempers take white.
-                  index === 0 ? "text-ink" : "text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.3)]",
+                  "flex flex-col items-start rounded-3xl p-5 transition-opacity",
+                  index === 0 ? "text-ink" : "text-white",
                   used ? "opacity-100" : "opacity-30 grayscale",
                 )}
-                style={{ background: `linear-gradient(150deg, ${level.colors[0]}, ${level.colors[1]} 45%, ${level.colors[2]})` }}
+                style={{ background: temperGradient(level.colors, index) }}
               >
-                <p className="s-eyebrow">
+                <p className="s-eyebrow rounded-full bg-white/85 px-2.5 py-1 text-ink">
                   Level {index + 1} · {level.temper}
                 </p>
                 <p className="u-title mt-8 text-xl">{level.title}</p>

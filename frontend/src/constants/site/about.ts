@@ -26,7 +26,7 @@ export const ABOUT_STORIES: AboutStory[] = [
   {
     eyebrow: "Our mission",
     title: "We forge job-ready engineers, at no cost to them.",
-    text: "We choose graduates with potential, fund their training with a monthly stipend, and give them real work reviewed by working engineers, until they are ready for their first job.",
+    text: "We choose graduates with potential, cover their training and give them a monthly stipend, and give them real work reviewed by working engineers, until they are ready for their first job.",
     photo: PHOTOS.chalkboardPlanning,
     side: "right",
     focus: "object-[50%_35%]",
@@ -49,7 +49,7 @@ export const ABOUT_PRINCIPLES: AboutPrinciple[] = [
     text: "Students learn on real product tasks, with reviews from working engineers.",
   },
   {
-    title: "Paid forward",
+    title: "Passed forward",
     text: "Graduates support the next cohort, so the program keeps running.",
   },
 ];

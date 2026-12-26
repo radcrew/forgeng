@@ -46,7 +46,10 @@ export function canDraw3D() {
 /** A soft studio light that metal can reflect, so steel looks like steel. */
 export function studioLight(renderer: WebGLRenderer): { texture: Texture; dispose(): void } {
   const pmrem = new PMREMGenerator(renderer);
-  const texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const room = new RoomEnvironment();
+  const texture = pmrem.fromScene(room, 0.04).texture;
+  // The room is only needed to bake the light, so it is freed right away.
+  room.dispose();
   return {
     texture,
     dispose() {

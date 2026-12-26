@@ -16,13 +16,6 @@ const scene = (file: string, alt: string): SitePhoto => ({
   height: 1000,
 });
 
-const portrait = (file: string, alt: string): SitePhoto => ({
-  src: `/site/photos/${file}.jpg`,
-  alt,
-  width: 640,
-  height: 800,
-});
-
 const photo = (file: string, alt: string, width: number, height: number): SitePhoto => ({
   src: `/site/photos/${file}.jpg`,
   alt,
@@ -63,45 +56,13 @@ export const PHOTOS = {
     1600,
     1185,
   ),
-  pairCoding: scene(
-    "pair-coding-monitors",
-    "Two developers working side by side in front of monitors full of code",
-  ),
-  developersAtDesks: scene(
-    "developers-at-desks",
-    "Developers working on laptops and monitors at a shared desk",
-  ),
   whiteboardSession: scene(
     "team-whiteboard-session",
     "A team on sofas with laptops while one person presents a whiteboard of notes",
   ),
-  hackathon: scene(
-    "developer-laptop-hackathon",
-    "A developer in a hackathon shirt working on a laptop at a busy table",
-  ),
   chalkboardPlanning: scene(
     "team-chalkboard-planning",
     "A woman sketching a plan on a whiteboard while her team watches",
-  ),
-  youngManGlasses: portrait(
-    "portrait-young-man-glasses",
-    "Close portrait of a smiling young man in round glasses",
-  ),
-  womanBlazer: portrait(
-    "portrait-woman-blazer",
-    "Portrait of a smiling woman in glasses and a pink blazer",
-  ),
-  manSmiling: portrait(
-    "portrait-man-smiling",
-    "Portrait of a smiling young man in glasses",
-  ),
-  womanWhiteShirt: portrait(
-    "portrait-woman-white-shirt",
-    "Portrait of a young woman in a white shirt",
-  ),
-  womanBraids: portrait(
-    "portrait-woman-braids",
-    "Portrait of a smiling woman with braids and folded arms",
   ),
 } satisfies Record<string, SitePhoto>;
 

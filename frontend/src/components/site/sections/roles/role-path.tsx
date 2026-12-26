@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { Accent, ButtonLink, Container, Drift, Section, SectionHeading } from "@components/site/ui";
-import { findRole, PROGRAM_LEVELS, type Role } from "@constants/site";
+import { findRole, PROGRAM_LEVELS, type Role, temperGradient } from "@constants/site";
 import { cn } from "@utils";
 
 /**
@@ -32,13 +32,12 @@ export function RolePath({ role }: { role: Role }) {
             <li
               key={level.temper}
               className={cn(
-                "flex flex-col rounded-3xl p-6",
-                // Pale straw needs dark text. The darker tempers take white.
-                index === 0 ? "text-ink" : "text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.3)]",
+                "flex flex-col items-start rounded-3xl p-6",
+                index === 0 ? "text-ink" : "text-white",
               )}
-              style={{ background: `linear-gradient(150deg, ${level.colors[0]}, ${level.colors[1]} 45%, ${level.colors[2]})` }}
+              style={{ background: temperGradient(level.colors, index) }}
             >
-              <p className="s-eyebrow">
+              <p className="s-eyebrow rounded-full bg-white/85 px-2.5 py-1 text-ink">
                 Level {index + 1} · {level.title}
               </p>
               <p className="u-title mt-10 text-xl leading-snug">{role.levels[index]}</p>

@@ -20,7 +20,7 @@ export function MindBusiness() {
               Every task has a <Accent>why.</Accent>
             </>
           }
-          intro="Code is not the goal. A product that works, for real users, for the business. Engineers who see that chain get trusted with bigger work."
+          intro="Code is not the goal. The goal is a product that works for real users and for the business. Engineers who see that chain get trusted with bigger work."
         />
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">

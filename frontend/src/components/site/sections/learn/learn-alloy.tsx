@@ -1,41 +1,38 @@
 import Link from "next/link";
 
 import { Accent, Container, Drift, Section, SectionHeading } from "@components/site/ui";
-import { PROGRAM_LEVELS, SKILL_GROUPS, type Skill } from "@constants/site";
+import { levelFor, PROGRAM_LEVELS, SKILL_GROUPS, type Skill } from "@constants/site";
 
 /** The number of the first tile in each group, so tiles count up across rows. */
 const FIRST_NUMBERS = SKILL_GROUPS.map((_, index) =>
   SKILL_GROUPS.slice(0, index).reduce((count, group) => count + group.skills.length, 1),
 );
 
-/** The temper color of the level where a skill is first used. */
-const levelOf = (skill: Skill) => PROGRAM_LEVELS[skill.level - 1];
-
 /** One skill as an element tile: its number, symbol, name, and first level. It opens the skill's page. */
 function SkillTile({ skill, number, tile }: { skill: Skill; number: number; tile: string }) {
-  const level = levelOf(skill);
+  const level = levelFor(skill.level);
   return (
     <li>
       <Link
         href={`/learn/skills/${skill.slug}`}
         className={`flex h-full flex-col rounded-3xl p-5 ring-1 ring-white/70 transition-transform duration-300 hover:-translate-y-1 ${tile}`}
       >
-      <div className="flex items-center justify-between">
-        <span className="u-nums text-xs font-semibold text-ink/55">{String(number).padStart(2, "0")}</span>
-        <span
-          title={`First used in level ${skill.level}, ${level?.temper}`}
-          className="h-3 w-3 rounded-full ring-2 ring-white/80"
-          style={{ background: level?.colors[1] }}
-        />
-      </div>
-      <p aria-hidden="true" className="u-display mt-4 text-5xl leading-none text-ink">
-        {skill.symbol}
-      </p>
-      <h3 className="mt-4 font-semibold text-ink">{skill.name}</h3>
-      <p className="mt-1 text-sm leading-snug text-graphite">{skill.text}</p>
-      <p className="sr-only">
-        First used in level {skill.level}, {level?.title}.
-      </p>
+        <div className="flex items-center justify-between">
+          <span className="u-nums text-xs font-semibold text-ink/70">{String(number).padStart(2, "0")}</span>
+          <span
+            title={`First used in level ${skill.level}, ${level.temper}`}
+            className="h-3 w-3 rounded-full ring-2 ring-white/80"
+            style={{ background: level.colors[1] }}
+          />
+        </div>
+        <p aria-hidden="true" className="u-display mt-4 text-5xl leading-none text-ink">
+          {skill.symbol}
+        </p>
+        <h3 className="mt-4 font-semibold text-ink">{skill.name}</h3>
+        <p className="mt-1 text-sm leading-snug text-graphite">{skill.text}</p>
+        <p className="sr-only">
+          First used in level {skill.level}, {level.title}.
+        </p>
       </Link>
     </li>
   );
@@ -76,7 +73,7 @@ export function LearnAlloy() {
 
           <div className="mt-10 space-y-8 lg:space-y-5">
             {SKILL_GROUPS.map((group, groupIndex) => (
-              <div key={group.name} className="grid gap-4 lg:grid-cols-[13rem_1fr] lg:items-center lg:gap-6">
+              <div key={group.name} className="grid gap-4 xl:grid-cols-[13rem_1fr] xl:items-center xl:gap-6">
                 <div>
                   <h3 className="u-title text-xl text-ink">{group.name}</h3>
                   <p className="mt-1 text-sm text-graphite">{group.text}</p>

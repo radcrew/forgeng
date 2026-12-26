@@ -1,7 +1,7 @@
 import { Accent, Container, Drift, Section, SectionHeading } from "@components/site/ui";
 import { INTERVIEW_ROUNDS } from "@constants/site";
 
-/** The usual interview rounds as one track, each with how students practise it. */
+/** The usual interview rounds as one track, each with how students practice it. */
 export function HuntInterviews() {
   return (
     <Section id="interviews" className="isolate scroll-mt-24">
@@ -12,13 +12,13 @@ export function HuntInterviews() {
           eyebrow="3 · The interviews"
           title={
             <>
-              Five rounds. You practise <Accent>every one.</Accent>
+              Five rounds. You practice <Accent>every one.</Accent>
             </>
           }
-          intro="Most companies interview in the same few rounds. You practise each one with working engineers before the real thing."
+          intro="Most companies interview in the same few rounds. You practice each one with working engineers before the real thing."
         />
 
-        <ol className="relative mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="relative mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 sm:max-lg:[&>li:last-of-type:nth-of-type(odd)]:col-span-2">
           <span aria-hidden="true" className="absolute top-[1.15rem] right-[10%] left-[10%] hidden h-px bg-line lg:block" />
           {INTERVIEW_ROUNDS.map((round, index) => (
             <li key={round.title} className="relative flex flex-col">

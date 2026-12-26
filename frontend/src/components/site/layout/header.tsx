@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -26,11 +26,16 @@ export function Header() {
   const setOpen = (value: boolean) => setOpenOn(value ? pathname : null);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  // Escape closes the phone menu, as people expect from any menu.
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the phone menu, as people expect from any menu, and sends
+  // focus back to the menu button so keyboard users keep their place.
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenOn(null);
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      toggle.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -77,6 +82,7 @@ export function Header() {
             </ButtonLink>
             <ButtonLink href={APPLY_LINK.href}>{APPLY_LINK.label}</ButtonLink>
             <button
+              ref={toggle}
               type="button"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
