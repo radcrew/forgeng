@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Accent, Container, Drift, Section, SectionHeading } from "@components/site/ui";
 import { PROGRAM_LEVELS, SKILL_GROUPS, type Skill } from "@constants/site";
 
@@ -9,11 +11,15 @@ const FIRST_NUMBERS = SKILL_GROUPS.map((_, index) =>
 /** The temper color of the level where a skill is first used. */
 const levelOf = (skill: Skill) => PROGRAM_LEVELS[skill.level - 1];
 
-/** One skill as an element tile: its number, symbol, name, and first level. */
+/** One skill as an element tile: its number, symbol, name, and first level. It opens the skill's page. */
 function SkillTile({ skill, number, tile }: { skill: Skill; number: number; tile: string }) {
   const level = levelOf(skill);
   return (
-    <li className={`flex flex-col rounded-3xl p-5 ring-1 ring-white/70 transition-transform duration-300 hover:-translate-y-1 ${tile}`}>
+    <li>
+      <Link
+        href={`/learn/${skill.slug}`}
+        className={`flex h-full flex-col rounded-3xl p-5 ring-1 ring-white/70 transition-transform duration-300 hover:-translate-y-1 ${tile}`}
+      >
       <div className="flex items-center justify-between">
         <span className="u-nums text-xs font-semibold text-ink/55">{String(number).padStart(2, "0")}</span>
         <span
@@ -30,6 +36,7 @@ function SkillTile({ skill, number, tile }: { skill: Skill; number: number; tile
       <p className="sr-only">
         First used in level {skill.level}, {level?.title}.
       </p>
+      </Link>
     </li>
   );
 }
