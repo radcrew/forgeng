@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@components/site/sections";
-import { Accent } from "@components/site/ui";
+import { TrackHero } from "@components/site/sections/learn";
+import { MindBusiness, MindEdges, MindMap, MindOwnership, MindRemote } from "@components/site/sections/mindset";
 
 export const metadata: Metadata = {
   title: "Mindset",
-  description: "Own the result, ask why, look for the edge cases, and see the business behind every task.",
+  description:
+    "Ownership, curiosity, edge cases, and business sense: the habits US and Canadian companies look for in the engineers they hire.",
 };
 
 const Page = () => (
-  <PageIntro
-    eyebrow="Mindset"
-    title={
-      <>
-        Think like the engineers <Accent>companies hire.</Accent>
-      </>
-    }
-    intro="Own the result, ask why, look for the edge cases, and see the business behind every task."
-  />
+  <>
+    <TrackHero
+      name="Mindset"
+      headline={["Think like the engineers", "companies keep."]}
+      intro="Skills get you hired. Mindset gets you trusted. These are the habits US and Canadian companies look for, and you practise them on every task."
+      glows={["teal", "rose"]}
+    >
+      <MindMap />
+    </TrackHero>
+    <MindOwnership />
+    <MindEdges />
+    <MindBusiness />
+    <MindRemote />
+  </>
 );
 
 export default Page;
