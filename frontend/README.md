@@ -46,7 +46,9 @@ Sign in at `/sign-in` with an email that exists in the database (run
 
 | Route                     | Purpose                                       |
 | ------------------------- | --------------------------------------------- |
-| `/`                       | Marketing landing page                        |
+| `/`                       | Public site home page                         |
+| `/program`, `/learn`, `/guides`, `/faq`, `/about` | Public site pages (`app/(site)`) |
+| `/learn/roles/[slug]`, `/learn/skills/[slug]` | A page for every role and skill |
 | `/apply`                  | 3-step application form → `POST /api/applications` |
 | `/sign-in`, `/sign-up`    | Email sign-in (dev header auth → `/account/me`) |
 | `/student`                | Student dashboard                             |
@@ -68,9 +70,10 @@ src/
 │   ├── common/          # Reusable app patterns (FormDialog, DetailSheet, …)
 │   ├── layout/          # Role-aware sidebar layout
 │   ├── shared/          # Cross-route page chrome (PageHeader, EmptyState, …)
+│   ├── site/            # Public site: header, footer, sections, 3D forge
 │   └── ui/              # shadcn/ui primitives
-├── constants/           # Static config per area (like `landing/`)
-│   ├── landing/         # Marketing page copy & assets metadata
+├── constants/           # Static config per area (like `site/`)
+│   ├── site/            # Public site copy: pages, roles, skills, navigation
 │   ├── applications/    # Status variants, filter tabs, apply form schema
 │   ├── cohorts/
 │   ├── submissions/
