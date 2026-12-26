@@ -41,7 +41,7 @@ export function ForgeStage() {
       className="group/forge relative h-[280vh] motion-reduce:h-auto data-[forge=off]:h-auto"
     >
       <div className="sticky top-0 flex h-svh flex-col pt-24 pb-4 motion-reduce:static motion-reduce:h-[44rem] group-data-[forge=off]/forge:static group-data-[forge=off]/forge:h-auto sm:pb-6">
-        <Container className="flex min-h-0 flex-1 flex-col">
+        <Container size="wide" className="flex min-h-0 flex-1 flex-col">
           <div className="s-forge relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2.25rem] px-5 pt-6 pb-5 text-paper shadow-[0_40px_80px_-40px_rgba(11,12,14,0.6)] sm:px-10 sm:pt-9 sm:pb-8">
             <div className="flex items-start justify-between gap-4">
               <div>

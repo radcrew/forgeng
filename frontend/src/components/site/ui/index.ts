@@ -8,5 +8,6 @@ export { LogoStrip } from "./logo-strip";
 export { PhotoFrame } from "./photo-frame";
 export { SampleNote } from "./sample-note";
 export { Section, type SectionTone } from "./section";
+export { Drift, type DriftShape } from "./drift";
 export { Glow } from "./glow";
 export { ToptalBadge } from "./toptal-badge";

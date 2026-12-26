@@ -78,7 +78,7 @@ export function Footer() {
   return (
     <footer className="relative isolate pt-8 pb-6 sm:pb-8">
       <Glow color="forge" className="top-0 left-1/2 h-[30rem] w-[min(60rem,100%)] -translate-x-1/2" />
-      <Container>
+      <Container size="wide">
         <ContactPanel />
 
         <div className="mt-6 rounded-[2rem] bg-[#fffdf6] px-6 py-10 shadow-[0_20px_50px_-40px_rgba(11,12,14,0.4)] sm:px-10 sm:py-12 lg:px-12">

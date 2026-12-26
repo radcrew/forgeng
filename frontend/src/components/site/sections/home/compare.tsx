@@ -1,7 +1,6 @@
 import { Check, X } from "lucide-react";
 
-import { Forged } from "@components/site/forge";
-import { Accent, Container, Glow, Section, SectionHeading } from "@components/site/ui";
+import { Accent, Container, Drift, Glow, Section, SectionHeading } from "@components/site/ui";
 import { PATH_ROWS, PATHS } from "@constants/site";
 import { cn } from "@utils";
 
@@ -28,10 +27,10 @@ function Mark({ yes, path }: { yes: boolean; path: string }) {
  */
 export function Compare() {
   return (
-    <Section id="the-problem">
+    <Section id="the-problem" className="isolate">
       <Glow color="teal" className="top-[40%] -left-48 h-[32rem] w-[32rem]" />
-      {/* Raw talent: an ingot nobody has shaped yet. */}
-      <Forged kind="ingot" size={14} className="top-6 right-[4%] md:hidden xl:block" />
+      <Drift shape="ring" size={9} className="top-14 right-[7%]" />
+      <Drift shape="rivet" size={2.5} depth="far" delay={6} className="top-[22rem] left-[6%]" />
 
       <Container>
         <SectionHeading

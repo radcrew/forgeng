@@ -1,6 +1,6 @@
 import { CodeXml, HandCoins, HeartHandshake } from "lucide-react";
 
-import { Accent, Container, Glow, Section, SectionHeading } from "@components/site/ui";
+import { Accent, Container, Drift, Glow, Section, SectionHeading } from "@components/site/ui";
 import { ABOUT_PRINCIPLES } from "@constants/site";
 
 // One icon and panel color per idea, written out in full so Tailwind can see them.
@@ -13,8 +13,10 @@ const LOOKS = [
 /** How the program works, in three colored panels like the steps on the home page. */
 export function AboutApproach() {
   return (
-    <Section className="pt-0 sm:pt-0 lg:pt-0">
+    <Section className="isolate pt-0 sm:pt-0 lg:pt-0">
       <Glow color="sky" className="top-1/3 -left-48 h-[32rem] w-[32rem]" />
+      <Drift shape="rivet" size={3} delay={2} className="top-16 right-[11%]" />
+      <Drift shape="ring" size={7} depth="far" delay={7} className="top-28 left-[8%]" />
 
       <Container>
         <SectionHeading
@@ -27,7 +29,6 @@ export function AboutApproach() {
           }
           intro="We do not teach from slides. Students join a cohort, work remotely on real tasks, and get honest reviews until their work meets a professional standard."
         />
-
 
         <ul className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-3">
           {ABOUT_PRINCIPLES.map((principle, index) => {

@@ -42,11 +42,7 @@ const COOLING = 2.6;
 
 /** The angle each object rests at, chosen so its form reads clearly. */
 const POSES: Record<ForgedKind, [number, number, number]> = {
-  ingot: [0.55, -0.5, 0.05],
-  hammer: [0.18, -0.25, -0.5],
-  seal: [0.18, -0.38, 0.06],
-  key: [0.35, -0.4, -0.5],
-  chain: [0.4, -0.35, -0.3],
+  mark: [0.08, -0.32, 0],
   anvil: [0.2, -0.32, 0],
 };
 
@@ -56,8 +52,6 @@ interface Item {
   /** The largest side of the object, used to fit it to its box. */
   extent: number;
   pose: [number, number, number];
-  /** 1 or -1, so neighbors can turn in opposite directions. */
-  turn: number;
   /** Where the object is in its float, so objects do not move together. */
   phase: number;
   /** From 1 (just out of the fire) to 0 (cold). */
@@ -148,7 +142,6 @@ export function createForgedEngine(canvas: HTMLCanvasElement): ForgedEngine | nu
         mesh,
         extent: Math.max(size.x, size.y, size.z),
         pose: POSES[kind],
-        turn: box.dataset.reverse === "true" ? -1 : 1,
         // The golden angle spreads the phases evenly.
         phase: (index * 2.399) % (Math.PI * 2),
         heat: 0,
@@ -217,7 +210,7 @@ export function createForgedEngine(canvas: HTMLCanvasElement): ForgedEngine | nu
       item.mesh.scale.setScalar(((rect.width / width) * halfWidth * 2) / item.extent);
 
       const [x, y, z] = item.pose;
-      const spin = still ? 0 : ((centerY - height / 2) / 1000) * item.turn;
+      const spin = still ? 0 : (centerY - height / 2) / 1000;
       item.mesh.rotation.set(x + TUMBLE.x * spin, y + TUMBLE.y * spin, z + TUMBLE.z * spin);
     }
 

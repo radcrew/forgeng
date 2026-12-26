@@ -8,9 +8,8 @@ import { RADCREW_URL } from "@constants/site";
 export function AboutTeam() {
   return (
     <Section className="pt-0 sm:pt-0 lg:pt-0">
-      <Container>
+      <Container size="wide">
         <div className="s-on-dark relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-paper sm:px-12 sm:py-16 lg:px-16">
-
           <div className="relative max-w-xl">
             <p className="s-eyebrow text-white/55">Who runs Forgeng</p>
             <h2 className="u-display mt-5 text-4xl leading-[1.04] sm:text-5xl">

@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
-import { Forged } from "@components/site/forge";
-import { Accent, ButtonLink, Container, Glow, Section, SectionHeading, ToptalBadge } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Drift, Glow, Section, SectionHeading, ToptalBadge } from "@components/site/ui";
 import { CREDENTIALS, GIVE_BACK_LOOP, OUTCOMES, type Achievement } from "@constants/site";
 
 // The career ladder beside the senior engineers number. Each rung is taller,
@@ -83,13 +82,13 @@ function StatVisual({ visual }: { visual: Achievement["visual"] }) {
  */
 export function Outcomes() {
   return (
-    <Section id="after-the-forge">
+    <Section id="after-the-forge" className="isolate">
       <Glow color="amber" className="top-40 -left-40 h-[36rem] w-[36rem]" />
       <Glow color="sky" className="top-[45%] -right-48 h-[34rem] w-[34rem]" />
-      {/* A hallmark: the seal of a job well forged. */}
-      <Forged kind="seal" size={12} reverse className="top-10 right-[5%] md:hidden xl:block" />
+      <Drift shape="disc" size={10} delay={2} className="top-14 right-[7%]" />
+      <Drift shape="rivet" size={2.25} depth="far" delay={7} className="top-52 left-[9%]" />
 
-      <Container>
+      <Container size="wide">
         <SectionHeading
           align="center"
           eyebrow="After the forge"
@@ -150,14 +149,10 @@ export function Outcomes() {
             Badges are the official artwork of each issuer and belong to them. Forgeng is not
             affiliated with any issuer.
           </p>
-          {/* A forged key, for the certifications that open doors. */}
-          <Forged kind="key" size={12} className="right-[6%] -bottom-8 md:hidden lg:block" />
         </article>
 
         {/* The circle of giving back, in one contained dark panel. */}
         <article className="s-on-dark relative mt-6 overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-paper sm:px-12 sm:py-20">
-          {/* Linked rings: each graduate holds the next one up. */}
-          <Forged kind="chain" size={12} className="top-8 left-[4%] md:hidden xl:block" />
           <div className="relative mx-auto max-w-2xl">
             <p className="s-eyebrow text-white/55">Paid forward</p>
             <h3 className="u-display mt-5 text-4xl leading-[1.04] sm:text-5xl">

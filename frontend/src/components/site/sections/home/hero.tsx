@@ -1,7 +1,7 @@
 import { HandCoins, Laptop, Rocket, Wallet } from "lucide-react";
 
 import { ForgeStage } from "@components/site/forge";
-import { Accent, Badge, ButtonLink, Container, Glow, LogoStrip } from "@components/site/ui";
+import { Accent, Badge, ButtonLink, Container, Drift, Glow, LogoStrip } from "@components/site/ui";
 import { APPLY_LINK, RADCREW_URL, STACK, SUPPORT_LINK } from "@constants/site";
 
 const PROMISES = [
@@ -21,6 +21,8 @@ export function Hero() {
     <section className="relative isolate pt-12 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
       <Glow color="amber" className="-top-32 left-1/2 h-[34rem] w-[min(64rem,100%)] -translate-x-1/2" />
       <Glow color="rose" className="top-[48rem] -right-40 h-[30rem] w-[30rem]" />
+      <Drift shape="ring" size={8} depth="far" className="top-28 left-[6%]" />
+      <Drift shape="rivet" size={2.5} delay={4} className="top-64 right-[9%]" />
 
       <Container>
         <div className="u-rise mx-auto max-w-4xl text-center">

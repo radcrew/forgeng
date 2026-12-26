@@ -1,20 +1,27 @@
 import Image from "next/image";
 
-import { Container } from "@components/site/ui";
+import { Container, Drift } from "@components/site/ui";
 import { ABOUT_STORIES } from "@constants/site";
 import { cn } from "@utils";
+
+// One quiet shape per story, half hidden behind the corner of the frame.
+const STORY_DRIFTS = [
+  { shape: "bar", className: "-top-10 right-[9%]" },
+  { shape: "disc", className: "-bottom-12 left-[7%]" },
+] as const;
 
 /**
  * Large framed photos, each with a frosted glass card in a bottom corner. The
  * white frame matches the photos on the home page. On phones the card moves
  * under the photo, so the text never covers a face and always stays readable.
+ * A simple steel shape drifts behind the frame of each photo.
  */
 export function AboutStories() {
   return (
     <div className="space-y-6 pb-20 sm:pb-24 lg:pb-32">
       {ABOUT_STORIES.map((story, index) => (
-        <section key={story.eyebrow} aria-labelledby={`about-story-${index}`}>
-          <Container>
+        <section key={story.eyebrow} aria-labelledby={`about-story-${index}`} className="relative isolate">
+          <Container size="wide">
             <div className="rounded-[2.25rem] bg-white/70 p-2 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-3">
               <div className="relative overflow-hidden rounded-[1.75rem] bg-sand md:aspect-[16/9]">
                 <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
@@ -22,7 +29,7 @@ export function AboutStories() {
                     src={story.photo.src}
                     alt={story.photo.alt}
                     fill
-                    sizes="(min-width: 1280px) 1240px, 100vw"
+                    sizes="(min-width: 1440px) 1376px, 100vw"
                     preload={index === 0}
                     className={cn("object-cover", story.focus)}
                   />
@@ -45,6 +52,7 @@ export function AboutStories() {
               </div>
             </div>
           </Container>
+          <Drift shape={STORY_DRIFTS[index].shape} size={12} delay={index * 5} className={STORY_DRIFTS[index].className} />
         </section>
       ))}
     </div>

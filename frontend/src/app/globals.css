@@ -598,6 +598,56 @@
 /* The placeholder box of a forged object, such as the hammer. ForgedScene
    draws the object over it. --k scales every object with the screen: smaller
    on tablets, full size on wide screens. */
+/* Simple forged shapes that drift behind a section (see ui/drift.tsx). One
+   steel finish for all of them, so together they read as one quiet pattern. */
+.s-drift {
+  display: block;
+  width: 100%;
+  animation: s-drift 16s ease-in-out infinite alternate;
+}
+.s-drift-ring,
+.s-drift-disc {
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: linear-gradient(150deg, #eef1f7 0%, #a9b5cc 38%, #66779a 72%, #45526e 100%);
+}
+/* A ring and a disc lie tilted back, so they read as 3D forms, not flat circles. */
+.s-drift-ring {
+  transform: perspective(40rem) rotateX(58deg);
+  mask: radial-gradient(farthest-side, transparent 64%, #000 66%);
+}
+.s-drift-disc {
+  transform: perspective(40rem) rotateX(64deg);
+  box-shadow: inset 0 0 0 0.35rem rgb(255 255 255 / 0.35);
+}
+/* A bar is lit from above, like a round rod of steel. */
+.s-drift-bar {
+  aspect-ratio: 4.5;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #f1f4f9 0%, #aab6cc 38%, #5f6e8e 82%, #47536f 100%);
+}
+/* A rivet is a small ball of steel with a bright spot. */
+.s-drift-rivet {
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 34% 30%, #f6f8fc 0%, #b2bdd2 30%, #63739a 72%, #3f4a64 100%);
+}
+@keyframes s-drift {
+  from {
+    translate: 0 -0.75rem;
+    rotate: -4deg;
+  }
+  to {
+    translate: 0 0.75rem;
+    rotate: 5deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-drift {
+    animation: none;
+  }
+}
+
 .s-forged {
   --k: 0.6;
 }

@@ -1,24 +1,25 @@
 import { Check } from "lucide-react";
 
-import { Forged } from "@components/site/forge";
-import { Accent, ButtonLink, Container, Glow, PhotoFrame, Section, SectionHeading } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Drift, Glow, PhotoFrame, Section, SectionHeading } from "@components/site/ui";
 import { JOURNEY } from "@constants/site";
 
 // One color per step, written out in full so Tailwind can see the classes.
 const PANELS = ["bg-panel-amber", "bg-panel-teal", "bg-panel-rose", "bg-panel-sky"];
 
 /**
- * The forging process as four numbered panels. On wide, tall screens each
- * panel sticks a little lower than the one before, so they stack up as the
- * page scrolls and every step number stays in view. On short screens they
- * scroll normally, so no panel is ever cut off at the bottom.
+ * The forging process as four large numbered panels that use almost the
+ * whole width of the screen, with a big photo in each. On wide, tall screens
+ * each panel sticks a little lower than the one before, so they stack up as
+ * the page scrolls and every step number stays in view. A panel is never
+ * taller than the space left on screen, so it is never cut off at the bottom.
+ * On short screens they scroll normally.
  */
 export function Journey() {
   return (
-    <Section id="how-it-works">
+    <Section id="how-it-works" className="isolate">
       <Glow color="amber" className="top-[30%] -right-40 h-[36rem] w-[36rem]" />
-      {/* The hammer: the work and the reviews that shape a student. */}
-      <Forged kind="hammer" size={16} reverse className="top-4 left-[4%] md:hidden xl:block" />
+      <Drift shape="bar" size={13} delay={3} className="top-20 left-[6%]" />
+      <Drift shape="rivet" size={3} depth="far" delay={9} className="top-44 right-[10%]" />
 
       <Container>
         <div className="flex flex-col items-center gap-8 text-center">
@@ -36,21 +37,23 @@ export function Journey() {
             See the full program
           </ButtonLink>
         </div>
+      </Container>
 
-        <ol className="mt-14 space-y-6 lg:space-y-10">
+      <Container size="wide" className="mt-14">
+        <ol className="space-y-4 lg:space-y-8">
           {JOURNEY.map((step, index) => (
             <li
               key={step.title}
-              className={`rounded-[2rem] p-5 shadow-[0_-12px_40px_-24px_rgba(11,12,14,0.35)] sm:p-8 lg:p-10 [@media(min-width:64rem)_and_(min-height:50rem)]:sticky ${PANELS[index]}`}
-              style={{ top: `calc(6.5rem + ${index * 3}rem)` }}
+              className={`flex flex-col rounded-[2rem] p-5 shadow-[0_-12px_40px_-24px_rgba(11,12,14,0.35)] sm:p-8 lg:min-h-[min(52rem,calc(100svh-10rem))] lg:rounded-[2.5rem] lg:px-14 lg:py-12 [@media(min-width:64rem)_and_(min-height:50rem)]:sticky ${PANELS[index]}`}
+              style={{ top: `calc(6.5rem + ${index * 1.5}rem)` }}
             >
               <h3 className="s-eyebrow text-ink">
                 <span className="u-nums mr-3">{String(index + 1).padStart(2, "0")}</span>
                 {step.title}
               </h3>
-              <div className="mt-5 grid gap-6 sm:mt-6 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-12">
+              <div className="mt-5 grid gap-6 sm:mt-6 lg:my-auto lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16 lg:pt-6">
                 <div className="order-2 lg:order-1">
-                  <p className="u-display text-[1.75rem] leading-tight text-ink sm:text-4xl">{step.text}</p>
+                  <p className="u-display text-[1.75rem] leading-tight text-ink sm:text-4xl xl:text-[2.75rem]">{step.text}</p>
                   <ul className="mt-6 grid gap-2.5">
                     {step.details.map((detail) => (
                       <li key={detail} className="flex items-center gap-3 font-medium text-ink">
@@ -69,8 +72,8 @@ export function Journey() {
                 <PhotoFrame
                   photo={step.photo}
                   aspect="aspect-[16/10]"
-                  sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 90vw"
-                  className="order-1 lg:order-2"
+                  sizes="(min-width: 1440px) 800px, (min-width: 1024px) 58vw, 94vw"
+                  className="order-1 lg:order-2 lg:rounded-[1.75rem]"
                 />
               </div>
             </li>

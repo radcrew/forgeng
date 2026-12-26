@@ -1,11 +1,11 @@
-import { type BufferGeometry, CylinderGeometry, ExtrudeGeometry, Shape, TorusGeometry } from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { type BufferGeometry, ExtrudeGeometry, Shape } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-// The things a forge makes, built from simple solids. Each one stands for a
-// part of the Forgeng story, and each is used in one place on the site only.
+// The special forged objects, built from simple solids. There are only a few,
+// so each one keeps its meaning: the Forgeng mark, and the anvil where the work
+// happens. Quieter background shapes are drawn in CSS (see ui/drift.tsx).
 
-export type ForgedKind = "ingot" | "hammer" | "seal" | "key" | "chain" | "anvil";
+export type ForgedKind = "mark" | "anvil";
 
 const EXTRUDE = { depth: 0.42, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 4 };
 
@@ -61,53 +61,6 @@ export function markGeometry() {
   ]).center();
 }
 
-/** A raw bar of metal, wider at the base, as it comes out of the mould: raw talent. */
-function ingot() {
-  const profile = new Shape();
-  profile.moveTo(-1.5, -0.42);
-  profile.lineTo(1.5, -0.42);
-  profile.lineTo(1.15, 0.42);
-  profile.lineTo(-1.15, 0.42);
-  profile.closePath();
-  return new ExtrudeGeometry(profile, { depth: 1.1, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 3 });
-}
-
-/** A smith's hammer: the reviews and the work that shape a student. */
-function hammer() {
-  const head = new RoundedBoxGeometry(1.9, 0.66, 0.66, 4, 0.1).translate(0.15, 1.15, 0);
-  const handle = new CylinderGeometry(0.12, 0.15, 2.7, 24).translate(0, -0.35, 0);
-  return join([head, handle]);
-}
-
-/** A round seal stamped with the peak of the mark, like a hallmark on silver: proof of quality. */
-function seal() {
-  const coin = new CylinderGeometry(1.35, 1.35, 0.26, 72).rotateX(Math.PI / 2);
-  const rim = new TorusGeometry(1.32, 0.1, 16, 72);
-  const peak = new ExtrudeGeometry(peakShape(), { ...EXTRUDE, depth: 0.22, bevelSize: 0.04, bevelThickness: 0.05 })
-    .scale(0.58, 0.58, 1)
-    .translate(0, 0.04, 0.08);
-  return join([coin, rim, peak]);
-}
-
-/** A forged key: the certifications that open doors. */
-function key() {
-  const bow = new TorusGeometry(0.55, 0.17, 20, 56).translate(-1.45, 0, 0);
-  const shaft = new CylinderGeometry(0.13, 0.13, 2.5, 20).rotateZ(Math.PI / 2).translate(0.15, 0, 0);
-  const tooth = new RoundedBoxGeometry(0.22, 0.55, 0.22, 2, 0.04).translate(1.05, -0.3, 0);
-  const tip = new RoundedBoxGeometry(0.22, 0.4, 0.22, 2, 0.04).translate(1.35, -0.22, 0);
-  return join([bow, shaft, tooth, tip]);
-}
-
-/** Three linked rings: each graduate holds the next one up. */
-function chain() {
-  const links = [0, 1, 2].map((index) => {
-    const link = new TorusGeometry(0.5, 0.15, 18, 48).scale(1.45, 1, 1);
-    if (index % 2 === 1) link.rotateX(Math.PI / 2);
-    return link.translate((index - 1) * 1.3, 0, 0);
-  });
-  return join(links);
-}
-
 /** An anvil seen from the side, with its horn to the left: where the work happens. */
 function anvil() {
   const side = new Shape();
@@ -128,7 +81,7 @@ function anvil() {
   return new ExtrudeGeometry(side, { depth: 0.95, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
 }
 
-const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { ingot, hammer, seal, key, chain, anvil };
+const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry, anvil };
 
 /** Builds a forged object, centered on its middle. */
 export const forgedGeometry = (kind: ForgedKind) => BUILDERS[kind]().center();
