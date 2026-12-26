@@ -1,3 +1,4 @@
+export { type AutoTab, AutoTabs } from "./auto-tabs";
 export { Badge } from "./badge";
 export { ButtonLink, buttonStyles } from "./button";
 export { Card } from "./card";

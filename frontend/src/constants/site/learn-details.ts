@@ -1,5 +1,5 @@
 /**
- * The full page for each skill on /learn/[slug]. Each page follows the same
+ * The full page for each skill on /learn/skills/[slug]. Each page follows the same
  * shape: a two-line headline, how the skill is learned in three steps, what
  * a student can do afterwards, and one real piece of work, drawn as a card.
  */

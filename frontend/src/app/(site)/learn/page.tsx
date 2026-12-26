@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 
-import { LearnAlloy, LearnHero, LearnMethod } from "@components/site/sections/learn";
+import { LearnAlloy, LearnHero, LearnMethod, LearnRoles, LearnTracks } from "@components/site/sections/learn";
 
 export const metadata: Metadata = {
   title: "Learn",
-  description: "Every skill a junior engineer needs at work, from programming languages and React to AI tools, Git, and clear communication.",
+  description: "Pick a role, learn the skills and habits companies expect, and practise job hunting and freelancing on real work.",
 };
 
 const Page = () => (
   <>
     <LearnHero />
+    <LearnTracks />
+    <LearnRoles />
     <LearnAlloy />
     <LearnMethod />
   </>

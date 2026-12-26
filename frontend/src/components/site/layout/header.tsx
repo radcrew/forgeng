@@ -7,8 +7,10 @@ import { Menu, X } from "lucide-react";
 
 import { Logo } from "@components/brand/logo";
 import { ButtonLink } from "@components/site/ui";
-import { APPLY_LINK, MAIN_NAV, SIGN_IN_LINK, SUPPORT_LINK } from "@constants/site";
+import { APPLY_LINK, MAIN_NAV, orbStyle, SIGN_IN_LINK, SUPPORT_LINK } from "@constants/site";
 import { cn } from "@utils";
+
+import { NavMenu, navTabStyles } from "./nav-menu";
 
 /**
  * A floating, rounded header that stays at the top while the page scrolls.
@@ -45,22 +47,21 @@ export function Header() {
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {MAIN_NAV.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    className={cn(
-                      "rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors",
-                      isActive(link.href)
-                        ? "bg-white/70 text-ink shadow-[0_1px_2px_rgba(11,12,14,0.06)]"
-                        : "text-graphite hover:bg-white/50 hover:text-ink",
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {MAIN_NAV.map((link) =>
+                link.menu ? (
+                  <NavMenu key={link.href} item={link} active={isActive(link.href)} />
+                ) : (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      className={navTabStyles(isActive(link.href))}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </nav>
 
@@ -92,7 +93,7 @@ export function Header() {
           <nav
             id="site-menu"
             aria-label="Main"
-            className="absolute inset-x-0 top-full mt-2 rounded-3xl border border-white/60 bg-white/70 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_24px_48px_-24px_rgba(11,12,14,0.4)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
+            className="absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/60 bg-white/70 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_24px_48px_-24px_rgba(11,12,14,0.4)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
           >
             <ul>
               {MAIN_NAV.map((link) => (
@@ -108,6 +109,24 @@ export function Header() {
                   >
                     {link.label}
                   </Link>
+                  {link.menu && (
+                    <ul className="mb-2 grid gap-0.5 pl-3 sm:grid-cols-2">
+                      {link.menu.map(({ name, href, icon: Icon, glow }) => (
+                        <li key={href}>
+                          <Link
+                            href={href}
+                            onClick={() => setOpen(false)}
+                            className="flex items-center gap-3 rounded-2xl px-3 py-2.5 font-medium text-graphite transition-colors hover:bg-sand/70 hover:text-ink"
+                          >
+                            <span className="flex h-8 w-8 items-center justify-center rounded-lg text-white" style={orbStyle(glow)}>
+                              <Icon aria-hidden="true" className="h-4 w-4" />
+                            </span>
+                            {name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

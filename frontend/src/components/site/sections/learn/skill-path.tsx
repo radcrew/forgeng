@@ -57,7 +57,7 @@ export function SkillPath({ skill, detail }: { skill: Skill; detail: SkillDetail
               {related.map(({ skill: other, group }) => (
                 <li key={other.slug}>
                   <Link
-                    href={`/learn/${other.slug}`}
+                    href={`/learn/skills/${other.slug}`}
                     className={`flex items-center gap-4 rounded-2xl py-3 pr-5 pl-3 ring-1 ring-white/70 transition-transform hover:-translate-y-0.5 ${group.tile}`}
                   >
                     <span className="u-display flex h-12 w-12 items-center justify-center rounded-xl bg-white/70 text-2xl text-ink">

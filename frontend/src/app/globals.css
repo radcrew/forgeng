@@ -598,6 +598,26 @@
 /* The placeholder box of a forged object, such as the hammer. ForgedScene
    draws the object over it. --k scales every object with the screen: smaller
    on tablets, full size on wide screens. */
+/* The filling bar inside the playing tab of an auto-playing tab list (see
+   ui/auto-tabs.tsx). With reduced motion it never runs, so nothing plays. */
+.s-autotab-bar {
+  animation: s-autotab linear forwards;
+}
+@keyframes s-autotab {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-autotab-bar {
+    animation: none;
+    transform: scaleX(0);
+  }
+}
+
 /* An engineering blueprint: white lines on deep blue, with a fine grid
    inside a larger one. Used for the guide cards. */
 .s-blueprint {

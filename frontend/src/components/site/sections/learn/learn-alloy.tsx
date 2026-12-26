@@ -17,7 +17,7 @@ function SkillTile({ skill, number, tile }: { skill: Skill; number: number; tile
   return (
     <li>
       <Link
-        href={`/learn/${skill.slug}`}
+        href={`/learn/skills/${skill.slug}`}
         className={`flex h-full flex-col rounded-3xl p-5 ring-1 ring-white/70 transition-transform duration-300 hover:-translate-y-1 ${tile}`}
       >
       <div className="flex items-center justify-between">
@@ -48,7 +48,7 @@ function SkillTile({ skill, number, tile }: { skill: Skill; number: number; tile
  */
 export function LearnAlloy() {
   return (
-    <Section className="isolate pt-6 sm:pt-8 lg:pt-10">
+    <Section id="skills" className="isolate scroll-mt-24 pt-6 sm:pt-8 lg:pt-10">
       <Drift shape="ring" size={9} delay={3} className="top-[40%] -left-10" />
       <Drift shape="disc" size={8} depth="far" delay={9} className="right-[3%] bottom-24" />
 
@@ -62,6 +62,7 @@ export function LearnAlloy() {
                   Sixteen skills. One <Accent>engineer.</Accent>
                 </>
               }
+              intro="Steel is an alloy, a mix of elements. An engineer is a mix of skills. Open any tile to see how you learn it."
             />
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-graphite lg:justify-end">
               {PROGRAM_LEVELS.map((level, index) => (

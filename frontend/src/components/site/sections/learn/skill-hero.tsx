@@ -49,7 +49,7 @@ export function SkillHero({ skill, group, detail }: SkillHeroProps) {
             <ButtonLink href={APPLY_LINK.href} size="lg" arrow>
               Apply as a student
             </ButtonLink>
-            <ButtonLink href="/learn" size="lg" variant="outline" className="bg-white/70">
+            <ButtonLink href="/learn#skills" size="lg" variant="outline" className="bg-white/70">
               All skills
             </ButtonLink>
           </div>

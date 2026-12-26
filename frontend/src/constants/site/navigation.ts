@@ -1,11 +1,18 @@
+import { LEARN_TRACKS, type LearnTrack } from "./learn-tracks";
+
 export interface SiteLink {
   label: string;
   href: string;
 }
 
+/** A header tab. A tab with a menu opens a large panel of links on wide screens. */
+export interface NavItem extends SiteLink {
+  menu?: LearnTrack[];
+}
+
 /** The tabs in the header. "Support us" and "Apply" are buttons beside them. */
-export const MAIN_NAV: SiteLink[] = [
-  { label: "Learn", href: "/learn" },
+export const MAIN_NAV: NavItem[] = [
+  { label: "Learn", href: "/learn", menu: LEARN_TRACKS },
   { label: "Program", href: "/program" },
   { label: "Guides", href: "/guides" },
   { label: "FAQ", href: "/faq" },

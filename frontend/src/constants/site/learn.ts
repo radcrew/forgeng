@@ -4,7 +4,7 @@
  * the program level where a student first uses the skill, from 1 to 4.
  */
 export interface Skill {
-  /** The address of the skill's own page, under /learn. */
+  /** The address of the skill's own page, under /learn/skills. */
   slug: string;
   symbol: string;
   name: string;
