@@ -1,12 +1,12 @@
-import { type BufferGeometry, CylinderGeometry, ExtrudeGeometry, Shape } from "three";
+import { type BufferGeometry, CylinderGeometry, ExtrudeGeometry, Shape, TorusGeometry } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // The special forged objects, built from simple solids. There are only a few,
 // so each one keeps its meaning: the Forgeng mark, the anvil where the work
-// happens, the hammer that shapes it, and the ingot of raw metal. Quieter background shapes are drawn in CSS (see ui/drift.tsx).
+// happens, the hammer that shapes it, the ingot of raw metal, and the key. Quieter background shapes are drawn in CSS (see ui/drift.tsx).
 
-export type ForgedKind = "mark" | "anvil" | "hammer" | "ingot";
+export type ForgedKind = "mark" | "anvil" | "hammer" | "ingot" | "key";
 
 const EXTRUDE = { depth: 0.42, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 4 };
 
@@ -73,6 +73,15 @@ function ingot() {
   return new ExtrudeGeometry(profile, { depth: 1.1, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 3 });
 }
 
+/** A forged key: the guides that show the way in. */
+function key() {
+  const bow = new TorusGeometry(0.55, 0.17, 20, 56).translate(-1.45, 0, 0);
+  const shaft = new CylinderGeometry(0.13, 0.13, 2.5, 20).rotateZ(Math.PI / 2).translate(0.15, 0, 0);
+  const tooth = new RoundedBoxGeometry(0.22, 0.55, 0.22, 2, 0.04).translate(1.05, -0.3, 0);
+  const tip = new RoundedBoxGeometry(0.22, 0.4, 0.22, 2, 0.04).translate(1.35, -0.22, 0);
+  return join([bow, shaft, tooth, tip]);
+}
+
 /** A smith's hammer: the work and the reviews that shape a student. */
 function hammer() {
   const head = new RoundedBoxGeometry(1.9, 0.66, 0.66, 4, 0.1).translate(0.15, 1.15, 0);
@@ -100,7 +109,7 @@ function anvil() {
   return new ExtrudeGeometry(side, { depth: 0.95, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
 }
 
-const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry, anvil, hammer, ingot };
+const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry, anvil, hammer, ingot, key };
 
 /** Builds a forged object, centered on its middle. */
 export const forgedGeometry = (kind: ForgedKind) => BUILDERS[kind]().center();

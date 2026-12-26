@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@components/site/sections";
-import { Accent } from "@components/site/ui";
+import { GuideLibrary, GuidesHero } from "@components/site/sections/guides";
 
 export const metadata: Metadata = {
   title: "Guides",
@@ -9,15 +8,10 @@ export const metadata: Metadata = {
 };
 
 const Page = () => (
-  <PageIntro
-    eyebrow="Guides"
-    title={
-      <>
-        Start here, <Accent>step by step.</Accent>
-      </>
-    }
-    intro="Plain guides for everyone: how to apply, how to prepare, and how we choose students."
-  />
+  <>
+    <GuidesHero />
+    <GuideLibrary />
+  </>
 );
 
 export default Page;

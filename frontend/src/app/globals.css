@@ -598,6 +598,22 @@
 /* The placeholder box of a forged object, such as the hammer. ForgedScene
    draws the object over it. --k scales every object with the screen: smaller
    on tablets, full size on wide screens. */
+/* An engineering blueprint: white lines on deep blue, with a fine grid
+   inside a larger one. Used for the guide cards. */
+.s-blueprint {
+  background-color: #1f4fae;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size:
+    4rem 4rem,
+    4rem 4rem,
+    1rem 1rem,
+    1rem 1rem;
+}
+
 /* Simple forged shapes that drift behind a section (see ui/drift.tsx). One
    steel finish for all of them, so together they read as one quiet pattern. */
 .s-drift {
