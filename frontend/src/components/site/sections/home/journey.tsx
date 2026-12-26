@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 
-import { Accent, ButtonLink, Container, PhotoFrame, Section, SectionHeading, Shape } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Glow, PhotoFrame, Section, SectionHeading, Shape } from "@components/site/ui";
 import { JOURNEY } from "@constants/site";
 
 // One color per step, written out in full so Tailwind can see the classes.
@@ -15,12 +15,14 @@ const PANELS = ["bg-panel-amber", "bg-panel-teal", "bg-panel-rose", "bg-panel-sk
 export function Journey() {
   return (
     <Section id="how-it-works">
-      <Shape kind="sphere" color="amber" size={6} className="top-40 -left-10" />
-      <Shape kind="ring" color="sky" size={7} reverse className="top-[45%] -right-12" />
+      <Glow color="amber" className="top-[30%] -right-40 h-[36rem] w-[36rem]" />
+      <Shape kind="sphere" color="forge" size={9} className="top-24 -left-14" />
+      <Shape kind="hex" color="sky" size={16} reverse blur className="top-[48%] -right-24" />
 
       <Container>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col items-center gap-8 text-center">
           <SectionHeading
+            align="center"
             eyebrow="The forging process"
             title={
               <>
@@ -29,7 +31,7 @@ export function Journey() {
             }
             intro="Every stage is fully funded, fully remote, and led by working engineers. This is exactly what happens, and what you walk away with."
           />
-          <ButtonLink href="/program" variant="outline" arrow className="self-start lg:mb-2 lg:self-auto">
+          <ButtonLink href="/program" variant="outline" arrow className="bg-white/70">
             See the full program
           </ButtonLink>
         </div>

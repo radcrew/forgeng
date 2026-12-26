@@ -3,41 +3,23 @@ import { PHOTOS, type SitePhoto } from "./photos";
 // Text and sample data for the home page. Numbers and names marked as samples
 // on the page are placeholders until the program has real ones.
 
-export interface Contrast {
-  title: string;
-  text: string;
+/** The three ways to become an engineer, compared in the problem section. */
+export const PATHS = ["Learning alone", "Forgeng", "Paid bootcamp"] as const;
+
+export interface PathRow {
+  label: string;
+  /** Whether each path in PATHS gives you this, in the same order. */
+  has: [boolean, boolean, boolean];
 }
 
-/** What stops talented graduates when they climb alone. */
-export const ALONE: Contrast[] = [
-  {
-    title: "No funding",
-    text: "Training is expensive, and so is daily life. Most people take any job they can find, and learning stops.",
-  },
-  {
-    title: "No experience",
-    text: "Junior roles ask for experience, but experience needs a first role. Talented people get stuck in that loop.",
-  },
-  {
-    title: "No track record",
-    text: "Clients and platforms trust history and reviews. A new profile with no record rarely wins a first chance.",
-  },
-];
-
-/** The same three walls, and how the forge removes each one. */
-export const FORGED: Contrast[] = [
-  {
-    title: "Fully funded",
-    text: "No tuition, and a monthly stipend while you train, so learning is your only job.",
-  },
-  {
-    title: "Real experience",
-    text: "You ship real product work in a remote team, reviewed line by line by working engineers.",
-  },
-  {
-    title: "A record people trust",
-    text: "You leave with shipped work, mentor references, and credentials that open doors.",
-  },
+export const PATH_ROWS: PathRow[] = [
+  { label: "No tuition to pay", has: [true, true, false] },
+  { label: "A monthly stipend while you learn", has: [false, true, false] },
+  { label: "Real product work, not practice projects", has: [false, true, false] },
+  { label: "Senior review on every task", has: [false, true, false] },
+  { label: "A team and a mentor beside you", has: [false, true, true] },
+  { label: "A track record employers trust", has: [false, true, false] },
+  { label: "Introductions to hiring teams", has: [false, true, true] },
 ];
 
 export interface JourneyStep {
@@ -95,57 +77,36 @@ export const OUTCOMES: Achievement[] = [
   { value: "78%", label: "hired within six months of graduating" },
 ];
 
-export type BadgeShape = "hex" | "shield" | "medal" | "seal";
-export type BadgeTone = "navy" | "gold" | "teal" | "ember" | "violet" | "silver";
-
 export interface Credential {
-  issuer: string;
   name: string;
-  shape: BadgeShape;
-  tone: BadgeTone;
+  issuer: string;
+  /** The official badge image, from the issuer's Credly page. */
+  image: string;
 }
 
-/**
- * Credentials our graduates work toward. They are drawn as our own badges
- * with the names only, never with official logos.
- */
+/** Certifications our graduates go after, shown with their official badges. */
 export const CREDENTIALS: Credential[] = [
-  { issuer: "Toptal", name: "Top 3% Talent", shape: "hex", tone: "navy" },
-  { issuer: "AWS", name: "Solutions Architect", shape: "shield", tone: "gold" },
-  { issuer: "Google Cloud", name: "Cloud Developer", shape: "medal", tone: "teal" },
-  { issuer: "Microsoft", name: "Azure Developer", shape: "seal", tone: "violet" },
-  { issuer: "CNCF", name: "Kubernetes Administrator", shape: "hex", tone: "teal" },
-  { issuer: "HashiCorp", name: "Terraform Associate", shape: "medal", tone: "silver" },
-  { issuer: "MongoDB", name: "Associate Developer", shape: "shield", tone: "ember" },
-  { issuer: "Scrum.org", name: "Scrum Developer", shape: "seal", tone: "gold" },
+  { issuer: "AWS", name: "Solutions Architect Associate", image: "/site/badges/aws-solutions-architect.png" },
+  { issuer: "AWS", name: "Developer Associate", image: "/site/badges/aws-developer.png" },
+  { issuer: "Google Cloud", name: "Professional Cloud Architect", image: "/site/badges/gcp-cloud-architect.png" },
+  { issuer: "Google Cloud", name: "Professional Cloud Developer", image: "/site/badges/gcp-cloud-developer.png" },
+  { issuer: "CNCF", name: "Certified Kubernetes Administrator", image: "/site/badges/cka.png" },
+  { issuer: "CNCF", name: "Certified Kubernetes Application Developer", image: "/site/badges/ckad.png" },
+  { issuer: "GitHub", name: "GitHub Actions", image: "/site/badges/github-actions.png" },
+  { issuer: "MongoDB", name: "Associate Developer", image: "/site/badges/mongodb-developer.png" },
 ];
 
 export interface Graduate {
   name: string;
   role: string;
-  /** The verified badge the graduate holds. */
-  badge: string;
-  portfolio: string;
-  /** The graduate's verified Toptal resume. */
-  verified: string;
+  /** Which of Toptal's two badge styles the graduate shows. */
+  badge: "light" | "dark";
 }
 
-/** Real graduates who now help run the forge. */
+/** Real graduates who were accepted into Toptal's top 3% and now mentor here. */
 export const GRADUATES: Graduate[] = [
-  {
-    name: "Christopher Da Silva",
-    role: "Senior Full-Stack and AI Engineer",
-    badge: "Toptal verified, top 3%",
-    portfolio: "https://cdsai.dev/",
-    verified: "https://www.toptal.com/developers/resume/christopher-da-silva",
-  },
-  {
-    name: "Surya Kant Swain",
-    role: "AI and Senior Python Engineer",
-    badge: "Toptal verified, top 3%",
-    portfolio: "https://suryan.me/",
-    verified: "https://www.toptal.com/developers/resume/surya-kant-swain",
-  },
+  { name: "Christopher Da Silva", role: "Senior Full-Stack and AI Engineer", badge: "light" },
+  { name: "Surya Kant Swain", role: "AI and Senior Python Engineer", badge: "dark" },
 ];
 
 /** The circle that keeps the forge running, from one cohort to the next. */

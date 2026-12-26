@@ -6,6 +6,7 @@ import {
   Accent,
   ButtonLink,
   Container,
+  Glow,
   LogoStrip,
   SampleNote,
   Section,
@@ -67,7 +68,8 @@ function CohortSeats() {
 export function Help() {
   return (
     <Section id="help">
-      <Shape kind="cube" color="teal" size={6} className="bottom-24 -left-8" />
+      <Glow color="rose" className="top-1/3 -right-40 h-[32rem] w-[32rem]" />
+      <Shape kind="stairs" color="teal" size={20} reverse className="bottom-10 -left-20" />
 
       <Container size="wide">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 xl:gap-20">

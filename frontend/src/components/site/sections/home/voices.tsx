@@ -57,8 +57,9 @@ export function Voices() {
   );
 
   return (
-    <Section className="overflow-hidden">
-      <Shape kind="slab" color="rose" size={6} className="top-20 right-[6%]" />
+    <Section>
+      <Shape kind="hex" color="rose" size={13} className="top-6 right-[4%]" />
+      <Shape kind="sphere" color="amber" size={7} blur reverse className="top-24 left-[6%]" />
       <Container>
         <SectionHeading
           align="center"
@@ -75,7 +76,7 @@ export function Voices() {
         </div>
       </Container>
 
-      <div className="s-marquee-mask mt-12">
+      <div className="s-marquee-mask mt-12 overflow-x-clip">
         <div className="s-marquee s-marquee-slow flex w-max">
           {row(false)}
           {row(true)}

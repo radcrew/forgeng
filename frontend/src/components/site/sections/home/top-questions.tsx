@@ -10,7 +10,7 @@ import { TOP_QUESTIONS } from "@constants/site";
 export function TopQuestions() {
   return (
     <Section>
-      <Shape kind="sphere" color="sky" size={5} className="top-4 right-[8%]" />
+      <Shape kind="sphere" color="sky" size={8} className="bottom-4 left-[22%]" />
       <Container size="wide">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>

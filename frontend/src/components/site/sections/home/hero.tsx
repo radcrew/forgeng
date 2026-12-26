@@ -1,78 +1,82 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { HandCoins, Laptop, Rocket, Wallet } from "lucide-react";
 
-import { Accent, Badge, ButtonLink, Container } from "@components/site/ui";
+import { Accent, Badge, ButtonLink, Container, Glow, Shape } from "@components/site/ui";
 import { APPLY_LINK, PHOTOS, RADCREW_URL, SUPPORT_LINK } from "@constants/site";
 
-const PROMISES = ["No tuition", "Monthly stipend", "Fully remote", "No experience required"];
+const PROMISES = [
+  { icon: Wallet, label: "No tuition, ever" },
+  { icon: HandCoins, label: "A monthly stipend" },
+  { icon: Laptop, label: "Fully remote" },
+  { icon: Rocket, label: "No experience needed" },
+];
 
 /**
- * The first screen: a roped team climbing a snow slope, behind the promise.
- * It says in a few seconds that the program is fully funded and remote, and
- * that nobody climbs alone. The photo runs under the floating header.
+ * The first screen, on the same cream ground as the rest of the page: the
+ * promise in the center, then a roped team climbing a mountain in a large
+ * framed photo. The idea is that nobody climbs alone here.
  */
 export function Hero() {
   return (
-    <section className="s-on-dark relative isolate -mt-20 flex min-h-[100svh] flex-col overflow-hidden pt-36 pb-16 text-paper sm:pt-44 lg:pb-20">
-      <Image
-        src={PHOTOS.climbTeam.src}
-        alt={PHOTOS.climbTeam.alt}
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover object-[62%_center]"
-      />
-      {/* Shade under the text at the top, and a fade into the page at the bottom. */}
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/55 via-ink/10 to-transparent" />
-      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-cream to-transparent" />
+    <section className="relative isolate pt-12 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
+      <Glow color="amber" className="-top-32 left-1/2 h-[34rem] w-[min(64rem,100%)] -translate-x-1/2" />
+      <Glow color="rose" className="top-[48rem] -right-40 h-[30rem] w-[30rem]" />
+      <Shape kind="hex" color="amber" size={20} className="top-[21rem] -left-14" />
+      <Shape kind="stairs" color="teal" size={24} reverse className="top-24 -right-12" />
 
-      <Container size="wide" className="flex flex-1 flex-col">
-        <div className="u-rise max-w-4xl">
-          <div className="flex flex-wrap gap-3">
-            <Badge live tone="ink" className="bg-ink/30 backdrop-blur-md">
-              Applications open
-            </Badge>
+      <Container>
+        <div className="u-rise mx-auto max-w-4xl text-center">
+          <div className="flex flex-wrap justify-center gap-2">
+            <Badge live>Applications open</Badge>
             <a href={RADCREW_URL} target="_blank" rel="noopener noreferrer" className="rounded-full">
-              <Badge tone="ink" className="bg-ink/30 backdrop-blur-md transition-colors hover:bg-ink/50">
-                Run by the RadCrew team
-              </Badge>
+              <Badge className="transition-colors hover:bg-white">Run by the RadCrew team</Badge>
             </a>
           </div>
 
-          <h1 className="u-display mt-8 text-[2.75rem] leading-[0.98] sm:text-7xl lg:text-[6.5rem]">
-            Engineers aren&apos;t taught.
-            <br />
-            They&apos;re <Accent>forged.</Accent>
+          <h1 className="u-display mt-8 text-[2.9rem] leading-[0.98] text-balance text-ink sm:text-7xl lg:text-[6.25rem]">
+            Engineers aren&apos;t taught. They&apos;re <Accent>forged.</Accent>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-graphite sm:text-xl">
             A fully funded, remote apprenticeship for graduates with potential. Train on real work
             with experienced engineers, from your first task to your first job.
           </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={APPLY_LINK.href} variant="forge" size="lg" arrow>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <ButtonLink href={APPLY_LINK.href} size="lg" arrow>
               Apply as a student
             </ButtonLink>
-            <ButtonLink href={SUPPORT_LINK.href} variant="outline-light" size="lg" className="bg-ink/45 backdrop-blur-md hover:bg-ink/60">
+            <ButtonLink href={SUPPORT_LINK.href} variant="outline" size="lg" className="bg-white/70">
               Support a student
             </ButtonLink>
           </div>
-
-          <ul className="mt-10 flex flex-wrap gap-2">
-            {PROMISES.map((promise) => (
-              <li key={promise} className="flex items-center gap-2 rounded-full bg-ink/45 px-3.5 py-1.5 text-sm font-medium text-white backdrop-blur-md">
-                <Check aria-hidden="true" className="h-4 w-4 text-forge" strokeWidth={3} />
-                {promise}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <p className="mt-auto max-w-sm self-end rounded-2xl bg-white/75 p-5 pt-4 text-sm leading-relaxed text-graphite shadow-[0_20px_40px_-24px_rgba(11,12,14,0.5)] backdrop-blur-md max-lg:mt-16 max-sm:self-stretch">
-          <span className="u-title block text-base text-ink">Nobody reaches the summit alone.</span>
-          Mentors, supporters, and your cohort climb with you, roped together, all the way up.
-        </p>
+        <figure className="relative mt-14 rounded-[2.25rem] bg-white/70 p-2 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:mt-16 sm:p-3">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-sand sm:aspect-[16/9] lg:aspect-[2.15/1]">
+            <Image
+              src={PHOTOS.climbTeam.src}
+              alt={PHOTOS.climbTeam.alt}
+              fill
+              preload
+              sizes="(min-width: 1280px) 1240px, 100vw"
+              className="object-cover object-[45%_center]"
+            />
+          </div>
+          <figcaption className="mx-1 mt-3 mb-1 rounded-2xl bg-white/85 p-5 text-sm leading-relaxed text-graphite sm:absolute sm:bottom-9 sm:left-9 sm:m-0 sm:max-w-sm sm:shadow-[0_20px_40px_-24px_rgba(11,12,14,0.5)] sm:backdrop-blur-md">
+            <span className="u-title block text-lg text-ink">Nobody reaches the summit alone.</span>
+            Mentors, supporters, and your cohort climb with you, roped together, all the way up.
+          </figcaption>
+        </figure>
+
+        <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-4 px-2 sm:mt-12 sm:px-0 md:grid-cols-4">
+          {PROMISES.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-2.5 text-sm font-semibold text-ink sm:text-base md:justify-center">
+              <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-forge-deep" />
+              {label}
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
