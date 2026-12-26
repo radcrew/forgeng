@@ -16,9 +16,13 @@ const FORGE_COLUMN = 1;
 /** One mark in the table: a check for yes, a cross for no. */
 function Mark({ yes, path }: { yes: boolean; path: string }) {
   return yes ? (
-    <Check aria-label={`${path}: yes`} className="mx-auto h-5 w-5 text-ink" strokeWidth={2.5} />
+    <span className="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-[#16a34a]">
+      <Check aria-label={`${path}: yes`} className="h-3.5 w-3.5 text-white" strokeWidth={3.5} />
+    </span>
   ) : (
-    <X aria-label={`${path}: no`} className="mx-auto h-5 w-5 text-[#e5484d]" strokeWidth={2.5} />
+    <span className="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-[#e5484d]/12">
+      <X aria-label={`${path}: no`} className="h-3.5 w-3.5 text-[#d93036]" strokeWidth={3.5} />
+    </span>
   );
 }
 

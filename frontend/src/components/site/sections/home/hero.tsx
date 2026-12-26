@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { HandCoins, Laptop, Rocket, Wallet } from "lucide-react";
 
-import { Accent, Badge, ButtonLink, Container, Glow, Shape } from "@components/site/ui";
-import { APPLY_LINK, PHOTOS, RADCREW_URL, SUPPORT_LINK } from "@constants/site";
+import { Accent, Badge, ButtonLink, Container, Glow, LogoStrip, Shape } from "@components/site/ui";
+import { APPLY_LINK, PHOTOS, RADCREW_URL, STACK, SUPPORT_LINK } from "@constants/site";
 
 const PROMISES = [
   { icon: Wallet, label: "No tuition, ever" },
@@ -78,6 +78,8 @@ export function Hero() {
           ))}
         </ul>
       </Container>
+
+      <LogoStrip label="Students ship real work with the tools real teams use" items={STACK} className="mt-16 sm:mt-20" />
     </section>
   );
 }

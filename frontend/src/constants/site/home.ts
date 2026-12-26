@@ -67,14 +67,19 @@ export const JOURNEY: JourneyStep[] = [
 export interface Achievement {
   value: string;
   label: string;
+  /** The picture shown beside the number. */
+  visual: "toptal" | "seniors" | "certifications" | "hired";
 }
 
-/** Where graduates go. Sample numbers until the program has real ones. */
+/**
+ * Where graduates go. These are placeholder numbers: replace them with the
+ * program's real numbers before launch.
+ */
 export const OUTCOMES: Achievement[] = [
-  { value: "12", label: "Toptal-vetted engineers, in the top 3% worldwide" },
-  { value: "34", label: "senior engineers at product companies" },
-  { value: "140+", label: "professional certifications earned" },
-  { value: "78%", label: "hired within six months of graduating" },
+  { value: "12", label: "Toptal-vetted engineers, in the top 3% worldwide", visual: "toptal" },
+  { value: "34", label: "senior engineers at product companies", visual: "seniors" },
+  { value: "140+", label: "professional certifications earned", visual: "certifications" },
+  { value: "78%", label: "hired within six months of graduating", visual: "hired" },
 ];
 
 export interface Credential {
@@ -94,19 +99,6 @@ export const CREDENTIALS: Credential[] = [
   { issuer: "CNCF", name: "Certified Kubernetes Application Developer", image: "/site/badges/ckad.png" },
   { issuer: "GitHub", name: "GitHub Actions", image: "/site/badges/github-actions.png" },
   { issuer: "MongoDB", name: "Associate Developer", image: "/site/badges/mongodb-developer.png" },
-];
-
-export interface Graduate {
-  name: string;
-  role: string;
-  /** Which of Toptal's two badge styles the graduate shows. */
-  badge: "light" | "dark";
-}
-
-/** Real graduates who were accepted into Toptal's top 3% and now mentor here. */
-export const GRADUATES: Graduate[] = [
-  { name: "Christopher Da Silva", role: "Senior Full-Stack and AI Engineer", badge: "light" },
-  { name: "Surya Kant Swain", role: "AI and Senior Python Engineer", badge: "dark" },
 ];
 
 /** The circle that keeps the forge running, from one cohort to the next. */
@@ -168,18 +160,7 @@ export const VOICES: Voice[] = [
   },
 ];
 
-/** Sample company and fund names for the supporter strip. */
-export const SUPPORTERS = [
-  "Northwind",
-  "Halcyon Labs",
-  "Brightpath Fund",
-  "Copperline",
-  "Meridian Ventures",
-  "Tessellate",
-  "Open Door Foundation",
-];
-
-/** The cohort that supporters are funding now. Sample numbers. */
+/** The cohort supporters are funding now. Placeholder numbers until launch. */
 export const OPEN_COHORT = { name: "Cohort 4", seats: 20, funded: 12 };
 
 export interface HelpWay {

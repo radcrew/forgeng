@@ -559,14 +559,14 @@
 
 .s-site .u-display {
   font-family: var(--font-site-display), system-ui, sans-serif;
-  font-weight: 400;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
 .s-site .u-title {
   font-family: var(--font-site-display), system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 /* The accent word in a headline, as in "They're forged.", set in the brand

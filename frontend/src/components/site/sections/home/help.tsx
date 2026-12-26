@@ -7,13 +7,11 @@ import {
   ButtonLink,
   Container,
   Glow,
-  LogoStrip,
-  SampleNote,
   Section,
   SectionHeading,
   Shape,
 } from "@components/site/ui";
-import { HELP_WAYS, OPEN_COHORT, PHOTOS, SUPPORT_LINK, SUPPORTERS } from "@constants/site";
+import { HELP_WAYS, OPEN_COHORT, PHOTOS, SUPPORT_LINK } from "@constants/site";
 
 // One icon per way to help, in the order of HELP_WAYS.
 const ICONS = [HandCoins, Repeat, MessagesSquare, BriefcaseBusiness];
@@ -54,7 +52,6 @@ function CohortSeats() {
         <ButtonLink href={SUPPORT_LINK.href} arrow>
           Sponsor a seat
         </ButtonLink>
-        <SampleNote>Sample numbers</SampleNote>
       </div>
     </div>
   );
@@ -131,12 +128,6 @@ export function Help() {
           </div>
         </div>
 
-        <div className="mt-20 border-t border-line pt-12">
-          <LogoStrip label="Backed by supporters and partners" items={SUPPORTERS} />
-          <div className="mt-6 text-center">
-            <SampleNote>Sample names</SampleNote>
-          </div>
-        </div>
       </Container>
     </Section>
   );

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Accent, ButtonLink, Container, SampleNote, Section, SectionHeading, Shape } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Section, SectionHeading, Shape } from "@components/site/ui";
 import { VOICES, type Voice } from "@constants/site";
 
 /**
@@ -71,9 +71,6 @@ export function Voices() {
           }
           intro="Graduates who started with no experience, and the supporters who made their training possible."
         />
-        <div className="mt-6 text-center">
-          <SampleNote>Sample stories</SampleNote>
-        </div>
       </Container>
 
       <div className="s-marquee-mask mt-12 overflow-x-clip">

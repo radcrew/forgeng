@@ -14,7 +14,7 @@ import {
   Section,
   SectionHeading,
 } from "@components/site/ui";
-import { PHOTO_CREDITS, PHOTOS } from "@constants/site";
+import { PHOTO_CREDITS, PHOTOS, STACK } from "@constants/site";
 
 // A working page for the team, not for visitors.
 export const metadata: Metadata = {
@@ -191,10 +191,7 @@ const Page = () => (
       </Block>
 
       <Block title="Logo strip">
-        <LogoStrip
-          label="Our graduates now work at"
-          items={["Northwind", "Halcyon Labs", "Brightpath", "Copperline", "Meridian", "Tessellate"]}
-        />
+        <LogoStrip label="The tools students ship with" items={STACK} />
       </Block>
 
       <Block title="Photo set">

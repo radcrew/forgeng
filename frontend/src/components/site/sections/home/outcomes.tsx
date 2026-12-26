@@ -6,19 +6,88 @@ import {
   ButtonLink,
   Container,
   Glow,
-  SampleNote,
   Section,
   SectionHeading,
   Shape,
   ToptalBadge,
 } from "@components/site/ui";
-import { CREDENTIALS, GIVE_BACK_LOOP, GRADUATES, OUTCOMES } from "@constants/site";
+import { CREDENTIALS, GIVE_BACK_LOOP, OUTCOMES, PHOTOS, type Achievement } from "@constants/site";
+
+// Engineers shown beside the senior engineers number.
+const SENIORS = [PHOTOS.womanBlazer, PHOTOS.manSmiling, PHOTOS.womanWhiteShirt, PHOTOS.engineerOffice];
+
+// Real badges fanned out beside the certifications number.
+const FAN = [CREDENTIALS[0], CREDENTIALS[4], CREDENTIALS[2]];
+
+/** A ring that fills to the hired share, drawn in SVG. */
+function HiredRing({ percent }: { percent: number }) {
+  const radius = 42;
+  const length = 2 * Math.PI * radius;
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true" className="h-24 w-24 -rotate-90 sm:h-32 sm:w-32">
+      <circle cx="50" cy="50" r={radius} fill="none" stroke="var(--color-line)" strokeWidth="11" />
+      <circle
+        cx="50"
+        cy="50"
+        r={radius}
+        fill="none"
+        stroke="#16a34a"
+        strokeWidth="11"
+        strokeLinecap="round"
+        strokeDasharray={`${(length * percent) / 100} ${length}`}
+      />
+    </svg>
+  );
+}
+
+/** The picture beside each number. It repeats the number, so it is hidden from screen readers. */
+function StatVisual({ visual }: { visual: Achievement["visual"] }) {
+  switch (visual) {
+    case "toptal":
+      return <ToptalBadge variant="light" className="shrink-0 rotate-6 text-[10px] sm:text-[13px]" />;
+    case "seniors":
+      return (
+        <div aria-hidden="true" className="flex shrink-0 -space-x-4">
+          {SENIORS.map((photo) => (
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt=""
+              width={96}
+              height={96}
+              className="h-12 w-12 rounded-full object-cover ring-4 ring-white sm:h-16 sm:w-16"
+            />
+          ))}
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-sm font-semibold text-paper ring-4 ring-white sm:h-16 sm:w-16">
+            +30
+          </span>
+        </div>
+      );
+    case "certifications":
+      return (
+        <div aria-hidden="true" className="relative flex h-24 w-36 shrink-0 items-center justify-center sm:h-32 sm:w-52">
+          {FAN.map((credential, index) => (
+            <Image
+              key={credential.image}
+              src={credential.image}
+              alt=""
+              width={160}
+              height={160}
+              className={`absolute h-20 w-20 object-contain drop-shadow-[0_10px_14px_rgba(11,12,14,0.2)] sm:h-28 sm:w-28 ${["-translate-x-[62%] -rotate-12", "z-10 scale-110", "translate-x-[62%] rotate-12"][index]}`}
+            />
+          ))}
+        </div>
+      );
+    case "hired":
+      return <HiredRing percent={78} />;
+  }
+}
 
 /**
  * The high point of the page: what students become. It stays on the cream
- * page and carries on from the colored step panels above: the numbers, the
- * graduates who reached Toptal's top 3%, the certifications graduates go
- * after, and the circle of giving back that keeps the forge running.
+ * page and carries on from the colored step panels above: the numbers, each
+ * with a badge or picture, the certifications graduates go after, and the
+ * circle of giving back that keeps the forge running.
  */
 export function Outcomes() {
   return (
@@ -40,57 +109,21 @@ export function Outcomes() {
           intro="Graduates leave with shipped work, senior references, and credentials that open doors. Some of them come back to forge the next cohort."
         />
 
-        <div className="mt-14 rounded-[2rem] bg-white/80 p-2 shadow-[0_30px_70px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white">
-          <dl className="grid grid-cols-2 lg:grid-cols-4">
-            {OUTCOMES.map((item, index) => (
-              // The label comes first for screen readers and is shown under the number.
-              <div
-                key={item.label}
-                className={`flex flex-col-reverse justify-end p-6 sm:p-8 ${index % 2 === 1 ? "border-l border-line" : ""} ${index > 1 ? "border-t border-line lg:border-t-0" : ""} ${index === 2 ? "lg:border-l" : ""}`}
-              >
-                <dt className="mt-3 max-w-[14rem] leading-snug text-graphite">{item.label}</dt>
-                <dd className="u-display u-nums text-5xl text-ink sm:text-6xl xl:text-7xl">{item.value}</dd>
+        <dl className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-2">
+          {OUTCOMES.map((item) => (
+            <div
+              key={item.label}
+              className="flex flex-col-reverse items-start gap-6 overflow-hidden rounded-[2rem] bg-white/80 p-6 sm:flex-row sm:items-center sm:justify-between shadow-[0_30px_70px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-8 lg:p-10"
+            >
+              {/* The label comes first for screen readers and is shown under the number. */}
+              <div className="flex flex-col-reverse">
+                <dt className="mt-3 max-w-[15rem] text-base leading-snug text-graphite sm:text-lg">{item.label}</dt>
+                <dd className="u-display u-nums text-6xl leading-none text-ink sm:text-7xl xl:text-8xl">{item.value}</dd>
               </div>
-            ))}
-          </dl>
-        </div>
-        <div className="mt-4 text-center">
-          <SampleNote>Sample numbers</SampleNote>
-        </div>
-
-        {/* Real graduates, with the badge Toptal gives its members. */}
-        <article className="relative mt-16 overflow-hidden rounded-[2rem] bg-panel-amber p-6 sm:p-10 lg:p-14">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
-            <div className="max-w-xl">
-              <p className="s-eyebrow text-ink">Graduate spotlight</p>
-              <h3 className="u-display mt-5 text-4xl leading-[1.04] text-ink sm:text-5xl">
-                From first task to Toptal&apos;s top 3%.
-              </h3>
-              <p className="mt-5 text-lg leading-relaxed text-ink/80">
-                Toptal accepts about three in every hundred engineers who apply. Two of our
-                graduates passed its full screening, and both now mentor new cohorts here.
-              </p>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                {GRADUATES.map((graduate) => (
-                  <li key={graduate.name} className="rounded-2xl bg-white/55 px-5 py-4">
-                    <p className="u-title text-lg text-ink">{graduate.name}</p>
-                    <p className="mt-1 text-sm text-ink/70">{graduate.role}</p>
-                    <p className="mt-2 text-xs font-bold tracking-[0.12em] text-forge-deep uppercase">Graduate, now a mentor</p>
-                  </li>
-                ))}
-              </ul>
+              <StatVisual visual={item.visual} />
             </div>
-            <div className="flex items-center justify-center gap-4 pb-10 text-[13px] sm:gap-6 sm:text-[17px] lg:pb-8 lg:text-[19px]">
-              {GRADUATES.map((graduate, index) => (
-                <ToptalBadge
-                  key={graduate.name}
-                  variant={graduate.badge}
-                  className={index === 0 ? "-rotate-6" : "translate-y-8 rotate-6"}
-                />
-              ))}
-            </div>
-          </div>
-        </article>
+          ))}
+        </dl>
 
         {/* Official badge artwork for certifications graduates go after. */}
         <article className="mt-6 rounded-[2rem] bg-white/80 p-6 shadow-[0_30px_70px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-10 lg:p-14">

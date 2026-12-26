@@ -37,7 +37,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="relative mx-auto max-w-[80rem]">
-        <div className="flex h-16 items-center justify-between gap-4 rounded-full border border-white/70 bg-[#fffdf6]/80 pr-2.5 pl-5 shadow-[0_16px_40px_-28px_rgba(11,12,14,0.35)] backdrop-blur-xl">
+        <div className="flex h-16 items-center justify-between gap-4 rounded-full border border-white/60 bg-white/40 pr-2.5 pl-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_18px_40px_-26px_rgba(11,12,14,0.35)] backdrop-blur-2xl backdrop-saturate-150">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
             <Logo size={28} />
             <span className="u-display text-xl text-ink">Forgeng</span>
@@ -53,8 +53,8 @@ export function Header() {
                     className={cn(
                       "rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors",
                       isActive(link.href)
-                        ? "bg-sand text-ink"
-                        : "text-graphite hover:bg-sand/70 hover:text-ink",
+                        ? "bg-white/70 text-ink shadow-[0_1px_2px_rgba(11,12,14,0.06)]"
+                        : "text-graphite hover:bg-white/50 hover:text-ink",
                     )}
                   >
                     {link.label}
@@ -92,7 +92,7 @@ export function Header() {
           <nav
             id="site-menu"
             aria-label="Main"
-            className="absolute inset-x-0 top-full mt-2 rounded-3xl border border-line bg-white p-3 shadow-[0_24px_48px_-24px_rgba(11,12,14,0.4)] lg:hidden"
+            className="absolute inset-x-0 top-full mt-2 rounded-3xl border border-white/60 bg-white/70 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_24px_48px_-24px_rgba(11,12,14,0.4)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
           >
             <ul>
               {MAIN_NAV.map((link) => (
