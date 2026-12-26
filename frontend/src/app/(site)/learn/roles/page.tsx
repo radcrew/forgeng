@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@components/site/sections";
-import { Accent } from "@components/site/ui";
+import { RolesBoard, RolesChooser, RolesHero } from "@components/site/sections/roles";
 
 export const metadata: Metadata = {
   title: "Roles",
-  description: "Frontend, backend, AI, design, and more. See the real work of each role, and the skills it needs.",
+  description:
+    "Frontend, backend, AI, data, DevOps, QA, and design roles. See a real working day, the skills, and the path for each one.",
 };
 
 const Page = () => (
-  <PageIntro
-    eyebrow="Roles"
-    title={
-      <>
-        Pick the job you want, <Accent>then learn the work.</Accent>
-      </>
-    }
-    intro="Frontend, backend, AI, design, and more. See the real work of each role, and the skills it needs."
-  />
+  <>
+    <RolesHero />
+    <RolesBoard />
+    <RolesChooser />
+  </>
 );
 
 export default Page;

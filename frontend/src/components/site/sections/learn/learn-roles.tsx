@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 import { Accent, AutoTabs, ButtonLink, Container, Drift, Section, SectionHeading } from "@components/site/ui";
 import { ROLES, type Role } from "@constants/site";
 
@@ -29,6 +32,13 @@ function RoleDay({ role }: { role: Role }) {
             </li>
           ))}
         </ul>
+        <Link
+          href={`/learn/roles/${role.slug}`}
+          className="group mt-auto flex items-center gap-2 pt-8 text-sm font-semibold text-ink"
+        >
+          See the full role
+          <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </div>
   );
