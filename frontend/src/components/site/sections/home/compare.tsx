@@ -35,7 +35,6 @@ export function Compare() {
       <Container>
         <SectionHeading
           align="center"
-          eyebrow="The problem"
           title={
             <>
               Talent is everywhere. <Accent>Chances are not.</Accent>

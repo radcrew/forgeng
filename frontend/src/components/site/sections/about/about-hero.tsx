@@ -9,7 +9,7 @@ import { RADCREW_URL } from "@constants/site";
  */
 export function AboutHero() {
   return (
-    <section className="relative isolate pt-12 pb-16 sm:pt-16 lg:pt-20 lg:pb-20">
+    <section className="relative isolate pt-12 sm:pt-16 lg:pt-20">
       <Glow color="teal" className="-top-32 left-1/2 h-[34rem] w-[min(64rem,100%)] -translate-x-1/2" />
       <Glow color="amber" className="top-40 -right-40 h-[28rem] w-[28rem]" />
       {/* The mark itself, forged: what every student becomes part of. */}
@@ -19,8 +19,8 @@ export function AboutHero() {
 
       <Container>
         <div className="u-rise mx-auto max-w-4xl text-center">
-          <Badge>We are Forgeng</Badge>
-          <h1 className="u-display mt-8 text-[2.9rem] leading-[0.98] text-balance text-ink sm:text-7xl lg:text-[5.75rem]">
+          <Badge>About us</Badge>
+          <h1 className="u-display mt-8 s-h1 text-ink">
             Forging the future, one <Accent>engineer</Accent> at a time.
           </h1>
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-graphite sm:text-xl">

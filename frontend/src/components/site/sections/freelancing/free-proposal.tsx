@@ -10,9 +10,9 @@ import { CLIENT_POST, PROPOSAL } from "@constants/site";
 export function FreeProposal() {
   return (
     <PanelSection joined>
-      <div className={`${panelStyles("rose")} grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14`}>
+      <div className={`${panelStyles("rose")} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:gap-14`}>
         <div>
-          <PanelHeading eyebrow="The proposal" title="Four lines that win the job." />
+          <PanelHeading eyebrow="1 · The proposal" title="Four lines that win the job." />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
             Clients read dozens of proposals. The ones that win are short, about the client&apos;s problem, and end
             with an easy next step. You write them on real posts, and a mentor marks them up.

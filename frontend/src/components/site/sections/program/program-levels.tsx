@@ -38,7 +38,6 @@ export function ProgramLevels() {
         <div className="flex flex-col items-center gap-6 text-center">
           <SectionHeading
             align="center"
-            eyebrow="The levels"
             title={
               <>
                 Tempered one <Accent>level</Accent> at a time.
@@ -58,20 +57,21 @@ export function ProgramLevels() {
         />
         <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-6 xl:grid-cols-4">
           {PROGRAM_LEVELS.map((level, index) => (
+            // The cards share their rows, so the titles, texts, and lists line up across them.
             <li
               key={level.title}
-              className="flex flex-col rounded-[2rem] bg-white/80 p-3 shadow-[0_30px_70px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white"
+              className="row-span-5 grid grid-rows-subgrid gap-0 rounded-[2rem] bg-white/80 p-3 shadow-[0_30px_70px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white"
             >
               <TemperSwatch level={level} />
-              <div className="flex flex-1 flex-col px-4 pt-6 pb-5 sm:px-5">
-                <p className="s-eyebrow text-ink/70">
+              <div className="contents [&>*]:mx-4 sm:[&>*]:mx-5">
+                <p className="s-eyebrow pt-6 text-ink/70">
                   <span className="u-nums">Level {String(index + 1).padStart(2, "0")}</span>
                   <span className="mx-2 text-ink/25">·</span>
                   {level.weeks}
                 </p>
-                <h3 className="u-display mt-3 text-3xl text-ink">{level.title}</h3>
+                <h3 className="u-display s-h3 mt-3 text-ink">{level.title}</h3>
                 <p className="mt-3 mb-6 leading-relaxed text-graphite">{level.text}</p>
-                <dl className="mt-auto grid gap-3 border-t border-ink/10 pt-5 text-sm">
+                <dl className="mb-5 grid content-start gap-3 border-t border-ink/10 pt-5 text-sm">
                   {(
                     [
                       ["You build", level.build],

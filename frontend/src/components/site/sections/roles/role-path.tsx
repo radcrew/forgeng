@@ -18,7 +18,6 @@ export function RolePath({ role }: { role: Role }) {
 
       <Container>
         <SectionHeading
-          eyebrow="Your path"
           title={
             <>
               Four levels to your <Accent>first job.</Accent>
@@ -37,7 +36,7 @@ export function RolePath({ role }: { role: Role }) {
               )}
               style={{ background: temperGradient(level.colors, index) }}
             >
-              <p className="s-eyebrow rounded-full bg-white/85 px-2.5 py-1 text-ink">
+              <p className="s-eyebrow rounded-full bg-white/85 px-2.5 py-1 whitespace-nowrap text-ink">
                 Level {index + 1} · {level.title}
               </p>
               <p className="u-title mt-10 text-xl leading-snug">{role.levels[index]}</p>

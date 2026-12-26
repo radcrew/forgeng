@@ -17,7 +17,6 @@ export function SkillPath({ skill, detail }: { skill: Skill; detail: SkillDetail
 
       <Container>
         <SectionHeading
-          eyebrow="Where you use it"
           title={
             <>
               From level {skill.level} to your <Accent>first job.</Accent>
@@ -39,7 +38,7 @@ export function SkillPath({ skill, detail }: { skill: Skill; detail: SkillDetail
                 )}
                 style={{ background: temperGradient(level.colors, index) }}
               >
-                <p className="s-eyebrow rounded-full bg-white/85 px-2.5 py-1 text-ink">
+                <p className="s-eyebrow rounded-full bg-white/85 px-2.5 py-1 whitespace-nowrap text-ink">
                   Level {index + 1} · {level.temper}
                 </p>
                 <p className="u-title mt-8 text-xl">{level.title}</p>

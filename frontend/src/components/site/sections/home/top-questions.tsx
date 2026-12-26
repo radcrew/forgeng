@@ -14,7 +14,6 @@ export function TopQuestions() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="Questions"
               title={
                 <>
                   Before you <Accent>apply.</Accent>

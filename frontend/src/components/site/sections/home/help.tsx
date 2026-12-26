@@ -70,7 +70,7 @@ export function Help() {
               className="object-cover object-[50%_55%]"
             />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-6 pt-24 sm:p-8 sm:pt-28">
-              <p className="u-display text-3xl leading-tight text-paper sm:text-4xl">
+              <p className="u-display s-h3 text-paper">
                 Somebody pulled you up. Now pull the next one.
               </p>
             </figcaption>

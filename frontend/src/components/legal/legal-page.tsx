@@ -11,10 +11,10 @@ interface LegalPageProps {
 /** A legal document inside the public site's frame, which adds the header and footer. */
 export function LegalPage({ title, lastUpdated, intro, children }: LegalPageProps) {
   return (
-    <Container className="py-16 sm:py-20">
+    <Container className="pt-12 sm:pt-16 lg:pt-20">
       <article className="mx-auto max-w-3xl">
         <header className="mb-12 space-y-3">
-          <h1 className="u-display text-4xl text-ink md:text-5xl">{title}</h1>
+          <h1 className="u-display s-h1 text-ink">{title}</h1>
           <p className="text-sm text-graphite">Last updated {lastUpdated}</p>
           {intro ? <p className="leading-relaxed text-graphite">{intro}</p> : null}
         </header>

@@ -45,7 +45,7 @@ function SkillTile({ skill, number, tile }: { skill: Skill; number: number; tile
  */
 export function LearnAlloy() {
   return (
-    <Section id="skills" className="isolate scroll-mt-24 pt-6 sm:pt-8 lg:pt-10">
+    <Section id="skills" className="isolate scroll-mt-24">
       <Drift shape="ring" size={9} delay={3} className="top-[40%] -left-10" />
       <Drift shape="disc" size={8} depth="far" delay={9} className="right-[3%] bottom-24" />
 
@@ -53,7 +53,6 @@ export function LearnAlloy() {
         <div className="rounded-[2.25rem] bg-white/70 p-5 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-8 lg:p-12">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
-              eyebrow="The alloy"
               title={
                 <>
                   Sixteen skills. One <Accent>engineer.</Accent>

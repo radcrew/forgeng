@@ -11,12 +11,11 @@ const STEPS = [
 /** How a skill is learned: three steps, the same for every skill, and a link to the Program page. */
 export function LearnMethod() {
   return (
-    <Section className="pt-0 sm:pt-0 lg:pt-0">
+    <Section>
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+        <div className="grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14">
           <div>
             <SectionHeading
-              eyebrow="How you learn"
               title={
                 <>
                   No slides. You learn by <Accent>doing.</Accent>

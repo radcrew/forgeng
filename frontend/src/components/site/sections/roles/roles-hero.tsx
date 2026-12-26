@@ -13,7 +13,7 @@ const FAN = [
 /** The opening of the Roles page, with three job posts fanned out beside it. */
 export function RolesHero() {
   return (
-    <section className="relative isolate pt-12 pb-10 sm:pt-16 lg:pt-20 lg:pb-16">
+    <section className="relative isolate pt-12 sm:pt-16 lg:pt-20">
       <Glow color="amber" className="-top-32 left-1/4 h-[34rem] w-[min(56rem,100%)]" />
       <Glow color="rose" className="top-40 -right-40 h-[26rem] w-[26rem]" />
       <Drift shape="ring" size={9} depth="far" delay={2} className="top-[26rem] left-[44%]" />
@@ -22,7 +22,7 @@ export function RolesHero() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="u-rise">
             <Badge>Learn · Roles</Badge>
-            <h1 className="u-display mt-8 text-[2.9rem] leading-[0.98] text-balance text-ink sm:text-7xl lg:text-[5.25rem]">
+            <h1 className="u-display mt-8 s-h1 text-ink">
               Pick the job you want. <Accent>Train for it.</Accent>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-graphite sm:text-xl">

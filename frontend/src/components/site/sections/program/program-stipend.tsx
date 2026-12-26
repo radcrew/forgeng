@@ -6,12 +6,11 @@ import { STIPEND_FACTS, STIPEND_RULES } from "@constants/site";
 /** The stipend in one dark panel: what it is on the left, how to keep it on the right. */
 export function ProgramStipend() {
   return (
-    <Section className="pt-0 sm:pt-0 lg:pt-0">
+    <Section>
       <Container size="wide">
         <div className="s-on-dark grid gap-12 rounded-[2rem] bg-ink px-6 py-14 text-paper sm:px-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-20">
           <div>
-            <p className="s-eyebrow text-white/55">The stipend</p>
-            <h2 className="u-display mt-5 text-4xl leading-[1.04] text-balance sm:text-5xl">
+            <h2 className="u-display s-h2">
               A stipend, so you can <Accent>focus.</Accent>
             </h2>
             <ul className="mt-8 grid gap-3">

@@ -12,9 +12,9 @@ export function RoleWork({ role, color }: { role: Role; color: PanelColor }) {
 
   return (
     <PanelSection>
-      <div className={`${panelStyles(color)} grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-14`}>
+      <div className={`${panelStyles(color)} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14`}>
         <div>
-          <PanelHeading eyebrow="What you will do" title="The work, and its tools." />
+          <PanelHeading title="The work, and its tools." />
           <ul className="mt-8 grid gap-3">
             {role.work.map((duty) => (
               <CheckItem key={duty}>{duty}</CheckItem>

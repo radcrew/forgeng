@@ -62,7 +62,6 @@ export function LearnRoles() {
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Roles"
             title={
               <>
                 A working day, in every <Accent>role.</Accent>

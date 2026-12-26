@@ -18,7 +18,7 @@ export function HuntInterviews() {
           intro="Most companies interview in the same few rounds. You practice each one with working engineers before the real thing."
         />
 
-        <ol className="relative mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 sm:max-lg:[&>li:last-of-type:nth-of-type(odd)]:col-span-2">
+        <ol className="relative mt-12 grid gap-3 sm:grid-cols-2 xl:grid-cols-5 sm:max-xl:[&>li:last-of-type:nth-of-type(odd)]:col-span-2">
           <span aria-hidden="true" className="absolute top-[1.15rem] right-[10%] left-[10%] hidden h-px bg-line lg:block" />
           {INTERVIEW_ROUNDS.map((round, index) => (
             <li key={round.title} className="relative flex flex-col">

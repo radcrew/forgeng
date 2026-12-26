@@ -13,9 +13,9 @@ const BLOCK_TINTS = ["bg-panel-amber/45 border-panel-amber", "bg-panel-sky/45 bo
 export function RoleDay({ role, color }: { role: Role; color: PanelColor }) {
   return (
     <PanelSection joined>
-      <div className={`${panelStyles(color)} grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-14`}>
+      <div className={`${panelStyles(color)} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14`}>
         <div>
-          <PanelHeading eyebrow="A day in the role" title="This is the job." />
+          <PanelHeading title="This is the job." />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
             A normal Tuesday in this role, on a remote team. At Forgeng your days look like this from the
             first level, on a real product.

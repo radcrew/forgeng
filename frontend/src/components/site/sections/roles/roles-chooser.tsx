@@ -20,7 +20,6 @@ export function RolesChooser() {
 
       <Container>
         <SectionHeading
-          eyebrow="Not sure yet?"
           title={
             <>
               Start from what you <Accent>enjoy.</Accent>

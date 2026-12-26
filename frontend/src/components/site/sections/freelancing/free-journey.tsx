@@ -44,7 +44,7 @@ export function FreeJourney() {
 
       <Container>
         <SectionHeading
-          eyebrow="Keeping clients"
+          eyebrow="3 · Keeping clients"
           title={
             <>
               One client, from the first call to the <Accent>next job.</Accent>

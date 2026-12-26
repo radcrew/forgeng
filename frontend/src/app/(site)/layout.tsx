@@ -12,7 +12,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => (
       Skip to content
     </a>
     <Header />
-    <main id="main" className="flex-1">
+    {/* The space before the footer, so the last gap matches every gap between sections. */}
+    <main id="main" className="flex-1 pb-16 sm:pb-20 lg:pb-32">
       {children}
     </main>
     <Footer />

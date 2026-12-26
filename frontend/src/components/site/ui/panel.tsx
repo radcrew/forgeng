@@ -25,18 +25,19 @@ interface PanelSectionProps {
 /** A page band that holds one big panel, almost as wide as the screen. */
 export function PanelSection({ id, joined, className, children }: PanelSectionProps) {
   return (
-    <Section id={id} className={cn("scroll-mt-24 pt-0 sm:pt-0 lg:pt-0", joined && "pb-4 sm:pb-5 lg:pb-5", className)}>
+    // A joined panel sets the space above the next section, so the pair sits close.
+    <Section id={id} className={cn("scroll-mt-24", joined && "[&+section]:pt-5", className)}>
       <Container size="wide">{children}</Container>
     </Section>
   );
 }
 
-/** The label and heading at the top of a panel. */
-export function PanelHeading({ eyebrow, title, className }: { eyebrow: string; title: string; className?: string }) {
+/** The heading at the top of a panel, with a step label when the page is a sequence of parts. */
+export function PanelHeading({ eyebrow, title, className }: { eyebrow?: string; title: string; className?: string }) {
   return (
     <>
-      <p className="s-eyebrow text-ink">{eyebrow}</p>
-      <h2 className={cn("u-display mt-6 text-4xl leading-[1.04] text-ink sm:text-5xl", className)}>{title}</h2>
+      {eyebrow && <p className="s-eyebrow text-ink">{eyebrow}</p>}
+      <h2 className={cn("u-display s-h2 text-ink", eyebrow && "mt-6", className)}>{title}</h2>
     </>
   );
 }

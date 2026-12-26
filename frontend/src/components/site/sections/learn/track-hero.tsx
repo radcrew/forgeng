@@ -18,7 +18,7 @@ interface TrackHeroProps {
  */
 export function TrackHero({ name, headline, intro, glows, children }: TrackHeroProps) {
   return (
-    <section className="relative isolate pt-12 pb-12 sm:pt-16 lg:pt-20 lg:pb-16">
+    <section className="relative isolate pt-12 sm:pt-16 lg:pt-20">
       <Glow color={glows[0]} className="-top-32 left-1/2 h-[34rem] w-[min(64rem,100%)] -translate-x-1/2" />
       <Glow color={glows[1]} className="top-60 -right-40 h-[26rem] w-[26rem]" />
       <Drift shape="ring" size={9} delay={3} className="top-28 right-[6%]" />
@@ -27,7 +27,7 @@ export function TrackHero({ name, headline, intro, glows, children }: TrackHeroP
       <Container>
         <div className="u-rise mx-auto max-w-4xl text-center">
           <Badge>Learn · {name}</Badge>
-          <h1 className="u-display mt-8 text-[2.75rem] leading-[1] text-balance text-ink sm:text-7xl lg:text-[5.25rem]">
+          <h1 className="u-display mt-8 s-h1 text-ink">
             {headline[0]} <Accent>{headline[1]}</Accent>
           </h1>
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-graphite sm:text-xl">{intro}</p>

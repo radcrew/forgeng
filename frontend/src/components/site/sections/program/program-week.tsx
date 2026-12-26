@@ -8,12 +8,11 @@ import { PROGRAM_WEEK } from "@constants/site";
  */
 export function ProgramWeek() {
   return (
-    <Section className="isolate pt-0 sm:pt-0 lg:pt-0">
+    <Section className="isolate">
       <Drift shape="ring" size={9} delay={5} className="right-[6%] -bottom-6" />
 
       <Container>
         <SectionHeading
-          eyebrow="A week in the forge"
           title={
             <>
               Every week ends with something <Accent>shipped.</Accent>

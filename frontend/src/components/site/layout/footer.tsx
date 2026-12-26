@@ -44,8 +44,7 @@ function ContactPanel() {
       {/* The anvil, where the work happens together. */}
       <Forged kind="anvil" size={19} className="top-1/2 right-[7%] -translate-y-1/2 md:hidden lg:block" />
       <div className="relative max-w-xl">
-        <p className="s-eyebrow text-ink">Let&apos;s talk</p>
-        <h2 id="contact-title" className="u-display mt-5 text-5xl leading-[1] sm:text-6xl">
+        <h2 id="contact-title" className="u-display s-h2">
           We are here to help.
         </h2>
         <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">

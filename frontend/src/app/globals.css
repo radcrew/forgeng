@@ -595,6 +595,53 @@
   color: var(--color-forge);
 }
 
+/* The type scale of the public site. Every page title, section title, and
+   statement inside a card uses one of these three steps, so headings of the
+   same kind are the same size on every page. The home page title is the one
+   planned exception, a step larger. They sit in a layer, so a utility on the
+   same element still wins. */
+@layer components {
+  .s-h1 {
+    font-size: 2.75rem;
+    line-height: 1;
+  }
+
+  .s-h2 {
+    font-size: 2.25rem;
+    line-height: 1.04;
+  }
+
+  .s-h3 {
+    font-size: 1.875rem;
+    line-height: 1.12;
+  }
+
+  @media (width >= 40rem) {
+    .s-h1 {
+      font-size: 4.5rem;
+    }
+
+    .s-h2 {
+      font-size: 3rem;
+    }
+
+    .s-h3 {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .s-h1 {
+      font-size: 5.5rem;
+      line-height: 0.98;
+    }
+
+    .s-h2 {
+      font-size: 3.25rem;
+    }
+  }
+}
+
 /* The small spaced capitals above a section title. */
 .s-eyebrow {
   font-size: 0.75rem;
@@ -773,4 +820,12 @@
 
 p {
   text-wrap: pretty;
+}
+
+/* Most text on the public site is short: card text, captions, table cells,
+   and intros of a few lines. Balanced lines suit it better than pretty ones,
+   and they never leave one word alone on the last line. Browsers balance up
+   to about six lines and wrap longer text normally. */
+.s-site :is(p, dd, li) {
+  text-wrap: balance;
 }

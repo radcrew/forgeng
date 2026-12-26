@@ -9,7 +9,7 @@ export function TeamTicket() {
 
   return (
     <PanelSection joined>
-      <div className={`${panelStyles("amber")} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14`}>
+      <div className={`${panelStyles("amber")} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14`}>
         <div>
           <PanelHeading eyebrow="1 · The ticket" title="Work starts with a clear ticket." />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">

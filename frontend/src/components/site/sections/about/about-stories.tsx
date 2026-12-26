@@ -18,7 +18,7 @@ const STORY_DRIFTS = [
  */
 export function AboutStories() {
   return (
-    <div className="space-y-6 pb-20 sm:pb-24 lg:pb-32">
+    <div className="space-y-6 pt-10 sm:pt-12 lg:pt-16">
       {ABOUT_STORIES.map((story, index) => {
         // The drifts repeat if a story is added, so a new story never breaks the page.
         const drift = STORY_DRIFTS[index % STORY_DRIFTS.length];
@@ -47,7 +47,7 @@ export function AboutStories() {
                       <span aria-hidden="true" className="h-2 w-2 rounded-full bg-forge" />
                       {story.eyebrow}
                     </p>
-                    <h2 id={`about-story-${index}`} className="u-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">
+                    <h2 id={`about-story-${index}`} className="u-display s-h3 mt-4 text-ink">
                       {story.title}
                     </h2>
                     <p className="mt-4 leading-relaxed text-graphite">{story.text}</p>

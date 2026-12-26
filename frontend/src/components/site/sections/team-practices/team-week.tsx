@@ -16,7 +16,7 @@ const TONES = {
 export function TeamWeek() {
   return (
     <PanelSection>
-      <div className={`${panelStyles("sky")} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14`}>
+      <div className={`${panelStyles("sky")} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14`}>
         <div>
           <PanelHeading eyebrow="4 · The team rhythm" title="Few meetings. Each one useful." />
           <dl className="mt-8 grid gap-4">

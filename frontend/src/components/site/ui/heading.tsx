@@ -36,9 +36,7 @@ export function SectionHeading({
         className={cn(
           "u-display text-balance text-ink",
           eyebrow && "mt-5",
-          level === 1
-            ? "text-[2.75rem] leading-[1] sm:text-6xl lg:text-[5.5rem]"
-            : "text-4xl leading-[1.04] sm:text-5xl lg:text-[3.25rem]",
+          level === 1 ? "s-h1" : "s-h2",
         )}
       >
         {title}

@@ -13,7 +13,7 @@ const LOOKS = [
 /** How the program works, in three colored panels like the steps on the home page. */
 export function AboutApproach() {
   return (
-    <Section className="isolate pt-0 sm:pt-0 lg:pt-0">
+    <Section className="isolate">
       <Glow color="sky" className="top-1/3 -left-48 h-[32rem] w-[32rem]" />
       <Drift shape="rivet" size={3} delay={2} className="top-16 right-[11%]" />
       <Drift shape="ring" size={7} depth="far" delay={7} className="top-28 left-[8%]" />
@@ -39,7 +39,7 @@ export function AboutApproach() {
                   <Icon aria-hidden="true" className="h-7 w-7 text-ink" strokeWidth={1.75} />
                 </span>
                 <span className="s-eyebrow mt-10 text-ink/60">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="u-display mt-3 text-3xl text-ink">{principle.title}</h3>
+                <h3 className="u-display s-h3 mt-3 text-ink">{principle.title}</h3>
                 <p className="mt-3 leading-relaxed text-ink/80">{principle.text}</p>
               </li>
             );

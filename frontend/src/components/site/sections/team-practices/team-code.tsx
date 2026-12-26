@@ -11,7 +11,7 @@ export function TeamCode() {
   return (
     <PanelSection>
       <div className={panelStyles("teal")}>
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-14">
+        <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr] xl:items-end xl:gap-14">
           <div>
             <PanelHeading eyebrow="2 · Commits and pull requests" title="Small steps, clearly named." />
           </div>

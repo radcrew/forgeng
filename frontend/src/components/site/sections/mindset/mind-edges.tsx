@@ -21,7 +21,7 @@ export function MindEdges() {
 
   return (
     <PanelSection>
-      <div className={`${panelStyles("amber")} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14`}>
+      <div className={`${panelStyles("amber")} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14`}>
         <div>
           <PanelHeading eyebrow="2 · Edge cases" title="The happy path is the easy part." />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">

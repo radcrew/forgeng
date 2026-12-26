@@ -38,7 +38,7 @@ export function MindRemote() {
   return (
     <PanelSection>
       <div className={panelStyles("teal")}>
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-14">
+        <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr] xl:items-end xl:gap-14">
           <div>
             <PanelHeading eyebrow="4 · US and Canadian teams" title="Far away, fully in step." />
           </div>

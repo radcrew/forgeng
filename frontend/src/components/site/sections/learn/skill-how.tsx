@@ -22,9 +22,9 @@ export function SkillHow({ skill, detail, color }: SkillHowProps) {
 
   return (
     <PanelSection joined>
-      <div className={`${panelStyles(color)} grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-14`}>
+      <div className={`${panelStyles(color)} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14`}>
         <div>
-          <PanelHeading eyebrow="How you learn it" title="Three steps, on real work." />
+          <PanelHeading title="Three steps, on real work." />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">{detail.how}</p>
         </div>
 

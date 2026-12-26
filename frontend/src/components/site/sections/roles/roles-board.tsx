@@ -9,7 +9,7 @@ import { JobCard } from "./job-card";
 /** Every role as a job post, grouped by family. Each post opens the role's page. */
 export function RolesBoard() {
   return (
-    <Section className="isolate bg-transparent pt-4 sm:pt-6 lg:pt-8">
+    <Section tight className="isolate bg-transparent">
       <Container size="wide">
         <div className="grid gap-4">
           {ROLE_FAMILIES.map((family) => (
@@ -19,7 +19,7 @@ export function RolesBoard() {
               className={`${panelStyles(family.panels[0])} grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14`}
             >
               <div>
-                <h2 id={`family-${family.id}`} className="u-display text-3xl leading-tight text-ink sm:text-4xl">
+                <h2 id={`family-${family.id}`} className="u-display s-h3 text-ink">
                   {family.name}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink/75">{family.text}</p>

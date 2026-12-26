@@ -23,7 +23,7 @@ export function MindBusiness() {
           intro="Code is not the goal. The goal is a product that works for real users and for the business. Engineers who see that chain get trusted with bigger work."
         />
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">
+        <div className="mt-12 grid gap-4 xl:grid-cols-[1.4fr_0.6fr]">
           <ol className="grid gap-2 md:grid-cols-3 md:gap-8">
             {BUSINESS_CHAIN.map((link, index) => (
               <li key={link.label} className="relative flex flex-col rounded-[1.75rem] bg-white/85 p-6 ring-1 ring-white">

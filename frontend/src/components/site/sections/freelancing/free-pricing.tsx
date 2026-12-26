@@ -6,9 +6,9 @@ export function FreePricing() {
   return (
     <PanelSection>
       <div className={panelStyles("sky")}>
-        <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-end lg:gap-14">
+        <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr] xl:items-end xl:gap-14">
           <div>
-            <PanelHeading eyebrow="Pricing your work" title="Pick the right deal." />
+            <PanelHeading eyebrow="2 · Pricing your work" title="Pick the right deal." />
           </div>
           <p className="max-w-xl text-lg leading-relaxed text-ink/80">
             The way you charge should fit the work. A clear deal protects you and the client, and keeps the

@@ -25,7 +25,6 @@ export function Journey() {
         <div className="flex flex-col items-center gap-8 text-center">
           <SectionHeading
             align="center"
-            eyebrow="The forging process"
             title={
               <>
                 Four stages. One <Accent>engineer.</Accent>
@@ -53,7 +52,7 @@ export function Journey() {
               </h3>
               <div className="mt-5 grid gap-6 sm:mt-6 lg:my-auto lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16 lg:pt-6">
                 <div className="order-2 lg:order-1">
-                  <p className="u-display text-[1.75rem] leading-tight text-ink sm:text-4xl xl:text-[2.75rem]">{step.text}</p>
+                  <p className="u-display s-h3 text-ink">{step.text}</p>
                   <ul className="mt-6 grid gap-2.5">
                     {step.details.map((detail) => (
                       <li key={detail} className="flex items-center gap-3 font-medium text-ink">

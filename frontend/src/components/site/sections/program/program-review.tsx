@@ -71,7 +71,6 @@ export function ProgramReview() {
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="Reviews"
               title={
                 <>
                   Every line gets a second pair of <Accent>eyes.</Accent>

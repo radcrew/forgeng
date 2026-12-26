@@ -11,7 +11,7 @@ export function MindOwnership() {
   return (
     <PanelSection joined>
       <div className={panelStyles("sky")}>
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-14">
+        <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr] xl:items-end xl:gap-14">
           <div>
             <PanelHeading eyebrow="1 · Ownership" title="Own the result, not the ticket." />
           </div>

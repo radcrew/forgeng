@@ -13,12 +13,11 @@ const TRACKS = LEARN_TRACKS.filter((track) => track.href.startsWith("/learn/"));
  */
 export function LearnTracks() {
   return (
-    <Section className="pt-0 sm:pt-0 lg:pt-0">
+    <Section>
       <Container size="wide">
         <div className="s-on-dark relative overflow-hidden rounded-[2.5rem] bg-ink px-5 py-14 text-paper sm:px-10 sm:py-16 lg:py-20 xl:px-14">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="s-eyebrow text-white/55">What you learn</p>
-            <h2 className="u-display mt-5 text-4xl leading-[1.04] text-balance sm:text-5xl">
+            <h2 className="u-display s-h2">
               More than code. Everything the <Accent>job</Accent> asks for.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-white/70">
@@ -27,12 +26,12 @@ export function LearnTracks() {
             </p>
           </div>
 
-          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 sm:max-lg:[&>li:last-of-type:nth-of-type(odd)]:col-span-2">
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 xl:grid-cols-5 sm:max-xl:[&>li:last-of-type:nth-of-type(odd)]:col-span-2">
             {TRACKS.map(({ name, href, text, icon: Icon, glow }) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="group flex h-full flex-col rounded-[1.75rem] bg-white/[0.06] p-6 ring-1 lg:p-5 xl:p-6 ring-white/10 transition-colors hover:bg-white/[0.1]"
+                  className="group flex h-full flex-col rounded-[1.75rem] bg-white/[0.06] p-6 ring-1 ring-white/10 transition-colors hover:bg-white/[0.1]"
                 >
                   <span className="relative flex h-16 items-center sm:h-24 sm:justify-center">
                     <span
@@ -44,7 +43,7 @@ export function LearnTracks() {
                       <Icon aria-hidden="true" className="h-7 w-7 text-white" />
                     </span>
                   </span>
-                  <h3 className="u-title mt-4 text-2xl sm:mt-6 lg:text-xl xl:text-2xl">{name}</h3>
+                  <h3 className="u-title mt-4 text-2xl sm:mt-6">{name}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-white/65">{text}</p>
                   <span className="mt-6 flex items-center gap-2 text-sm font-semibold text-forge">
                     Explore

@@ -18,7 +18,7 @@ const PROMISES = [
  */
 export function Hero() {
   return (
-    <section className="relative isolate pt-12 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
+    <section className="relative isolate pt-12 sm:pt-16 lg:pt-20">
       <Glow color="amber" className="-top-32 left-1/2 h-[34rem] w-[min(64rem,100%)] -translate-x-1/2" />
       <Glow color="rose" className="top-[48rem] -right-40 h-[30rem] w-[30rem]" />
       <Drift shape="ring" size={8} depth="far" className="top-28 left-[6%]" />
@@ -33,7 +33,7 @@ export function Hero() {
             </a>
           </div>
 
-          <h1 className="u-display mt-8 text-[2.9rem] leading-[0.98] text-balance text-ink sm:text-7xl lg:text-[6.25rem]">
+          <h1 className="u-display mt-8 s-h1 text-ink lg:text-[6.25rem]">
             Engineers aren&apos;t taught. They&apos;re <Accent>forged.</Accent>
           </h1>
 
@@ -53,7 +53,11 @@ export function Hero() {
         </div>
       </Container>
 
-      <ForgeStage />
+      {/* The forge keeps space on top for the header while it is pinned. This
+          adds the rest, so the gap above it matches the gap between sections. */}
+      <div className="sm:pt-4 lg:pt-16">
+        <ForgeStage />
+      </div>
 
       <Container>
         <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-4 px-2 sm:mt-12 sm:px-0 md:grid-cols-4">

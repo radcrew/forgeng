@@ -46,7 +46,7 @@ export function FaqLibrary() {
   const found = topics.reduce((count, topic) => count + topic.questions.length, 0);
 
   return (
-    <Section className="bg-transparent pt-4 sm:pt-6 lg:pt-8">
+    <Section tight className="bg-transparent">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">

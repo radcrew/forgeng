@@ -36,9 +36,9 @@ function SampleCard({ sample }: { sample: SkillSample }) {
 export function SkillWork({ detail, color }: { detail: SkillDetail; color: PanelColor }) {
   return (
     <PanelSection>
-      <div className={`${panelStyles(color)} grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-14`}>
+      <div className={`${panelStyles(color)} grid gap-10 xl:grid-cols-[0.8fr_1.2fr] xl:items-center xl:gap-14`}>
         <div>
-          <PanelHeading eyebrow="What you will do" title="Real work, not exercises." />
+          <PanelHeading title="Real work, not exercises." />
           <ul className="mt-8 grid gap-3">
             {detail.outcomes.map((outcome) => (
               <CheckItem key={outcome}>{outcome}</CheckItem>
