@@ -595,150 +595,18 @@
     radial-gradient(40rem 26rem at 10% 10%, hsl(24 100% 88% / 0.55), transparent 70%);
 }
 
-/* Large 3D shapes for decoration, built from CSS faces, so there are no image
-   files to load. The faces are sized and placed by the Shape component. The
-   base color is --c, and --k scales every shape with the screen. */
-.s-shape {
-  --k: 0.6;
-  perspective: 70rem;
+/* The dark panel of the forge in the home page hero. The forge engine sets
+   --heat from 0 to 1, so the panel glows with the metal and darkens as it
+   cools. The hint to scroll fades out as soon as the forge starts. */
+.s-forge {
+  background:
+    radial-gradient(55% 60% at 50% 48%, rgb(240 83 28 / calc(var(--heat, 0.5) * 0.42)), transparent 72%),
+    radial-gradient(90% 70% at 50% 110%, rgb(255 138 31 / calc(var(--heat, 0.5) * 0.18)), transparent 70%),
+    #0b0c0e;
 }
 
-@media (min-width: 64rem) {
-  .s-shape {
-    --k: 0.8;
-  }
-}
-
-@media (min-width: 80rem) {
-  .s-shape {
-    --k: 1;
-  }
-}
-
-.s-shape-blur {
-  filter: blur(calc(7px * var(--k)));
-  opacity: 0.85;
-}
-
-.s-shape-body {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateX(-22deg) rotateY(34deg);
-}
-
-.s-shape-stairs .s-shape-body {
-  transform: rotateX(-18deg) rotateY(-32deg);
-}
-
-.s-shape-hex .s-shape-body {
-  transform: rotateX(-12deg) rotateY(28deg) rotateZ(8deg);
-}
-
-.s-face {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  backface-visibility: hidden;
-}
-
-.s-shape-sphere .s-shape-body {
-  border-radius: 9999px;
-  transform: none;
-  background: radial-gradient(
-    circle at 32% 28%,
-    color-mix(in oklab, var(--c) 30%, white) 0%,
-    var(--c) 48%,
-    color-mix(in oklab, var(--c) 55%, black) 100%
-  );
-  box-shadow: 0 2.5rem 3rem -2rem color-mix(in oklab, var(--c) 70%, transparent);
-}
-
-.s-shape-ring .s-shape-body {
-  border-radius: 9999px;
-  border: calc(var(--k) * 2.2rem) solid var(--c);
-  box-shadow:
-    inset 0.5rem 0.6rem 1rem color-mix(in oklab, var(--c) 40%, white),
-    inset -0.5rem -0.6rem 1rem color-mix(in oklab, var(--c) 60%, black);
-  transform: rotateX(58deg) rotateY(-18deg);
-}
-
-/* As the page scrolls, each shape drifts a long way and turns, so it feels
-   free rather than pinned. It is driven by scroll, so there is no script, and
-   it is off for people who ask for less motion. */
-@keyframes s-tumble {
-  from {
-    transform: translateY(9rem) rotateX(-8deg) rotateY(-10deg) rotateZ(-6deg);
-  }
-  to {
-    transform: translateY(-9rem) rotateX(-38deg) rotateY(150deg) rotateZ(10deg);
-  }
-}
-
-@keyframes s-sway {
-  from {
-    transform: translateY(8rem) rotateX(-8deg) rotateY(-58deg);
-  }
-  to {
-    transform: translateY(-8rem) rotateX(-26deg) rotateY(-6deg);
-  }
-}
-
-@keyframes s-spin {
-  from {
-    transform: translateY(8rem) rotateX(-10deg) rotateY(-30deg) rotateZ(-12deg);
-  }
-  to {
-    transform: translateY(-8rem) rotateX(-18deg) rotateY(34deg) rotateZ(16deg);
-  }
-}
-
-@keyframes s-roll {
-  from {
-    transform: translateY(7rem) rotateX(44deg) rotateY(-36deg);
-  }
-  to {
-    transform: translateY(-7rem) rotateX(72deg) rotateY(36deg);
-  }
-}
-
-@keyframes s-float {
-  from {
-    transform: translateY(9rem) scale(0.92);
-  }
-  to {
-    transform: translateY(-9rem) scale(1.04);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .s-shape-body {
-      animation: s-tumble linear both;
-      animation-timeline: view();
-    }
-
-    .s-shape-stairs .s-shape-body {
-      animation-name: s-sway;
-    }
-
-    .s-shape-hex .s-shape-body {
-      animation-name: s-spin;
-    }
-
-    .s-shape-ring .s-shape-body {
-      animation-name: s-roll;
-    }
-
-    .s-shape-sphere .s-shape-body {
-      animation-name: s-float;
-    }
-
-    .s-shape-reverse .s-shape-body {
-      animation-direction: reverse;
-    }
-  }
+.s-forge-hint {
+  opacity: calc(1 - var(--forge-progress, 0) * 12);
 }
 
 /* An endless logo strip. The list is rendered twice and moved by half its

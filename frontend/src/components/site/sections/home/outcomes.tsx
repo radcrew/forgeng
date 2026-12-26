@@ -1,20 +1,16 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
-import {
-  Accent,
-  ButtonLink,
-  Container,
-  Glow,
-  Section,
-  SectionHeading,
-  Shape,
-  ToptalBadge,
-} from "@components/site/ui";
-import { CREDENTIALS, GIVE_BACK_LOOP, OUTCOMES, PHOTOS, type Achievement } from "@constants/site";
+import { Accent, ButtonLink, Container, Glow, Section, SectionHeading, ToptalBadge } from "@components/site/ui";
+import { CREDENTIALS, GIVE_BACK_LOOP, OUTCOMES, type Achievement } from "@constants/site";
 
-// Engineers shown beside the senior engineers number.
-const SENIORS = [PHOTOS.womanBlazer, PHOTOS.manSmiling, PHOTOS.womanWhiteShirt, PHOTOS.engineerOffice];
+// The career ladder beside the senior engineers number. Each rung is taller,
+// and the top one is lit in the forge color.
+const LADDER = [
+  { label: "Junior", height: "h-8 sm:h-10", tone: "bg-sand text-graphite" },
+  { label: "Mid", height: "h-14 sm:h-[4.5rem]", tone: "bg-panel-amber/70 text-ink" },
+  { label: "Senior", height: "h-20 sm:h-28", tone: "bg-forge text-paper" },
+];
 
 // Real badges fanned out beside the certifications number.
 const FAN = [CREDENTIALS[0], CREDENTIALS[4], CREDENTIALS[2]];
@@ -47,25 +43,20 @@ function StatVisual({ visual }: { visual: Achievement["visual"] }) {
       return <ToptalBadge variant="light" className="shrink-0 rotate-6 text-[10px] sm:text-[13px]" />;
     case "seniors":
       return (
-        <div aria-hidden="true" className="flex shrink-0 -space-x-4">
-          {SENIORS.map((photo) => (
-            <Image
-              key={photo.src}
-              src={photo.src}
-              alt=""
-              width={96}
-              height={96}
-              className="h-12 w-12 rounded-full object-cover ring-4 ring-white sm:h-16 sm:w-16"
-            />
+        <div aria-hidden="true" className="flex shrink-0 items-end gap-1.5 sm:gap-2">
+          {LADDER.map((rung) => (
+            <span
+              key={rung.label}
+              className={`flex w-14 items-end justify-center rounded-xl pb-2 text-[11px] font-semibold sm:w-[4.5rem] sm:text-xs ${rung.height} ${rung.tone}`}
+            >
+              {rung.label}
+            </span>
           ))}
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-sm font-semibold text-paper ring-4 ring-white sm:h-16 sm:w-16">
-            +30
-          </span>
         </div>
       );
     case "certifications":
       return (
-        <div aria-hidden="true" className="relative flex h-24 w-36 shrink-0 items-center justify-center sm:h-32 sm:w-52">
+        <div aria-hidden="true" className="relative flex h-24 w-48 shrink-0 items-center justify-center sm:h-32 sm:w-52">
           {FAN.map((credential, index) => (
             <Image
               key={credential.image}
@@ -94,8 +85,6 @@ export function Outcomes() {
     <Section id="after-the-forge">
       <Glow color="amber" className="top-40 -left-40 h-[36rem] w-[36rem]" />
       <Glow color="sky" className="top-[45%] -right-48 h-[34rem] w-[34rem]" />
-      <Shape kind="stairs" color="forge" size={22} className="top-10 -right-16" />
-      <Shape kind="cube" color="teal" size={10} blur reverse className="top-[52%] -left-20" />
 
       <Container>
         <SectionHeading
@@ -162,8 +151,6 @@ export function Outcomes() {
 
         {/* The circle of giving back, in one contained dark panel. */}
         <article className="s-on-dark relative mt-6 overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-paper sm:px-12 sm:py-20">
-          <Shape kind="stairs" color="teal" size={14} className="top-1/2 left-10 -translate-y-1/2 md:hidden xl:block" />
-          <Shape kind="hex" color="amber" size={11} reverse className="top-1/2 right-12 -translate-y-1/2 md:hidden xl:block" />
           <div className="relative mx-auto max-w-2xl">
             <p className="s-eyebrow text-white/55">Paid forward</p>
             <h3 className="u-display mt-5 text-4xl leading-[1.04] sm:text-5xl">

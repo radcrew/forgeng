@@ -2,15 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, HandCoins, MessagesSquare, Repeat } from "lucide-react";
 
-import {
-  Accent,
-  ButtonLink,
-  Container,
-  Glow,
-  Section,
-  SectionHeading,
-  Shape,
-} from "@components/site/ui";
+import { Accent, ButtonLink, Container, Glow, Section, SectionHeading } from "@components/site/ui";
 import { HELP_WAYS, OPEN_COHORT, PHOTOS, SUPPORT_LINK } from "@constants/site";
 
 // One icon per way to help, in the order of HELP_WAYS.
@@ -66,7 +58,6 @@ export function Help() {
   return (
     <Section id="help">
       <Glow color="rose" className="top-1/3 -right-40 h-[32rem] w-[32rem]" />
-      <Shape kind="stairs" color="teal" size={20} reverse className="bottom-10 -left-20" />
 
       <Container size="wide">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 xl:gap-20">

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { Logo } from "@components/brand/logo";
-import { Accent, ButtonLink, Container, Glow, Shape } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Glow } from "@components/site/ui";
 import { APPLY_LINK, CONTACT_EMAIL, FOOTER_COLUMNS, LEGAL_LINKS, SOCIAL_LINKS } from "@constants/site";
 
 // The reasons people write to the team, so each visitor sees their own.
@@ -38,8 +38,6 @@ function ContactPanel() {
       aria-labelledby="contact-title"
       className="relative overflow-hidden rounded-[2rem] bg-forge px-6 py-12 text-ink shadow-[0_40px_80px_-50px_rgba(176,58,12,0.7)] sm:px-12 sm:py-16 lg:px-16"
     >
-      <Shape kind="stairs" color="amber" size={18} className="top-1/2 right-[18%] -translate-y-1/2 md:hidden lg:block" />
-      <Shape kind="hex" color="rose" size={11} reverse className="right-[4%] bottom-6 md:hidden lg:block" />
 
       <div className="relative max-w-xl">
         <p className="s-eyebrow text-ink/70">Let&apos;s talk</p>
@@ -78,7 +76,6 @@ export function Footer() {
   return (
     <footer className="relative isolate pt-8 pb-6 sm:pb-8">
       <Glow color="forge" className="top-0 left-1/2 h-[30rem] w-[min(60rem,100%)] -translate-x-1/2" />
-      <Shape kind="cube" color="teal" size={9} reverse blur className="top-[6%] -left-12" />
       <Container>
         <ContactPanel />
 

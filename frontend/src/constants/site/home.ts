@@ -161,6 +161,22 @@ export const VOICES: Voice[] = [
 ];
 
 /** The cohort supporters are funding now. Placeholder numbers until launch. */
+export interface ForgeStep {
+  name: string;
+  text: string;
+}
+
+/**
+ * The four moments of the forge in the home page hero. Each one stands for a
+ * stage of the program, and the 3D mark changes as each one is reached.
+ */
+export const FORGE_STEPS: ForgeStep[] = [
+  { name: "Heat", text: "Apply and get selected" },
+  { name: "Hammer", text: "Train on real work, reviewed line by line" },
+  { name: "Quench", text: "Get hired, with the team behind you" },
+  { name: "Temper", text: "Give back and forge the next one" },
+];
+
 export const OPEN_COHORT = { name: "Cohort 4", seats: 20, funded: 12 };
 
 export interface HelpWay {

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { HandCoins, Laptop, Rocket, Wallet } from "lucide-react";
 
-import { Accent, Badge, ButtonLink, Container, Glow, LogoStrip, Shape } from "@components/site/ui";
+import { ForgeStage } from "@components/site/forge";
+import { Accent, Badge, ButtonLink, Container, Glow, LogoStrip } from "@components/site/ui";
 import { APPLY_LINK, PHOTOS, RADCREW_URL, STACK, SUPPORT_LINK } from "@constants/site";
 
 const PROMISES = [
@@ -13,16 +14,15 @@ const PROMISES = [
 
 /**
  * The first screen, on the same cream ground as the rest of the page: the
- * promise in the center, then a roped team climbing a mountain in a large
- * framed photo. The idea is that nobody climbs alone here.
+ * promise in the center, then the forge, where the scroll strikes a raw bar
+ * into the Forgeng mark. After it, a roped team climbs a mountain in a large
+ * framed photo, because nobody climbs alone here.
  */
 export function Hero() {
   return (
     <section className="relative isolate pt-12 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
       <Glow color="amber" className="-top-32 left-1/2 h-[34rem] w-[min(64rem,100%)] -translate-x-1/2" />
       <Glow color="rose" className="top-[48rem] -right-40 h-[30rem] w-[30rem]" />
-      <Shape kind="hex" color="amber" size={20} className="top-[21rem] -left-14" />
-      <Shape kind="stairs" color="teal" size={24} reverse className="top-24 -right-12" />
 
       <Container>
         <div className="u-rise mx-auto max-w-4xl text-center">
@@ -51,8 +51,12 @@ export function Hero() {
             </ButtonLink>
           </div>
         </div>
+      </Container>
 
-        <figure className="relative mt-14 rounded-[2.25rem] bg-white/70 p-2 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:mt-16 sm:p-3">
+      <ForgeStage />
+
+      <Container>
+        <figure className="relative mt-10 rounded-[2.25rem] bg-white/70 p-2 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:mt-16 sm:p-3">
           <div className="relative aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-sand sm:aspect-[16/9] lg:aspect-[2.15/1]">
             <Image
               src={PHOTOS.climbTeam.src}

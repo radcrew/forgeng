@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 
-import { Accent, ButtonLink, Container, Glow, PhotoFrame, Section, SectionHeading, Shape } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Glow, PhotoFrame, Section, SectionHeading } from "@components/site/ui";
 import { JOURNEY } from "@constants/site";
 
 // One color per step, written out in full so Tailwind can see the classes.
@@ -16,8 +16,6 @@ export function Journey() {
   return (
     <Section id="how-it-works">
       <Glow color="amber" className="top-[30%] -right-40 h-[36rem] w-[36rem]" />
-      <Shape kind="sphere" color="forge" size={9} className="top-24 -left-14" />
-      <Shape kind="hex" color="sky" size={16} reverse blur className="top-[48%] -right-24" />
 
       <Container>
         <div className="flex flex-col items-center gap-8 text-center">

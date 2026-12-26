@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Accent, ButtonLink, Container, Section, SectionHeading, Shape } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Section, SectionHeading } from "@components/site/ui";
 import { VOICES, type Voice } from "@constants/site";
 
 /**
@@ -58,8 +58,6 @@ export function Voices() {
 
   return (
     <Section>
-      <Shape kind="hex" color="rose" size={13} className="top-6 right-[4%]" />
-      <Shape kind="sphere" color="amber" size={7} blur reverse className="top-24 left-[6%]" />
       <Container>
         <SectionHeading
           align="center"

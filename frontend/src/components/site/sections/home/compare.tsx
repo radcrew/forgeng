@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { Check, ChevronsLeftRight, X } from "lucide-react";
 
-import { Accent, Container, Glow, Section, SectionHeading, Shape } from "@components/site/ui";
+import { Accent, Container, Glow, Section, SectionHeading } from "@components/site/ui";
 import { PATH_ROWS, PATHS, PHOTOS } from "@constants/site";
 import { cn } from "@utils";
 
@@ -49,8 +49,6 @@ export function Compare() {
   return (
     <Section id="the-problem">
       <Glow color="teal" className="top-[40%] -left-48 h-[32rem] w-[32rem]" />
-      <Shape kind="cube" color="sky" size={11} blur className="top-[52%] -left-16" />
-      <Shape kind="ring" color="rose" size={12} reverse className="top-[12%] -right-14" />
 
       <Container>
         <SectionHeading
