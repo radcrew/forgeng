@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 
-import { Accent, ButtonLink, Container, Section, SectionHeading } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Section, SectionHeading, Shape } from "@components/site/ui";
 import { TOP_QUESTIONS } from "@constants/site";
 
 /**
@@ -10,7 +10,8 @@ import { TOP_QUESTIONS } from "@constants/site";
 export function TopQuestions() {
   return (
     <Section>
-      <Container>
+      <Shape kind="sphere" color="sky" size={5} className="top-4 right-[8%]" />
+      <Container size="wide">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <SectionHeading

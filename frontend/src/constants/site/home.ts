@@ -3,60 +3,82 @@ import { PHOTOS, type SitePhoto } from "./photos";
 // Text and sample data for the home page. Numbers and names marked as samples
 // on the page are placeholders until the program has real ones.
 
-export interface HomeProblem {
+export interface Contrast {
   title: string;
   text: string;
 }
 
-/** Why talented graduates stay stuck, in their own terms. */
-export const PROBLEMS: HomeProblem[] = [
+/** What stops talented graduates when they climb alone. */
+export const ALONE: Contrast[] = [
   {
-    title: "Financial barriers",
-    text: "Training is expensive, and so is daily life. Many graduates have to take any job they can find, and learning stops.",
+    title: "No funding",
+    text: "Training is expensive, and so is daily life. Most people take any job they can find, and learning stops.",
   },
   {
-    title: "The experience gap",
+    title: "No experience",
     text: "Junior roles ask for experience, but experience needs a first role. Talented people get stuck in that loop.",
   },
   {
-    title: "Platforms favor track records",
-    text: "Freelance marketplaces reward reviews and history. A new profile with no record rarely wins a first project.",
+    title: "No track record",
+    text: "Clients and platforms trust history and reviews. A new profile with no record rarely wins a first chance.",
+  },
+];
+
+/** The same three walls, and how the forge removes each one. */
+export const FORGED: Contrast[] = [
+  {
+    title: "Fully funded",
+    text: "No tuition, and a monthly stipend while you train, so learning is your only job.",
+  },
+  {
+    title: "Real experience",
+    text: "You ship real product work in a remote team, reviewed line by line by working engineers.",
+  },
+  {
+    title: "A record people trust",
+    text: "You leave with shipped work, mentor references, and credentials that open doors.",
   },
 ];
 
 export interface JourneyStep {
   title: string;
   text: string;
+  /** Three short facts about what happens in the step. */
+  details: string[];
   /** What the student has at the end of the step. */
   outcome: string;
   photo: SitePhoto;
 }
 
-/** The path from a first application to a job, and then giving back. */
+/** The path from a first application to a first job. */
 export const JOURNEY: JourneyStep[] = [
   {
     title: "Apply",
-    text: "Tell us who you are and why you want this. It takes about ten minutes, and it is free.",
-    outcome: "Your application is read by a person",
-    photo: PHOTOS.hackathon,
+    text: "Tell us who you are, what you have built, and why you want this.",
+    details: ["No degree or CV required", "Free, about ten minutes", "Apply from anywhere"],
+    outcome: "Your application is read by an engineer",
+    photo: PHOTOS.stepApply,
   },
   {
     title: "Get selected",
-    text: "We look for potential, a positive mind, and drive. Not for a degree or a long CV.",
-    outcome: "A place in the next cohort",
-    photo: PHOTOS.whiteboardSession,
+    text: "A short task, then a video conversation with a RadCrew engineer.",
+    details: ["Chosen for potential and drive", "An answer within a week", "Honest feedback either way"],
+    outcome: "A funded place in the next cohort",
+    photo: PHOTOS.stepInterview,
   },
   {
     title: "Train on real work",
-    text: "Work remotely on real product tasks with your cohort. RadCrew engineers review every submission, line by line.",
-    outcome: "Real experience, with a monthly stipend",
-    photo: PHOTOS.pairCoding,
+    text: "Work remotely on real product tasks with your cohort, as a real team does.",
+    details: ["Line-by-line code reviews", "Weekly mentor sessions", "A monthly stipend while you train"],
+    outcome: "Shipped work and real experience",
+    photo: PHOTOS.stepTrain,
   },
   {
     title: "Get hired",
-    text: "Graduate with shipped work, mentor references, and help with interviews.",
+    text: "Turn your shipped work into a first role, with the team behind you.",
+    details: ["Portfolio and references", "Interview preparation", "Introductions to hiring teams"],
     outcome: "A first job as an engineer",
-    photo: PHOTOS.developersAtDesks,
+    photo: PHOTOS.stepHired,
   },
 ];
 
@@ -65,12 +87,73 @@ export interface Achievement {
   label: string;
 }
 
-/** Sample numbers until the program has real ones. */
-export const ACHIEVEMENTS: Achievement[] = [
-  { value: "64", label: "graduates forged across three cohorts" },
-  { value: "0", label: "tuition fees, for every student" },
-  { value: "2,900", label: "code reviews by working engineers" },
-  { value: "78%", label: "of graduates hired within six months" },
+/** Where graduates go. Sample numbers until the program has real ones. */
+export const OUTCOMES: Achievement[] = [
+  { value: "12", label: "Toptal-vetted engineers, in the top 3% worldwide" },
+  { value: "34", label: "senior engineers at product companies" },
+  { value: "140+", label: "professional certifications earned" },
+  { value: "78%", label: "hired within six months of graduating" },
+];
+
+export type BadgeShape = "hex" | "shield" | "medal" | "seal";
+export type BadgeTone = "navy" | "gold" | "teal" | "ember" | "violet" | "silver";
+
+export interface Credential {
+  issuer: string;
+  name: string;
+  shape: BadgeShape;
+  tone: BadgeTone;
+}
+
+/**
+ * Credentials our graduates work toward. They are drawn as our own badges
+ * with the names only, never with official logos.
+ */
+export const CREDENTIALS: Credential[] = [
+  { issuer: "Toptal", name: "Top 3% Talent", shape: "hex", tone: "navy" },
+  { issuer: "AWS", name: "Solutions Architect", shape: "shield", tone: "gold" },
+  { issuer: "Google Cloud", name: "Cloud Developer", shape: "medal", tone: "teal" },
+  { issuer: "Microsoft", name: "Azure Developer", shape: "seal", tone: "violet" },
+  { issuer: "CNCF", name: "Kubernetes Administrator", shape: "hex", tone: "teal" },
+  { issuer: "HashiCorp", name: "Terraform Associate", shape: "medal", tone: "silver" },
+  { issuer: "MongoDB", name: "Associate Developer", shape: "shield", tone: "ember" },
+  { issuer: "Scrum.org", name: "Scrum Developer", shape: "seal", tone: "gold" },
+];
+
+export interface Graduate {
+  name: string;
+  role: string;
+  /** The verified badge the graduate holds. */
+  badge: string;
+  portfolio: string;
+  /** The graduate's verified Toptal resume. */
+  verified: string;
+}
+
+/** Real graduates who now help run the forge. */
+export const GRADUATES: Graduate[] = [
+  {
+    name: "Christopher Da Silva",
+    role: "Senior Full-Stack and AI Engineer",
+    badge: "Toptal verified, top 3%",
+    portfolio: "https://cdsai.dev/",
+    verified: "https://www.toptal.com/developers/resume/christopher-da-silva",
+  },
+  {
+    name: "Surya Kant Swain",
+    role: "AI and Senior Python Engineer",
+    badge: "Toptal verified, top 3%",
+    portfolio: "https://suryan.me/",
+    verified: "https://www.toptal.com/developers/resume/surya-kant-swain",
+  },
+];
+
+/** The circle that keeps the forge running, from one cohort to the next. */
+export const GIVE_BACK_LOOP = [
+  { title: "Forged", text: "Trained on real work" },
+  { title: "Hired", text: "A first role, then senior" },
+  { title: "Give back", text: "Fund a seat or mentor" },
+  { title: "Forge the next", text: "Choose and review a new cohort" },
 ];
 
 export interface Voice {
@@ -135,6 +218,9 @@ export const SUPPORTERS = [
   "Open Door Foundation",
 ];
 
+/** The cohort that supporters are funding now. Sample numbers. */
+export const OPEN_COHORT = { name: "Cohort 4", seats: 20, funded: 12 };
+
 export interface HelpWay {
   title: string;
   text: string;
@@ -144,24 +230,24 @@ export interface HelpWay {
 /** The four ways anyone can keep the forge running. */
 export const HELP_WAYS: HelpWay[] = [
   {
-    title: "Donate",
-    text: "Your gift funds a student's stipend, so they can learn instead of taking any job they can find.",
-    action: "Make a donation",
+    title: "Sponsor a seat",
+    text: "Fund one student from their first task to their first job, with a progress update every month.",
+    action: "Sponsor a seat",
+  },
+  {
+    title: "Give monthly",
+    text: "A monthly gift keeps stipends steady, so no student has to stop halfway.",
+    action: "Give monthly",
   },
   {
     title: "Mentor",
-    text: "Give a few hours a week to review code and answer questions. Your experience is the training.",
+    text: "Review code and answer questions a few hours a week. Your experience is the training.",
     action: "Become a mentor",
   },
   {
     title: "Hire a graduate",
-    text: "Meet engineers who have already shipped real work and been reviewed by seniors.",
+    text: "Meet engineers who have already shipped real work and passed senior reviews.",
     action: "Meet our graduates",
-  },
-  {
-    title: "Sponsor a student",
-    text: "Fund one student from their first task to their first job, and follow their progress.",
-    action: "Sponsor a student",
   },
 ];
 

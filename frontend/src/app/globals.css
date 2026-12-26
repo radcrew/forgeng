@@ -595,22 +595,167 @@
     radial-gradient(40rem 26rem at 10% 10%, hsl(24 100% 88% / 0.55), transparent 70%);
 }
 
-/* Soft 3D shapes for decoration, drawn with gradients only, so there are no
-   image files to load. The block is a tilted rounded cube of ember light. */
-.s-shape-block {
-  border-radius: 1.75rem;
-  background: linear-gradient(140deg, #ffb07a 0%, var(--color-forge) 55%, var(--color-forge-deep) 100%);
-  box-shadow:
-    inset -14px -18px 30px rgb(0 0 0 / 0.18),
-    inset 10px 12px 24px rgb(255 255 255 / 0.35),
-    0 30px 60px -30px rgb(177 58 11 / 0.6);
-  transform: rotate(-16deg);
+/* Real 3D shapes for decoration, built from CSS faces, so there are no image
+   files to load. A box has six faces sized by --w, --h, and --d. Each face is
+   the base color --c, lit from the top left: lighter on top, darker on the
+   right. A sphere and a ring are single shaded elements. */
+.s-shape {
+  width: var(--w);
+  height: var(--h);
+  perspective: 60rem;
 }
 
-.s-shape-sphere {
+.s-shape-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(38deg);
+}
+
+.s-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 0.35rem;
+}
+
+.s-face-front,
+.s-face-back {
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+}
+
+.s-face-left,
+.s-face-right {
+  width: var(--d);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2);
+}
+
+.s-face-top,
+.s-face-bottom {
+  width: var(--w);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2);
+}
+
+.s-face-front {
+  transform: translateZ(calc(var(--d) / 2));
+  background: linear-gradient(135deg, color-mix(in oklab, var(--c) 82%, white), var(--c));
+}
+
+.s-face-back {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background: color-mix(in oklab, var(--c) 70%, black);
+}
+
+.s-face-right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  background: linear-gradient(135deg, color-mix(in oklab, var(--c) 78%, black), color-mix(in oklab, var(--c) 62%, black));
+}
+
+.s-face-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background: color-mix(in oklab, var(--c) 85%, white);
+}
+
+.s-face-top {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+  background: color-mix(in oklab, var(--c) 62%, white);
+}
+
+.s-face-bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+  background: color-mix(in oklab, var(--c) 55%, black);
+}
+
+.s-sphere .s-shape-body {
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 28%, #fff1c2 0%, var(--color-panel-amber) 45%, #c98a12 100%);
-  box-shadow: 0 30px 60px -30px rgb(201 138 18 / 0.7);
+  transform: none;
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in oklab, var(--c) 30%, white) 0%,
+    var(--c) 48%,
+    color-mix(in oklab, var(--c) 55%, black) 100%
+  );
+  box-shadow: 0 2.5rem 3rem -2rem color-mix(in oklab, var(--c) 70%, transparent);
+}
+
+.s-ring .s-shape-body {
+  border-radius: 9999px;
+  border: calc(var(--w) * 0.2) solid var(--c);
+  box-shadow:
+    inset 0.4rem 0.5rem 0.8rem color-mix(in oklab, var(--c) 40%, white),
+    inset -0.4rem -0.5rem 0.8rem color-mix(in oklab, var(--c) 60%, black);
+  transform: rotateX(58deg) rotateY(-18deg);
+}
+
+/* As the page scrolls, boxes and rings turn and drift, and spheres float. It
+   is driven by scroll, so there is no script, and it is off for people who
+   ask for less motion. */
+@keyframes s-tumble {
+  from {
+    transform: translateY(3rem) rotateX(-16deg) rotateY(8deg);
+  }
+  to {
+    transform: translateY(-3rem) rotateX(-36deg) rotateY(128deg);
+  }
+}
+
+@keyframes s-roll {
+  from {
+    transform: translateY(2.5rem) rotateX(48deg) rotateY(-30deg);
+  }
+  to {
+    transform: translateY(-2.5rem) rotateX(70deg) rotateY(30deg);
+  }
+}
+
+@keyframes s-float {
+  from {
+    transform: translateY(3.5rem);
+  }
+  to {
+    transform: translateY(-3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .s-shape-body {
+      animation: s-tumble linear both;
+      animation-timeline: view();
+    }
+
+    .s-ring .s-shape-body {
+      animation-name: s-roll;
+    }
+
+    .s-sphere .s-shape-body {
+      animation-name: s-float;
+    }
+
+    .s-shape-reverse .s-shape-body {
+      animation-direction: reverse;
+    }
+  }
+}
+
+/* Large figures filled with the warm gradient of hot metal. */
+.s-molten {
+  background: linear-gradient(120deg, #ffe08a 0%, var(--color-panel-amber) 35%, var(--color-forge) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The glow of the forge behind the graduates section. */
+.s-ember-glow {
+  background:
+    radial-gradient(50rem 30rem at 85% 0%, hsl(16 88% 52% / 0.28), transparent 70%),
+    radial-gradient(40rem 26rem at 5% 100%, hsl(42 100% 60% / 0.16), transparent 70%);
 }
 
 /* An endless logo strip. The list is rendered twice and moved by half its

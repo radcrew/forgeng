@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Logo } from "@components/brand/logo";
-import { Accent, ButtonLink, Container } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Shape } from "@components/site/ui";
 import {
   APPLY_LINK,
   CONTACT_EMAIL,
@@ -19,7 +19,8 @@ export function Footer() {
       <Container>
         {/* The promise once more, with both paths, for people who read to the end. */}
         <div className="relative overflow-hidden rounded-[2rem] bg-forge px-6 py-14 text-ink sm:px-12 sm:py-16 lg:px-16">
-          <span aria-hidden="true" className="s-shape-sphere absolute -right-10 -bottom-16 hidden h-64 w-64 opacity-90 md:block" />
+          <Shape kind="sphere" color="amber" size={16} className="-right-10 -bottom-16" />
+          <Shape kind="cube" color="rose" size={5} reverse className="top-10 right-[22rem]" />
           <div className="relative max-w-2xl">
             <p className="s-eyebrow text-ink/70">Join the forge</p>
             <p className="u-display mt-5 text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">

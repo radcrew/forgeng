@@ -30,6 +30,7 @@ export function Section({
     <section
       id={id}
       className={cn(
+        "relative",
         TONES[tone],
         spacing === "tight" ? "py-12 sm:py-16" : "py-20 sm:py-24 lg:py-32",
         className,

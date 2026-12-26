@@ -1,4 +1,4 @@
-import { Accent, ButtonLink, Container, Section } from "@components/site/ui";
+import { Accent, ButtonLink, Container, Section, Shape } from "@components/site/ui";
 import { RADCREW_URL } from "@constants/site";
 
 /**
@@ -10,8 +10,8 @@ export function AboutTeam() {
     <Section className="pt-0 sm:pt-0 lg:pt-0">
       <Container>
         <div className="s-on-dark relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-paper sm:px-12 sm:py-16 lg:px-16">
-          <span aria-hidden="true" className="s-shape-block absolute top-1/2 right-16 hidden h-40 w-40 -translate-y-1/2 lg:block" />
-          <span aria-hidden="true" className="s-shape-sphere absolute right-56 bottom-10 hidden h-24 w-24 lg:block" />
+          <Shape kind="cube" color="forge" size={8} className="top-[30%] right-20" />
+          <Shape kind="sphere" color="amber" size={5} reverse className="right-64 bottom-10" />
 
           <div className="relative max-w-xl">
             <p className="s-eyebrow text-white/55">Who runs Forgeng</p>

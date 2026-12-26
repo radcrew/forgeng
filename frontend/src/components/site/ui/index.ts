@@ -1,3 +1,4 @@
+export { AwardBadge, BadgeGradients } from "./award-badge";
 export { Badge } from "./badge";
 export { ButtonLink, buttonStyles } from "./button";
 export { Card } from "./card";
@@ -8,3 +9,4 @@ export { LogoStrip } from "./logo-strip";
 export { PhotoFrame } from "./photo-frame";
 export { SampleNote } from "./sample-note";
 export { Section, type SectionTone } from "./section";
+export { Shape } from "./shape";

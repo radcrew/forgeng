@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Accent, ButtonLink, Container, SampleNote, Section, SectionHeading } from "@components/site/ui";
+import { Accent, ButtonLink, Container, SampleNote, Section, SectionHeading, Shape } from "@components/site/ui";
 import { VOICES, type Voice } from "@constants/site";
 
 /**
@@ -58,6 +58,7 @@ export function Voices() {
 
   return (
     <Section className="overflow-hidden">
+      <Shape kind="slab" color="rose" size={6} className="top-20 right-[6%]" />
       <Container>
         <SectionHeading
           align="center"

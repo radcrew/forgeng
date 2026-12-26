@@ -1,9 +1,9 @@
 import {
-  Achievements,
+  Compare,
   Help,
   Hero,
   Journey,
-  Problem,
+  Outcomes,
   TopQuestions,
   Voices,
 } from "@components/site/sections/home";
@@ -14,9 +14,9 @@ import {
 const Page = () => (
   <>
     <Hero />
-    <Problem />
+    <Compare />
     <Journey />
-    <Achievements />
+    <Outcomes />
     <Voices />
     <Help />
     <TopQuestions />
