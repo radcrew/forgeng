@@ -1,11 +1,12 @@
-import { type BufferGeometry, ExtrudeGeometry, Shape } from "three";
+import { type BufferGeometry, CylinderGeometry, ExtrudeGeometry, Shape } from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // The special forged objects, built from simple solids. There are only a few,
-// so each one keeps its meaning: the Forgeng mark, and the anvil where the work
-// happens. Quieter background shapes are drawn in CSS (see ui/drift.tsx).
+// so each one keeps its meaning: the Forgeng mark, the anvil where the work
+// happens, and the hammer that shapes it. Quieter background shapes are drawn in CSS (see ui/drift.tsx).
 
-export type ForgedKind = "mark" | "anvil";
+export type ForgedKind = "mark" | "anvil" | "hammer";
 
 const EXTRUDE = { depth: 0.42, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 4 };
 
@@ -61,6 +62,13 @@ export function markGeometry() {
   ]).center();
 }
 
+/** A smith's hammer: the work and the reviews that shape a student. */
+function hammer() {
+  const head = new RoundedBoxGeometry(1.9, 0.66, 0.66, 4, 0.1).translate(0.15, 1.15, 0);
+  const handle = new CylinderGeometry(0.12, 0.15, 2.7, 24).translate(0, -0.35, 0);
+  return join([head, handle]);
+}
+
 /** An anvil seen from the side, with its horn to the left: where the work happens. */
 function anvil() {
   const side = new Shape();
@@ -81,7 +89,7 @@ function anvil() {
   return new ExtrudeGeometry(side, { depth: 0.95, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
 }
 
-const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry, anvil };
+const BUILDERS: Record<ForgedKind, () => BufferGeometry> = { mark: markGeometry, anvil, hammer };
 
 /** Builds a forged object, centered on its middle. */
 export const forgedGeometry = (kind: ForgedKind) => BUILDERS[kind]().center();

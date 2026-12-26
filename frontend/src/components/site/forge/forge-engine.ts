@@ -3,7 +3,6 @@ import {
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
-  Clock,
   Color,
   Group,
   Mesh,
@@ -16,6 +15,7 @@ import {
   Scene,
   type Texture,
   WebGLRenderer,
+  Timer,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -219,7 +219,7 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
   observer.observe(canvas);
   resize();
 
-  const clock = new Clock();
+  const timer = new Timer();
   const glow = new Color();
   let progress = stillness ? 1 : 0;
   let last = progress;
@@ -227,10 +227,11 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
   let form = progress >= HAMMER ? 1 : 0;
   let frame = 0;
 
-  const render = () => {
+  const render = (timestamp?: number) => {
     frame = requestAnimationFrame(render);
-    const delta = Math.min(0.05, clock.getDelta());
-    const time = clock.elapsedTime;
+    timer.update(timestamp);
+    const delta = Math.min(0.05, timer.getDelta());
+    const time = timer.getElapsed();
     const rect = stage.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > window.innerHeight || document.hidden) return;
 

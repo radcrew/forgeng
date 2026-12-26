@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@components/site/sections";
-import { Accent } from "@components/site/ui";
+import { ProgramHero, ProgramLevels, ProgramReview, ProgramStipend, ProgramWeek } from "@components/site/sections/program";
 
 export const metadata: Metadata = {
   title: "Program",
@@ -9,15 +8,13 @@ export const metadata: Metadata = {
 };
 
 const Page = () => (
-  <PageIntro
-    eyebrow="The program"
-    title={
-      <>
-        From your first task to your <Accent>first job.</Accent>
-      </>
-    }
-    intro="The cohort journey step by step: each level, what you build, how mentors review it, and how the stipend works."
-  />
+  <>
+    <ProgramHero />
+    <ProgramLevels />
+    <ProgramWeek />
+    <ProgramReview />
+    <ProgramStipend />
+  </>
 );
 
 export default Page;

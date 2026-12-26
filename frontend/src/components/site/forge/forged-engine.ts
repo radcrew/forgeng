@@ -1,5 +1,4 @@
 import {
-  Clock,
   DirectionalLight,
   HemisphereLight,
   Mesh,
@@ -9,6 +8,7 @@ import {
   Scene,
   Vector3,
   WebGLRenderer,
+  Timer,
 } from "three";
 
 import { FORGED_STEEL, glowColor, glowStrength, RAW_STEEL, studioLight } from "./metal";
@@ -44,6 +44,7 @@ const COOLING = 2.6;
 const POSES: Record<ForgedKind, [number, number, number]> = {
   mark: [0.08, -0.32, 0],
   anvil: [0.2, -0.32, 0],
+  hammer: [0.18, -0.25, -0.5],
 };
 
 interface Item {
@@ -150,16 +151,17 @@ export function createForgedEngine(canvas: HTMLCanvasElement): ForgedEngine | nu
     });
   };
 
-  const clock = new Clock();
+  const timer = new Timer();
   let frame = 0;
 
-  const render = () => {
+  const render = (timestamp?: number) => {
     frame = requestAnimationFrame(render);
-    const delta = Math.min(0.05, clock.getDelta());
+    timer.update(timestamp);
+    const delta = Math.min(0.05, timer.getDelta());
     if (document.hidden) return;
 
     const still = stillness.matches;
-    const time = clock.elapsedTime;
+    const time = timer.getElapsed();
     const width = window.innerWidth;
     const height = window.innerHeight;
     const halfWidth = HALF_HEIGHT * (width / height);
