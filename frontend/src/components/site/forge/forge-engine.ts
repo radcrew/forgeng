@@ -5,24 +5,22 @@ import {
   CanvasTexture,
   Clock,
   Color,
-  ExtrudeGeometry,
   Group,
   Mesh,
   MeshStandardMaterial,
   NeutralToneMapping,
   PerspectiveCamera,
-  PMREMGenerator,
   PointLight,
   Points,
   PointsMaterial,
   Scene,
-  Shape,
   type Texture,
   WebGLRenderer,
 } from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+
+import { BLUE_STEEL, clamp, glowColor, glowStrength, mix, RAW_STEEL, studioLight } from "./metal";
+import { markGeometry } from "./shapes";
 
 /*
  * The forge in the home page hero, drawn with WebGL.
@@ -34,8 +32,6 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  * matching step labels, which are plain text in the page.
  */
 
-const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const easeOutBack = (t: number) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 
 /** Where each of the four moments happens, as a share of the stage scroll. */
@@ -61,68 +57,6 @@ function heatAt(progress: number) {
     if (progress <= x1) return mix(y0, y1, (progress - x0) / (x1 - x0));
   }
   return 0;
-}
-
-/** The glow of hot metal: dark red, then orange, then a bright gold. */
-const GLOW_STOPS = ["#000000", "#3a0802", "#8a1c06", "#d9380b", "#f8681a", "#ff9a2e", "#ffc35a"].map(
-  (hex) => new Color(hex),
-);
-
-function glowColor(heat: number, target: Color) {
-  const position = clamp(heat) * (GLOW_STOPS.length - 1);
-  const index = Math.min(Math.floor(position), GLOW_STOPS.length - 2);
-  return target.copy(GLOW_STOPS[index]).lerp(GLOW_STOPS[index + 1], position - index);
-}
-
-const RAW_STEEL = new Color("#3a3c40");
-const BLUE_STEEL = new Color("#3f63c4");
-
-const EXTRUDE = { depth: 0.42, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 4 };
-
-/** A straight bar with soft edges, from one point to another, used for the brackets. */
-function bar(x1: number, y1: number, x2: number, y2: number, width: number) {
-  const length = Math.hypot(x2 - x1, y2 - y1) + width;
-  const outline = new Shape();
-  outline.moveTo(-length / 2, -width / 2);
-  outline.lineTo(length / 2, -width / 2);
-  outline.lineTo(length / 2, width / 2);
-  outline.lineTo(-length / 2, width / 2);
-  outline.closePath();
-  const geometry = new ExtrudeGeometry(outline, EXTRUDE);
-  geometry.rotateZ(Math.atan2(y2 - y1, x2 - x1));
-  geometry.translate((x1 + x2) / 2, (y1 + y2) / 2, 0);
-  return geometry;
-}
-
-/**
- * The Forgeng mark in 3D: the peak of the A, the code brackets on each side,
- * and the arc of the ground below.
- */
-function markGeometry() {
-  const peak = new Shape();
-  peak.moveTo(-1.2, -1.2);
-  peak.lineTo(-0.2, 1.12);
-  peak.quadraticCurveTo(0, 1.32, 0.2, 1.12);
-  peak.lineTo(1.2, -1.2);
-  peak.lineTo(0.7, -1.2);
-  peak.lineTo(0, 0.5);
-  peak.lineTo(-0.7, -1.2);
-  peak.closePath();
-
-  const ground = new Shape();
-  ground.moveTo(-2.25, -1.62);
-  ground.quadraticCurveTo(0, -1.18, 2.25, -1.62);
-  ground.quadraticCurveTo(0, -1.36, -2.25, -1.62);
-
-  const geometry = mergeGeometries([
-    new ExtrudeGeometry(peak, EXTRUDE),
-    new ExtrudeGeometry(ground, { ...EXTRUDE, depth: 0.22, bevelSize: 0.03 }),
-    bar(-1.5, 0.72, -2.12, 0, 0.26),
-    bar(-2.12, 0, -1.5, -0.72, 0.26),
-    bar(1.5, 0.72, 2.12, 0, 0.26),
-    bar(2.12, 0, 1.5, -0.72, 0.26),
-  ]);
-  return geometry.center();
 }
 
 /** A round dot that fades at its edge. Sparks use a firm core, and steam a soft one. */
@@ -222,9 +156,8 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
   renderer.toneMapping = NeutralToneMapping;
 
   const scene = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = environment;
+  const light = studioLight(renderer);
+  scene.environment = light.texture;
   scene.environmentIntensity = 0.55;
 
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
@@ -337,9 +270,7 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
 
     glowColor(heat, glow);
     material.emissive.copy(glow);
-    // The glow fades fast as the metal cools, so quenched steel looks dark
-    // grey, and it never washes out the shading of the faces.
-    material.emissiveIntensity = 1.5 * heat ** 1.6;
+    material.emissiveIntensity = glowStrength(heat);
     material.color.copy(RAW_STEEL).lerp(BLUE_STEEL, clamp((progress - TEMPER) / (1 - TEMPER)));
 
     impact *= Math.exp(-delta * 7);
@@ -371,8 +302,7 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
       }
       dot.dispose();
       puff.dispose();
-      environment.dispose();
-      pmrem.dispose();
+      light.dispose();
       renderer.dispose();
     },
   };

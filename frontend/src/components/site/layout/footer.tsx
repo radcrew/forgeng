@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { Logo } from "@components/brand/logo";
+import { Forged } from "@components/site/forge";
 import { Accent, ButtonLink, Container, Glow } from "@components/site/ui";
 import { APPLY_LINK, CONTACT_EMAIL, FOOTER_COLUMNS, LEGAL_LINKS, SOCIAL_LINKS } from "@constants/site";
 
@@ -38,7 +39,8 @@ function ContactPanel() {
       aria-labelledby="contact-title"
       className="relative overflow-hidden rounded-[2rem] bg-forge px-6 py-12 text-ink shadow-[0_40px_80px_-50px_rgba(176,58,12,0.7)] sm:px-12 sm:py-16 lg:px-16"
     >
-
+      {/* The anvil, where the work happens together. */}
+      <Forged kind="anvil" size={19} className="top-1/2 right-[7%] -translate-y-1/2 md:hidden lg:block" />
       <div className="relative max-w-xl">
         <p className="s-eyebrow text-ink/70">Let&apos;s talk</p>
         <h2 id="contact-title" className="u-display mt-5 text-5xl leading-[1] sm:text-6xl">

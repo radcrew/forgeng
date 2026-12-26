@@ -1,14 +1,9 @@
-"use client";
+import { Check, X } from "lucide-react";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import { Check, ChevronsLeftRight, X } from "lucide-react";
-
+import { Forged } from "@components/site/forge";
 import { Accent, Container, Glow, Section, SectionHeading } from "@components/site/ui";
-import { PATH_ROWS, PATHS, PHOTOS } from "@constants/site";
+import { PATH_ROWS, PATHS } from "@constants/site";
 import { cn } from "@utils";
-
-const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
 // The Forgeng column of the table, lifted out in amber like a chosen plan.
 const FORGE_COLUMN = 1;
@@ -27,28 +22,16 @@ function Mark({ yes, path }: { yes: boolean; path: string }) {
 }
 
 /**
- * The problem, shown instead of told. A photo of a climber alone in a storm
- * meets a photo of a team on the summit, with a line between them that the
- * visitor moves: by hovering with a mouse, dragging with a finger, or the
- * arrow keys. Then a table compares the three ways to become an engineer.
+ * The problem: talent is everywhere, but most graduates climb alone. A table
+ * compares the three ways to become an engineer, with Forgeng lifted out in
+ * amber.
  */
 export function Compare() {
-  // How much of the photo, from the left, shows the climber alone.
-  const [split, setSplit] = useState(50);
-  const frame = useRef<HTMLDivElement>(null);
-
-  const moveTo = (clientX: number) => {
-    const box = frame.current?.getBoundingClientRect();
-    if (box) setSplit(clamp(((clientX - box.left) / box.width) * 100));
-  };
-
-  const onPointer = (event: React.PointerEvent) => {
-    if (event.pointerType === "mouse" || event.buttons > 0) moveTo(event.clientX);
-  };
-
   return (
     <Section id="the-problem">
       <Glow color="teal" className="top-[40%] -left-48 h-[32rem] w-[32rem]" />
+      {/* Raw talent: an ingot nobody has shaped yet. */}
+      <Forged kind="ingot" size={14} className="top-6 right-[4%] md:hidden xl:block" />
 
       <Container>
         <SectionHeading
@@ -59,60 +42,10 @@ export function Compare() {
               Talent is everywhere. <Accent>Chances are not.</Accent>
             </>
           }
-          intro="Most graduates with real potential climb alone, and the mountain wins. Move the line to see the difference a team makes."
+          intro="Most graduates with real potential climb alone, and the mountain wins. Here is how the three ways to become an engineer compare."
         />
 
-        <div className="mt-12 rounded-[2.25rem] bg-white/70 p-2 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-3">
-          <div
-            ref={frame}
-            onPointerDown={onPointer}
-            onPointerMove={onPointer}
-            className="group relative aspect-[4/5] cursor-ew-resize touch-pan-y overflow-hidden rounded-[1.75rem] bg-ink select-none sm:aspect-[16/9] lg:aspect-[2.15/1]"
-          >
-            <Image
-              src={PHOTOS.summitTeam.src}
-              alt={PHOTOS.summitTeam.alt}
-              fill
-              sizes="(min-width: 1280px) 1240px, 100vw"
-              className="object-cover object-[50%_62%]"
-            />
-            <span className="absolute top-5 right-5 rounded-full bg-forge px-4 py-2 text-sm font-semibold text-ink">
-              Forged together
-            </span>
-
-            <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
-              <Image
-                src={PHOTOS.climbAlone.src}
-                alt={PHOTOS.climbAlone.alt}
-                fill
-                sizes="(min-width: 1280px) 1240px, 100vw"
-                className="object-cover object-[50%_72%] grayscale"
-              />
-              <span className="absolute top-5 left-5 rounded-full bg-white/85 px-4 py-2 text-sm font-semibold text-ink backdrop-blur">
-                Climbing alone
-              </span>
-            </div>
-
-            <span aria-hidden="true" className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white" style={{ left: `${split}%` }}>
-              <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-transform group-active:scale-95 group-has-[input:focus-visible]:ring-4 group-has-[input:focus-visible]:ring-forge">
-                <ChevronsLeftRight className="h-6 w-6" />
-              </span>
-            </span>
-
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={Math.round(split)}
-              onChange={(event) => setSplit(Number(event.target.value))}
-              aria-label="Compare climbing alone with being forged together"
-              aria-valuetext={`${Math.round(split)}% climbing alone`}
-              className="sr-only"
-            />
-          </div>
-        </div>
-
-        <div className="mx-auto mt-16 max-w-5xl sm:mt-20">
+        <div className="mx-auto mt-14 max-w-5xl sm:mt-16">
           <h3 className="u-title text-center text-2xl text-ink sm:text-3xl">Three ways up the mountain</h3>
           <table className="mt-8 w-full table-fixed border-collapse text-left text-sm sm:text-base">
             <caption className="sr-only">Learning alone, Forgeng, and a paid bootcamp, compared</caption>

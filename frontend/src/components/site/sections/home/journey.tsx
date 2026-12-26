@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 
+import { Forged } from "@components/site/forge";
 import { Accent, ButtonLink, Container, Glow, PhotoFrame, Section, SectionHeading } from "@components/site/ui";
 import { JOURNEY } from "@constants/site";
 
@@ -16,6 +17,8 @@ export function Journey() {
   return (
     <Section id="how-it-works">
       <Glow color="amber" className="top-[30%] -right-40 h-[36rem] w-[36rem]" />
+      {/* The hammer: the work and the reviews that shape a student. */}
+      <Forged kind="hammer" size={16} reverse className="top-4 left-[4%] md:hidden xl:block" />
 
       <Container>
         <div className="flex flex-col items-center gap-8 text-center">

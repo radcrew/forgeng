@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { HandCoins, Laptop, Rocket, Wallet } from "lucide-react";
 
 import { ForgeStage } from "@components/site/forge";
 import { Accent, Badge, ButtonLink, Container, Glow, LogoStrip } from "@components/site/ui";
-import { APPLY_LINK, PHOTOS, RADCREW_URL, STACK, SUPPORT_LINK } from "@constants/site";
+import { APPLY_LINK, RADCREW_URL, STACK, SUPPORT_LINK } from "@constants/site";
 
 const PROMISES = [
   { icon: Wallet, label: "No tuition, ever" },
@@ -15,8 +14,7 @@ const PROMISES = [
 /**
  * The first screen, on the same cream ground as the rest of the page: the
  * promise in the center, then the forge, where the scroll strikes a raw bar
- * into the Forgeng mark. After it, a roped team climbs a mountain in a large
- * framed photo, because nobody climbs alone here.
+ * into the Forgeng mark, then the program's promises and the tools students use.
  */
 export function Hero() {
   return (
@@ -56,23 +54,6 @@ export function Hero() {
       <ForgeStage />
 
       <Container>
-        <figure className="relative mt-10 rounded-[2.25rem] bg-white/70 p-2 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:mt-16 sm:p-3">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-sand sm:aspect-[16/9] lg:aspect-[2.15/1]">
-            <Image
-              src={PHOTOS.climbTeam.src}
-              alt={PHOTOS.climbTeam.alt}
-              fill
-              preload
-              sizes="(min-width: 1280px) 1240px, 100vw"
-              className="object-cover object-[45%_center]"
-            />
-          </div>
-          <figcaption className="mx-1 mt-3 mb-1 rounded-2xl bg-white/85 p-5 text-sm leading-relaxed text-graphite sm:absolute sm:bottom-9 sm:left-9 sm:m-0 sm:max-w-sm sm:shadow-[0_20px_40px_-24px_rgba(11,12,14,0.5)] sm:backdrop-blur-md">
-            <span className="u-title block text-lg text-ink">Nobody reaches the summit alone.</span>
-            Mentors, supporters, and your cohort climb with you, roped together, all the way up.
-          </figcaption>
-        </figure>
-
         <ul className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-4 px-2 sm:mt-12 sm:px-0 md:grid-cols-4">
           {PROMISES.map(({ icon: Icon, label }) => (
             <li key={label} className="flex items-center gap-2.5 text-sm font-semibold text-ink sm:text-base md:justify-center">

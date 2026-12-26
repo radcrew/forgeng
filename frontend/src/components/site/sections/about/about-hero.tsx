@@ -3,8 +3,7 @@ import { RADCREW_URL } from "@constants/site";
 
 /**
  * The opening of the About page: one centered sentence on the cream page,
- * with soft mint and amber light and large shapes at the edges, like the
- * home page.
+ * with soft mint and amber light, like the home page.
  */
 export function AboutHero() {
   return (

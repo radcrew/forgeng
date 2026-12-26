@@ -1,4 +1,5 @@
 import { siteFontClass } from "@components/site/fonts";
+import { ForgedScene } from "@components/site/forge";
 import { Footer, Header } from "@components/site/layout";
 
 /** The shared frame for every public page: header, page, and footer. */
@@ -15,6 +16,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => (
       {children}
     </main>
     <Footer />
+    <ForgedScene />
   </div>
 );
 

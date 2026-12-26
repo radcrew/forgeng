@@ -595,6 +595,25 @@
     radial-gradient(40rem 26rem at 10% 10%, hsl(24 100% 88% / 0.55), transparent 70%);
 }
 
+/* The placeholder box of a forged object, such as the hammer. ForgedScene
+   draws the object over it. --k scales every object with the screen: smaller
+   on tablets, full size on wide screens. */
+.s-forged {
+  --k: 0.6;
+}
+
+@media (min-width: 64rem) {
+  .s-forged {
+    --k: 0.8;
+  }
+}
+
+@media (min-width: 80rem) {
+  .s-forged {
+    --k: 1;
+  }
+}
+
 /* The dark panel of the forge in the home page hero. The forge engine sets
    --heat from 0 to 1, so the panel glows with the metal and darkens as it
    cools. The hint to scroll fades out as soon as the forge starts. */

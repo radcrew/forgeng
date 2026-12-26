@@ -31,26 +31,7 @@ const photo = (file: string, alt: string, width: number, height: number): SitePh
 });
 
 export const PHOTOS = {
-  // The mountain story of the home page: climbing alone, climbing as a roped
-  // team, the summit, and a hand that pulls the next climber up.
-  climbTeam: photo(
-    "climb-team",
-    "A team of five climbers in a line, ascending a steep snow slope under a clear blue sky",
-    2400,
-    1603,
-  ),
-  climbAlone: photo(
-    "climb-solo",
-    "A lone hiker standing on a dark mountain ridge, surrounded by heavy storm clouds",
-    1800,
-    1714,
-  ),
-  summitTeam: photo(
-    "summit-together",
-    "A group of people celebrating with raised arms on a mountain peak at dusk",
-    1800,
-    1406,
-  ),
+  // A hand that pulls the next climber up, for the supporters section.
   helpingHand: photo(
     "helping-hand",
     "At sunset, one climber reaches down and pulls another up a steep rock by the hand",
