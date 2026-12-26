@@ -76,9 +76,9 @@ export interface Achievement {
  * program's real numbers before launch.
  */
 export const OUTCOMES: Achievement[] = [
-  { value: "12", label: "Toptal-vetted engineers, in the top 3% worldwide", visual: "toptal" },
-  { value: "34", label: "senior engineers at product companies", visual: "seniors" },
-  { value: "140+", label: "professional certifications earned", visual: "certifications" },
+  { value: "7", label: "Toptal-vetted engineers, in the top 3% worldwide", visual: "toptal" },
+  { value: "37", label: "senior engineers at product companies", visual: "seniors" },
+  { value: "49", label: "professional certifications earned", visual: "certifications" },
   { value: "78%", label: "hired within six months of graduating", visual: "hired" },
 ];
 
@@ -89,16 +89,11 @@ export interface Credential {
   image: string;
 }
 
-/** Certifications our graduates go after, shown with their official badges. */
+/** Certifications graduates earn, shown with their official badges beside the certifications number. */
 export const CREDENTIALS: Credential[] = [
   { issuer: "AWS", name: "Solutions Architect Associate", image: "/site/badges/aws-solutions-architect.png" },
-  { issuer: "AWS", name: "Developer Associate", image: "/site/badges/aws-developer.png" },
-  { issuer: "Google Cloud", name: "Professional Cloud Architect", image: "/site/badges/gcp-cloud-architect.png" },
-  { issuer: "Google Cloud", name: "Professional Cloud Developer", image: "/site/badges/gcp-cloud-developer.png" },
   { issuer: "CNCF", name: "Certified Kubernetes Administrator", image: "/site/badges/cka.png" },
-  { issuer: "CNCF", name: "Certified Kubernetes Application Developer", image: "/site/badges/ckad.png" },
-  { issuer: "GitHub", name: "GitHub Actions", image: "/site/badges/github-actions.png" },
-  { issuer: "MongoDB", name: "Associate Developer", image: "/site/badges/mongodb-developer.png" },
+  { issuer: "Google Cloud", name: "Professional Cloud Architect", image: "/site/badges/gcp-cloud-architect.png" },
 ];
 
 /** The circle that keeps the forge running, from one cohort to the next. */

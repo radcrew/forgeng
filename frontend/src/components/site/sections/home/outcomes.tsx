@@ -12,9 +12,6 @@ const LADDER = [
   { label: "Senior", height: "h-20 sm:h-28", tone: "bg-forge text-paper" },
 ];
 
-// Real badges fanned out beside the certifications number.
-const FAN = [CREDENTIALS[0], CREDENTIALS[4], CREDENTIALS[2]];
-
 /** A ring that fills to the hired share, drawn in SVG. */
 function HiredRing({ percent }: { percent: number }) {
   const radius = 42;
@@ -55,9 +52,10 @@ function StatVisual({ visual }: { visual: Achievement["visual"] }) {
         </div>
       );
     case "certifications":
+      // Official badge artwork, fanned out beside the number.
       return (
         <div aria-hidden="true" className="relative flex h-24 w-48 shrink-0 items-center justify-center sm:h-32 sm:w-52">
-          {FAN.map((credential, index) => (
+          {CREDENTIALS.map((credential, index) => (
             <Image
               key={credential.image}
               src={credential.image}
@@ -77,8 +75,8 @@ function StatVisual({ visual }: { visual: Achievement["visual"] }) {
 /**
  * The high point of the page: what students become. It stays on the cream
  * page and carries on from the colored step panels above: the numbers, each
- * with a badge or picture, the certifications graduates go after, and the
- * circle of giving back that keeps the forge running.
+ * with a badge or picture, and the circle of giving back that keeps the forge
+ * running.
  */
 export function Outcomes() {
   return (
@@ -97,7 +95,7 @@ export function Outcomes() {
               Forged here. <Accent>Trusted everywhere.</Accent>
             </>
           }
-          intro="Graduates leave with shipped work, senior references, and credentials that open doors. Some of them come back to forge the next cohort."
+          intro="Graduates leave with shipped work, senior references, and recognized certifications. Some of them come back to forge the next cohort."
         />
 
         <dl className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-2">
@@ -116,43 +114,8 @@ export function Outcomes() {
           ))}
         </dl>
 
-        {/* Official badge artwork for certifications graduates go after. */}
-        <article className="relative mt-6 rounded-[2rem] bg-white/80 p-6 shadow-[0_30px_70px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-10 lg:p-14">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-xl">
-              <p className="s-eyebrow text-ink/70">Beyond the forge</p>
-              <h3 className="u-display mt-5 text-4xl leading-[1.04] text-ink sm:text-5xl">
-                Certifications that open doors.
-              </h3>
-            </div>
-            <p className="max-w-md leading-relaxed text-graphite">
-              The work you ship here is the preparation. Graduates go on to earn the certifications
-              employers look for, on cloud, containers, and data.
-            </p>
-          </div>
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4">
-            {CREDENTIALS.map((credential) => (
-              <li key={credential.image} className="group flex flex-col items-center text-center">
-                <Image
-                  src={credential.image}
-                  alt={`${credential.issuer} ${credential.name} badge`}
-                  width={320}
-                  height={320}
-                  className="h-28 w-28 object-contain transition-transform duration-300 group-hover:-translate-y-1.5 sm:h-32 sm:w-32 lg:h-36 lg:w-36"
-                />
-                <p className="mt-4 text-sm font-semibold text-ink">{credential.issuer}</p>
-                <p className="mt-0.5 max-w-[12rem] text-sm leading-snug text-graphite">{credential.name}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-12 border-t border-line pt-6 text-xs leading-relaxed text-steel">
-            Badges are the official artwork of each issuer and belong to them. Forgeng is not
-            affiliated with any issuer.
-          </p>
-        </article>
-
         {/* The circle of giving back, in one contained dark panel. */}
-        <article className="s-on-dark relative mt-6 overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-paper sm:px-12 sm:py-20">
+        <article className="s-on-dark relative mt-4 overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-paper sm:mt-5 sm:px-12 sm:py-20">
           <div className="relative mx-auto max-w-2xl">
             <p className="s-eyebrow text-white/55">Passed forward</p>
             <h3 className="u-display mt-5 text-4xl leading-[1.04] sm:text-5xl">
