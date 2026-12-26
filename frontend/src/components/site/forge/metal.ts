@@ -32,6 +32,17 @@ export const BLUE_STEEL = new Color("#3f63c4");
 /** Polished steel with a hint of the brand blue, for the forged objects on the page. */
 export const FORGED_STEEL = new Color("#7d8fb3");
 
+/**
+ * Asks the browser quietly whether it can draw 3D at a good speed. three.js
+ * prints an error when it cannot, so the engines ask first and simply draw
+ * nothing when the answer is no.
+ */
+export function canDraw3D() {
+  const context = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  context?.getExtension("WEBGL_lose_context")?.loseContext();
+  return context !== null;
+}
+
 /** A soft studio light that metal can reflect, so steel looks like steel. */
 export function studioLight(renderer: WebGLRenderer): { texture: Texture; dispose(): void } {
   const pmrem = new PMREMGenerator(renderer);

@@ -11,7 +11,7 @@ import {
   Timer,
 } from "three";
 
-import { FORGED_STEEL, glowColor, glowStrength, RAW_STEEL, studioLight } from "./metal";
+import { canDraw3D, FORGED_STEEL, glowColor, glowStrength, RAW_STEEL, studioLight } from "./metal";
 import { type ForgedKind, forgedGeometry } from "./shapes";
 
 /*
@@ -45,6 +45,7 @@ const POSES: Record<ForgedKind, [number, number, number]> = {
   mark: [0.08, -0.32, 0],
   anvil: [0.2, -0.32, 0],
   hammer: [0.18, -0.25, -0.5],
+  ingot: [0.55, -0.5, 0.05],
 };
 
 interface Item {
@@ -69,6 +70,7 @@ export interface ForgedEngine {
 
 /** Starts the engine. Returns null when the browser cannot draw WebGL. */
 export function createForgedEngine(canvas: HTMLCanvasElement): ForgedEngine | null {
+  if (!canDraw3D()) return null;
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });

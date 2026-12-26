@@ -19,7 +19,7 @@ import {
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-import { BLUE_STEEL, clamp, glowColor, glowStrength, mix, RAW_STEEL, studioLight } from "./metal";
+import { BLUE_STEEL, canDraw3D, clamp, glowColor, glowStrength, mix, RAW_STEEL, studioLight } from "./metal";
 import { markGeometry } from "./shapes";
 
 /*
@@ -146,6 +146,7 @@ export interface Forge {
  * cannot draw WebGL.
  */
 export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps: HTMLElement[]): Forge | null {
+  if (!canDraw3D()) return null;
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
