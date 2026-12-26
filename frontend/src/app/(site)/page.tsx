@@ -4,10 +4,8 @@ import {
   Hero,
   Journey,
   Problem,
-  Projects,
-  Team,
   TopQuestions,
-  TopStudents,
+  Voices,
 } from "@components/site/sections/home";
 
 // The home page is a short tour. Each section gives the main idea and links
@@ -18,10 +16,8 @@ const Page = () => (
     <Hero />
     <Problem />
     <Journey />
-    <Team />
-    <Projects />
     <Achievements />
-    <TopStudents />
+    <Voices />
     <Help />
     <TopQuestions />
   </>
