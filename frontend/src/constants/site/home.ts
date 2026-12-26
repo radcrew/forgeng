@@ -109,58 +109,6 @@ export const GIVE_BACK_LOOP = [
   { title: "Forge the next", text: "Choose and review a new cohort" },
 ];
 
-export interface Voice {
-  name: string;
-  /** What the person does now, shown under the name. */
-  role: string;
-  quote: string;
-  photo: SitePhoto;
-}
-
-/**
- * Graduates and supporters in their own words. Sample people until real ones
- * agree to be featured.
- */
-export const VOICES: Voice[] = [
-  {
-    name: "Amara O.",
-    role: "Backend engineer, former retail shift lead",
-    quote: "The stipend let me leave my night shifts and train full time.",
-    photo: PHOTOS.womanBlazer,
-  },
-  {
-    name: "Martin H.",
-    role: "Staff engineer and monthly donor",
-    quote: "Someone gave me a first chance. Now I fund one every month.",
-    photo: PHOTOS.engineerOffice,
-  },
-  {
-    name: "Daniel C.",
-    role: "Frontend engineer, former self-taught learner",
-    quote: "Real tasks taught me more in a month than a year of videos.",
-    photo: PHOTOS.manSmiling,
-  },
-  {
-    name: "Lena M.",
-    role: "QA automation engineer, former call center agent",
-    quote: "Every review showed me exactly what a senior engineer would do.",
-    photo: PHOTOS.womanWhiteShirt,
-  },
-  {
-    name: "Sofia R.",
-    role: "Startup founder, hired two graduates",
-    quote: "They shipped in their first week. They had done it all before.",
-    photo: PHOTOS.womanLaptop,
-  },
-  {
-    name: "Grace M.",
-    role: "Data engineer, former biology graduate",
-    quote: "No computer science degree, and nobody cared. They cared that I kept going.",
-    photo: PHOTOS.womanBraids,
-  },
-];
-
-/** The cohort supporters are funding now. Placeholder numbers until launch. */
 export interface ForgeStep {
   name: string;
   text: string;
@@ -177,6 +125,7 @@ export const FORGE_STEPS: ForgeStep[] = [
   { name: "Temper", text: "Give back and forge the next one" },
 ];
 
+/** The cohort supporters are funding now. Placeholder numbers until launch. */
 export const OPEN_COHORT = { name: "Cohort 4", seats: 20, funded: 12 };
 
 export interface HelpWay {

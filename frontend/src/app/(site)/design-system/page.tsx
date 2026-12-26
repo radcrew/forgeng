@@ -136,7 +136,7 @@ const Page = () => (
             Apply now
           </ButtonLink>
           <ButtonLink href="#" variant="outline-light">
-            Read the stories
+            See the program
           </ButtonLink>
           <Badge tone="ink">On ink</Badge>
         </div>

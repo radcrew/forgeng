@@ -8,7 +8,6 @@ export const MAIN_NAV: SiteLink[] = [
   { label: "Learn", href: "/learn" },
   { label: "Program", href: "/program" },
   { label: "Guides", href: "/guides" },
-  { label: "Stories", href: "/stories" },
   { label: "FAQ", href: "/faq" },
   { label: "About us", href: "/about" },
 ];

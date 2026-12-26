@@ -83,17 +83,9 @@ export const PHOTOS = {
     "team-chalkboard-planning",
     "A woman sketching a plan on a whiteboard while her team watches",
   ),
-  engineerOffice: portrait(
-    "portrait-engineer-office",
-    "Portrait of an experienced engineer holding his glasses in an office",
-  ),
   youngManGlasses: portrait(
     "portrait-young-man-glasses",
     "Close portrait of a smiling young man in round glasses",
-  ),
-  womanLaptop: portrait(
-    "portrait-woman-laptop",
-    "A woman laughing while working on a laptop",
   ),
   womanBlazer: portrait(
     "portrait-woman-blazer",
