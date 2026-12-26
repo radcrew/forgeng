@@ -26,9 +26,10 @@ const columnLabel = "s-eyebrow text-ink/60";
 /**
  * A header tab that opens a large glass panel below the bar, for wide
  * screens. The tab is one button, the word and a small arrow. It opens on
- * hover or on click, and it closes on Escape, when focus leaves it, or when
- * a link is followed. A menu opened by click stays open when the mouse moves
- * away, and Escape returns focus to the button.
+ * hover or on click. It closes on Escape, on a press outside it, when the
+ * keyboard moves focus away, when a link is followed, or a moment after the
+ * mouse leaves. A menu opened by click stays open when the mouse moves away,
+ * and Escape returns focus to the button.
  *
  * The panel lists the tracks as text, each with a one-line description, and
  * a side column of extra links. A row gets a soft white wash on hover, and
@@ -43,8 +44,19 @@ export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
   const open = openOn?.page === pathname;
   const byClick = open && openOn?.byClick === true;
   const panelId = useId();
+  const root = useRef<HTMLLIElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const cancelClose = () => clearTimeout(closeTimer.current);
+  const close = () => {
+    cancelClose();
+    setOpenOn(null);
+  };
+
+  // Never leave a timer running after the header is gone.
+  useEffect(() => cancelClose, []);
 
   useEffect(() => {
     if (!open) return;
@@ -53,22 +65,38 @@ export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
       if (panel.current?.contains(document.activeElement)) toggle.current?.focus();
       setOpenOn(null);
     };
+    // A press anywhere outside the tab and its panel closes the menu.
+    const onPointerDown = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpenOn(null);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
-
-  const close = () => setOpenOn(null);
 
   return (
     <li
+      ref={root}
+      // As tall as the bar, so the pointer stays inside on its way down to the panel.
+      className="flex h-16 items-center"
       onMouseEnter={() => {
+        cancelClose();
         if (!open) setOpenOn({ page: pathname, byClick: false });
       }}
       onMouseLeave={() => {
-        if (!byClick) close();
+        // A short wait, so a diagonal move across the bar still reaches the
+        // panel. Coming back in before it ends cancels the close.
+        if (!byClick) closeTimer.current = setTimeout(close, 300);
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close();
+        // Close when the keyboard moves focus to something outside. Focus that
+        // goes nowhere, as when Safari presses a link without focusing it, must
+        // not close the panel, or the click on that link would be lost.
+        const next = event.relatedTarget;
+        if (next instanceof Node && !event.currentTarget.contains(next)) close();
       }}
     >
       <button
