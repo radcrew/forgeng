@@ -5,6 +5,7 @@ export { CheckItem } from "./check-item";
 export { Container } from "./container";
 export { Accent, SectionHeading } from "./heading";
 export { LogoStrip } from "./logo-strip";
+export { MeshGradient } from "./mesh-gradient";
 export { PANEL_COLORS, panelStyles, PanelHeading, PanelSection } from "./panel";
 export { PhotoFrame } from "./photo-frame";
 export { SampleNote } from "./sample-note";
