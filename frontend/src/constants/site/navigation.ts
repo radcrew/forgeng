@@ -8,11 +8,20 @@ export interface SiteLink {
 /** A header tab. A tab with a menu opens a large panel of links on wide screens. */
 export interface NavItem extends SiteLink {
   menu?: LearnTrack[];
+  /** A short list of extra links in the side column of the menu. */
+  menuLinks?: SiteLink[];
 }
+
+/** The side column of the Learn menu: where to begin. */
+const LEARN_START_LINKS: SiteLink[] = [
+  { label: "Learn overview", href: "/learn" },
+  { label: "A day in each role", href: "/learn#roles" },
+  { label: "The four levels", href: "/program#levels" },
+];
 
 /** The tabs in the header. "Support us" and "Apply" are buttons beside them. */
 export const MAIN_NAV: NavItem[] = [
-  { label: "Learn", href: "/learn", menu: LEARN_TRACKS },
+  { label: "Learn", href: "/learn", menu: LEARN_TRACKS, menuLinks: LEARN_START_LINKS },
   { label: "Program", href: "/program" },
   { label: "Guides", href: "/guides" },
   { label: "FAQ", href: "/faq" },

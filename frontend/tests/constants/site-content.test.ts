@@ -71,6 +71,7 @@ describe("site content", () => {
       ...LEARN_TRACKS.map((track) => track.href),
       ...FOOTER_COLUMNS.flatMap((column) => column.links.map((link) => link.href)),
       ...LEGAL_LINKS.map((link) => link.href),
+      ...MAIN_NAV.flatMap((item) => item.menuLinks ?? []).map((link) => link.href),
     ].filter((href) => href.startsWith("/"));
     for (const href of links) expect(linkWorks(href), href).toBe(true);
   });

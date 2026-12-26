@@ -3,24 +3,36 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
-import { type NavItem, orbStyle } from "@constants/site";
+import type { NavItem } from "@constants/site";
 import { cn } from "@utils";
 
-/** The look of a header tab, shared by plain tabs and tabs with a menu. */
+/**
+ * The look of a header tab: plain text that darkens on hover, with no box
+ * around it. The tab of the current page is dark, with a small orange dot.
+ */
 export const navTabStyles = (active: boolean) =>
   cn(
-    "rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors",
-    active ? "bg-white/70 text-ink shadow-[0_1px_2px_rgba(11,12,14,0.06)]" : "text-graphite hover:bg-white/50 hover:text-ink",
+    "relative inline-flex items-center text-[0.95rem] font-medium transition-colors hover:text-ink",
+    active
+      ? "text-ink after:absolute after:-bottom-2 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-forge"
+      : "text-ink/70",
   );
 
+/** The small label above each column of the menu. */
+const columnLabel = "s-eyebrow text-ink/60";
+
 /**
- * A header tab with a large menu panel below the bar, for wide screens. It
- * opens on hover, or with the small arrow button for keyboard users, and it
- * closes on Escape, when focus leaves it, or when a link is followed. A menu
- * opened with the button stays open when the mouse moves away, and Escape
- * returns focus to the button.
+ * A header tab that opens a large glass panel below the bar, for wide
+ * screens. The tab is one button, the word and a small arrow. It opens on
+ * hover or on click, and it closes on Escape, when focus leaves it, or when
+ * a link is followed. A menu opened by click stays open when the mouse moves
+ * away, and Escape returns focus to the button.
+ *
+ * The panel lists the tracks as text, each with a one-line description, and
+ * a side column of extra links. A row gets a soft white wash on hover, and
+ * its title turns forge orange.
  */
 export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
   const pathname = usePathname() ?? "/";
@@ -59,59 +71,63 @@ export function NavMenu({ item, active }: { item: NavItem; active: boolean }) {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close();
       }}
     >
-      <div className="flex items-center">
-        <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(navTabStyles(active), "pr-2")}>
-          {item.label}
-        </Link>
-        <button
-          ref={toggle}
-          type="button"
-          onClick={() => setOpenOn(byClick ? null : { page: pathname, byClick: true })}
-          aria-expanded={open}
-          aria-controls={panelId}
-          aria-label={`${item.label} menu`}
-          className="-ml-1 flex h-8 w-7 items-center justify-center rounded-full text-graphite transition-colors hover:text-ink"
-        >
-          <ChevronDown aria-hidden="true" className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
-        </button>
-      </div>
+      <button
+        ref={toggle}
+        type="button"
+        onClick={() => setOpenOn(byClick ? null : { page: pathname, byClick: true })}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className={cn(navTabStyles(active), "gap-1", open && "text-ink")}
+      >
+        {item.label}
+        <ChevronDown aria-hidden="true" className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} />
+      </button>
 
       {item.menu && (
-        // The top padding bridges the gap below the bar, so the pointer can
-        // move into the panel without closing it. The panel is solid, because
-        // a blur inside the blurred bar would not show. It is always in the
+        // The panel sits outside the blurred bar's own layer, so its own blur
+        // works. The top padding bridges the gap below the bar, so the pointer
+        // can move into the panel without closing it. It is always in the
         // page, hidden when closed, so the button always points to it.
         <div ref={panel} id={panelId} hidden={!open} className="absolute inset-x-0 top-full pt-2">
-          <div className="grid gap-2 rounded-[2rem] border border-white bg-paper p-3 shadow-[0_30px_60px_-30px_rgba(11,12,14,0.45)] lg:grid-cols-[1fr_17rem]">
-            <ul className="grid gap-1 sm:grid-cols-2">
-              {item.menu.map(({ name, href, short, icon: Icon, glow }) => (
-                <li key={href}>
-                  <Link href={href} onClick={close} className="flex items-center gap-4 rounded-2xl p-4 transition-colors hover:bg-white">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_8px_20px_-8px_rgba(11,12,14,0.5)]" style={orbStyle(glow)}>
-                      <Icon aria-hidden="true" className="h-5 w-5" />
-                    </span>
-                    <span>
-                      <span className="block font-semibold text-ink">{name}</span>
-                      <span className="block text-sm text-graphite">{short}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/learn#roles"
-              onClick={close}
-              className="group flex flex-col justify-between gap-8 rounded-[1.5rem] bg-ink p-6 text-paper"
-            >
-              <span className="s-eyebrow text-white/55">Not sure where to start?</span>
-              <span>
-                <span className="u-title block text-2xl leading-tight">See a working day in each role.</span>
-                <span className="mt-4 flex items-center gap-2 text-sm font-semibold text-forge">
-                  Explore the roles
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </span>
-            </Link>
+          <div className="grid gap-8 rounded-[1.75rem] border border-white/70 bg-white/60 p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_24px_60px_-24px_rgba(11,12,14,0.18)] backdrop-blur-xl grid-cols-[1fr_14rem] xl:grid-cols-[1fr_16rem] xl:p-10">
+            <div>
+              <p className={columnLabel}>{item.label}</p>
+              <ul className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1">
+                {item.menu.map(({ name, href, short }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      onClick={close}
+                      className="group -mx-3 block rounded-xl p-3 transition-colors hover:bg-white/40"
+                    >
+                      <span className="u-title block text-[1.1rem] leading-tight text-ink transition-colors group-hover:text-forge-deep">
+                        {name}
+                      </span>
+                      <span className="mt-1 block text-[0.85rem] leading-snug text-ink/70">{short}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {item.menuLinks && (
+              <div className="border-l border-ink/10 pl-8 xl:pl-10">
+                <p className={columnLabel}>Start here</p>
+                <ul className="mt-5 grid">
+                  {item.menuLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={close}
+                        className="-mx-3 block rounded-xl px-3 py-2 text-[0.95rem] text-ink/80 transition-colors hover:bg-white/40 hover:text-ink"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       )}
