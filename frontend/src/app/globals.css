@@ -240,6 +240,38 @@
   --sidebar-ring: 187 85% 43%;
 }
 
+/* The public site's palette, written as the app's shared tokens. Screens
+   inside this class get the cream ground, ink buttons, forge focus rings, and
+   rounder corners from the same components. The sign-in pages use it first.
+   Contrast: forge-deep links are 5.7:1 on cream, steel help text 4.7:1, and
+   the forge focus ring 3.4:1. */
+.s-theme {
+  --background: 44 100% 95%;
+  --foreground: 220 12% 5%;
+
+  --border: 43 40% 85%;
+  --input: 40 14% 80%;
+  --ring: 16 88% 53%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 12% 5%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 12% 5%;
+
+  /* Ink is the surface of the main button, and forge-deep is the mark:
+     links, icons, and anything that must read on its own. */
+  --primary: 220 12% 5%;
+  --primary-foreground: 60 25% 98%;
+  --primary-strong: 17 88% 37%;
+
+  --muted: 44 71% 91%;
+  --muted-foreground: 210 6% 44%;
+  --accent: 44 71% 91%;
+  --accent-foreground: 220 12% 5%;
+
+  --radius: 1rem;
+}
+
 @layer base {
   * {
     @apply border-border;

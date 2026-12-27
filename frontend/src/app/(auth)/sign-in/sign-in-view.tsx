@@ -71,7 +71,7 @@ export const SignInView = () => {
         schema={schema}
         defaultValues={{ email: "", password: "" }}
         onSubmit={handleSubmit}
-        submitLabel="Sign In"
+        submitLabel="Sign in"
         pendingLabel="Signing in…"
         prompt={{
           text: "New here?",

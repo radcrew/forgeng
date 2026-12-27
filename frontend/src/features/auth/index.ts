@@ -16,3 +16,5 @@ export { AuthCard } from "./components/card";
 export { Divider } from "./components/divider";
 export { OAuthButtons } from "./components/oauth-buttons";
 export { Prompt } from "./components/prompt";
+export { AuthShell } from "./components/shell";
+export { authButton, authInput } from "./components/styles";

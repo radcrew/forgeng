@@ -2,6 +2,8 @@
 
 import { Button } from "@components/ui/button";
 import { useCurrentUser } from "@contexts";
+
+import { authButton } from "./styles";
 import type { OAuthProvider } from "@features/auth";
 
 const GoogleIcon = ({ className }: { className?: string }) => (
@@ -50,10 +52,11 @@ export const OAuthButtons = ({
   };
 
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid gap-3">
       <Button
         type="button"
         variant="outline"
+        className={authButton.outline}
         onClick={handle("google")}
         disabled={disabled}
       >
@@ -63,6 +66,7 @@ export const OAuthButtons = ({
       <Button
         type="button"
         variant="outline"
+        className={authButton.outline}
         onClick={handle("github")}
         disabled={disabled}
       >
