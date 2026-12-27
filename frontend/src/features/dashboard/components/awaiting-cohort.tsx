@@ -31,7 +31,7 @@ export function AwaitingCohort({ profileIncomplete }: AwaitingCohortProps) {
               start sending you tasks.
             </p>
             <Button asChild size="sm">
-              <Link href="/student/profile">Complete Your Profile</Link>
+              <Link href="/student/profile">Complete your profile</Link>
             </Button>
           </>
         ) : (

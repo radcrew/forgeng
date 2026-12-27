@@ -11,14 +11,14 @@ export function ProfileReminder() {
   return (
     <div
       role="status"
-      className="flex flex-col gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-amber-900/50 dark:bg-amber-950/30"
+      className="flex flex-col gap-3 rounded-2xl border border-forge/20 bg-glow/40 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p className="flex items-center gap-2 text-sm text-amber-800 dark:text-amber-300">
-        <AlertTriangle className="h-4 w-4 shrink-0" />
+      <p className="flex items-center gap-2 text-sm text-graphite">
+        <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0 text-forge-deep" />
         Your profile is incomplete. Finish it so we can reach you.
       </p>
       <Button asChild size="sm" variant="outline" className="shrink-0">
-        <Link href="/student/profile">Complete Your Profile</Link>
+        <Link href="/student/profile">Complete your profile</Link>
       </Button>
     </div>
   );

@@ -187,7 +187,7 @@ export const SubmissionDetailSheet = ({
         <>
           <Separator />
           <div className="space-y-4">
-            <SectionTitle>Revise & Resubmit</SectionTitle>
+            <SectionTitle>Revise and resubmit</SectionTitle>
             <FormField
               label="Repository URL (optional)"
               htmlFor="resubmit-repo"

@@ -191,7 +191,7 @@ export const ProfileForm = ({ user, onSaved }: ProfileFormProps) => {
 
             <div className="flex justify-end">
               <Button type="submit" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? "Saving…" : "Save Changes"}
+                {form.formState.isSubmitting ? "Saving…" : "Save changes"}
               </Button>
             </div>
           </form>

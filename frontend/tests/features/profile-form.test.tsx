@@ -76,7 +76,7 @@ describe("ProfileForm", () => {
     const onSaved = vi.fn();
     render(<ProfileForm user={makeUser()} onSaved={onSaved} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() => expect(updateProfile).toHaveBeenCalledTimes(1));
     const payload = updateProfile.mock.calls[0][0] as Record<string, unknown>;
@@ -96,7 +96,7 @@ describe("ProfileForm", () => {
     const onSaved = vi.fn().mockRejectedValue(new Error("network"));
     render(<ProfileForm user={makeUser()} onSaved={onSaved} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
     expect(toastSuccess).toHaveBeenCalledWith("Profile saved.");
@@ -151,7 +151,7 @@ describe("ProfileForm", () => {
     await userEvent.clear(
       screen.getByPlaceholderText("https://github.com/you"),
     );
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() => expect(updateProfile).toHaveBeenCalledTimes(1));
     const payload = updateProfile.mock.calls[0][0] as Record<string, unknown>;
@@ -168,7 +168,7 @@ describe("ProfileForm", () => {
       screen.getByPlaceholderText("https://github.com/you"),
       "https://github.com/ada ",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() => expect(updateProfile).toHaveBeenCalledTimes(1));
     const payload = updateProfile.mock.calls[0][0] as Record<string, unknown>;
@@ -180,11 +180,11 @@ describe("ProfileForm", () => {
 
     const github = screen.getByPlaceholderText("https://github.com/you");
     await userEvent.type(github, "not-a-url");
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     // Zod validation fails, so the API is never called.
     await waitFor(() =>
-      expect(screen.getByText("Save Changes")).toBeInTheDocument(),
+      expect(screen.getByText("Save changes")).toBeInTheDocument(),
     );
     expect(updateProfile).not.toHaveBeenCalled();
   });

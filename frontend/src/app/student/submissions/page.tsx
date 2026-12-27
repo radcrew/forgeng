@@ -152,9 +152,10 @@ const Page = () => {
           <div className="space-y-3">
             {visible.map((sub) => (
               <ClickableCard key={sub.id} onClick={() => setSelectedId(sub.id)}>
-                <div className="flex-1 min-w-0">
+                {/* A full line on phones, so the title is not squeezed by the status. */}
+                <div className="min-w-0 flex-1 basis-full sm:basis-0">
                   <p className="font-semibold truncate">
-                    {sub.task?.title ?? "Unknown Task"}
+                    {sub.task?.title ?? "Unknown task"}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                     <Clock className="h-3 w-3" />

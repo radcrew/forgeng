@@ -77,7 +77,7 @@ export const TaskSubmitDialog = ({
       size="lg"
       actions={{
         onSubmit: handleSubmit,
-        submitLabel: "Submit Work",
+        submitLabel: "Submit work",
         loadingLabel: "Submitting...",
         isLoading: isSubmitting,
       }}

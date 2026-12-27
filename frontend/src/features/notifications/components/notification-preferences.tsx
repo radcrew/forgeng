@@ -48,7 +48,8 @@ const GROUPS: PrefGroup[] = [
   },
 ];
 
-const COLUMNS = "grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-6";
+const COLUMNS =
+  "grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-3 sm:gap-x-6";
 
 export function NotificationPreferencesCard() {
   const { data, isLoading, error } = useNotificationPreferences();

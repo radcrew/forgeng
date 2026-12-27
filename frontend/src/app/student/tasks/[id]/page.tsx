@@ -48,7 +48,7 @@ const Page = () => {
       href="/student/tasks"
       className="text-sm text-muted-foreground hover:text-foreground inline-block"
     >
-      ← Back to Tasks
+      ← Back to tasks
     </Link>
   );
 
@@ -97,21 +97,21 @@ const Page = () => {
         actions={
           submission ? (
             <Button variant="outline" onClick={() => setDetailOpen(true)}>
-              View Submission
+              View submission
             </Button>
           ) : cohortEnded ? (
             <Button disabled title="This cohort has ended">
               Cohort ended
             </Button>
           ) : (
-            <Button onClick={() => setSubmitOpen(true)}>Submit Work</Button>
+            <Button onClick={() => setSubmitOpen(true)}>Submit work</Button>
           )
         }
       />
 
       <Card className="p-6">
         <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary-strong shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-forge/10 flex items-center justify-center text-primary-strong shrink-0">
             <Icon className="h-5 w-5" />
           </div>
           <div className="min-w-0 flex-1">
@@ -130,7 +130,7 @@ const Page = () => {
       </Card>
 
       <div>
-        <SectionTitle className="mb-3">Your Submission</SectionTitle>
+        <SectionTitle className="mb-3">Your submission</SectionTitle>
         {submission ? (
           <Card className="flex items-center justify-between gap-4 p-5">
             <div className="flex min-w-0 items-center gap-3">
@@ -151,7 +151,7 @@ const Page = () => {
               size="sm"
               onClick={() => setDetailOpen(true)}
             >
-              View &amp; Respond
+              View and respond
             </Button>
           </Card>
         ) : (

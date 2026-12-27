@@ -28,7 +28,7 @@ const Page = () => {
     return (
       <PageContainer spacing="8">
         <PageHeader
-          title="Student Dashboard"
+          title="Student dashboard"
           description={error ? undefined : "Loading…"}
         />
         {error && <ErrorState what="your dashboard" onRetry={refetch} />}
@@ -43,7 +43,7 @@ const Page = () => {
   return (
     <PageContainer spacing="8">
       <PageHeader
-        title="Student Dashboard"
+        title="Student dashboard"
         description={
           cohort ? (
             <>

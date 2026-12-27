@@ -14,10 +14,10 @@ import type { StudentAnalytics as Analytics } from "@types";
 export type StudentAnalyticsProps = { analytics: Analytics };
 
 const STATUS_SEGMENTS = [
-  { key: "approved", label: "Approved", color: "bg-primary-strong" },
-  { key: "submitted", label: "In Review", color: "bg-sky-500" },
-  { key: "needsWork", label: "Needs Work", color: "bg-destructive" },
-  { key: "todo", label: "To Do", color: "bg-muted-foreground/30" },
+  { key: "approved", label: "Approved", color: "bg-leaf" },
+  { key: "submitted", label: "In review", color: "bg-panel-sky" },
+  { key: "needsWork", label: "Needs work", color: "bg-destructive" },
+  { key: "todo", label: "To do", color: "bg-muted-foreground/30" },
 ] as const;
 
 export const StudentAnalytics = ({ analytics }: StudentAnalyticsProps) => {
@@ -33,7 +33,7 @@ export const StudentAnalytics = ({ analytics }: StudentAnalyticsProps) => {
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
-            Task Status
+            Task status
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -79,7 +79,7 @@ export const StudentAnalytics = ({ analytics }: StudentAnalyticsProps) => {
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
-            By Task Type
+            By task type
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -105,7 +105,7 @@ export const StudentAnalytics = ({ analytics }: StudentAnalyticsProps) => {
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                     <div
-                      className="h-full bg-primary-strong"
+                      className="h-full bg-leaf"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

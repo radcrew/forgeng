@@ -52,7 +52,7 @@ export const StudentView = ({ dashboard }: StudentViewProps) => {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Pending Tasks
+              Pending tasks
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -67,7 +67,7 @@ export const StudentView = ({ dashboard }: StudentViewProps) => {
         <Card className={nextDeadline ? "border-primary-strong/50" : ""}>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Next Deadline
+              Next deadline
             </CardTitle>
           </CardHeader>
           <CardContent>

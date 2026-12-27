@@ -54,7 +54,7 @@ export const PaymentProgress = ({ monthlyPayment, stipendAmount }: PaymentProgre
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
             <Coins className="h-4 w-4" />
-            Monthly Stipend
+            Monthly stipend
             {stipendAmount && (
               <span className="text-xs font-semibold text-foreground">
                 ${stipendAmount} USD

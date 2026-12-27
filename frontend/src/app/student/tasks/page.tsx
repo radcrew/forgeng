@@ -230,43 +230,47 @@ const Page = () => {
                   isOverdue && "border-destructive/40",
                 )}
               >
-                <div className="flex items-center gap-4 p-5">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary-strong shrink-0">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <Link
-                      href={`/student/tasks/${task.id}`}
-                      className="block font-semibold truncate hover:underline"
-                    >
-                      {task.title}
-                    </Link>
-                    {task.description && (
-                      <p className="text-sm text-muted-foreground truncate mt-0.5">
-                        {task.description}
-                      </p>
-                    )}
-                    <div className="flex items-center gap-3 mt-2">
-                      <Badge variant="outline" className="capitalize text-xs">
-                        {task.type}
-                      </Badge>
-                      {task.dueDate && (
-                        <span
-                          className={cn(
-                            "text-xs flex items-center gap-1",
-                            isOverdue
-                              ? "text-destructive font-medium"
-                              : "text-muted-foreground",
-                          )}
-                        >
-                          <Clock className="h-3 w-3" />
-                          {isOverdue ? "Overdue · " : "Due "}
-                          {formatCalendarDate(task.dueDate)}
-                        </span>
+                {/* On phones the status drops under the text, so the title
+                    and the date keep the full width. */}
+                <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">
+                  <div className="flex min-w-0 flex-1 items-center gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-forge/10 flex items-center justify-center text-primary-strong shrink-0">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <Link
+                        href={`/student/tasks/${task.id}`}
+                        className="line-clamp-2 font-semibold hover:underline sm:block sm:truncate"
+                      >
+                        {task.title}
+                      </Link>
+                      {task.description && (
+                        <p className="text-sm text-muted-foreground truncate mt-0.5">
+                          {task.description}
+                        </p>
                       )}
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
+                        <Badge variant="outline" className="capitalize text-xs">
+                          {task.type}
+                        </Badge>
+                        {task.dueDate && (
+                          <span
+                            className={cn(
+                              "text-xs flex items-center gap-1 whitespace-nowrap",
+                              isOverdue
+                                ? "text-destructive font-medium"
+                                : "text-muted-foreground",
+                            )}
+                          >
+                            <Clock className="h-3 w-3" />
+                            {isOverdue ? "Overdue · " : "Due "}
+                            {formatCalendarDate(task.dueDate)}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-3 shrink-0 pl-14 sm:pl-0">
                     {submission ? (
                       <SubmissionStatusBadge status={submission.status} />
                     ) : cohortEnded ? (

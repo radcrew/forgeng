@@ -20,8 +20,8 @@ describe("StudentAnalytics", () => {
   it("renders each status count", () => {
     render(<StudentAnalytics analytics={make()} />);
     expect(screen.getByText("Approved")).toBeInTheDocument();
-    expect(screen.getByText("Needs Work")).toBeInTheDocument();
-    expect(screen.getByText("To Do")).toBeInTheDocument();
+    expect(screen.getByText("Needs work")).toBeInTheDocument();
+    expect(screen.getByText("To do")).toBeInTheDocument();
   });
 
   it("shows an empty state when there are no tasks", () => {

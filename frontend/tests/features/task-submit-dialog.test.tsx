@@ -31,7 +31,7 @@ describe("TaskSubmitDialog", () => {
   it("does not send an empty submission", async () => {
     render(<TaskSubmitDialog task={task} open onOpenChange={vi.fn()} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Submit Work" }));
+    await userEvent.click(screen.getByRole("button", { name: "Submit work" }));
 
     expect(
       screen.getByText("Add a repository link or a write-up."),
@@ -43,7 +43,7 @@ describe("TaskSubmitDialog", () => {
     render(<TaskSubmitDialog task={task} open onOpenChange={vi.fn()} />);
 
     await userEvent.type(screen.getByLabelText(/Repository URL/), "github.com/x/y");
-    await userEvent.click(screen.getByRole("button", { name: "Submit Work" }));
+    await userEvent.click(screen.getByRole("button", { name: "Submit work" }));
 
     expect(
       screen.getByText("Enter a full link that starts with https://"),
@@ -58,7 +58,7 @@ describe("TaskSubmitDialog", () => {
       screen.getByLabelText(/Repository URL/),
       "https://github.com/x/y",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Submit Work" }));
+    await userEvent.click(screen.getByRole("button", { name: "Submit work" }));
 
     expect(createSubmission).toHaveBeenCalledWith(5, {
       content: undefined,
@@ -72,7 +72,7 @@ describe("TaskSubmitDialog", () => {
     render(<TaskSubmitDialog task={task} open onOpenChange={vi.fn()} />);
     fillWriteUp();
 
-    const submit = screen.getByRole("button", { name: "Submit Work" });
+    const submit = screen.getByRole("button", { name: "Submit work" });
     fireEvent.click(submit);
     fireEvent.click(submit);
 
@@ -93,7 +93,7 @@ describe("TaskSubmitDialog", () => {
     );
     fillWriteUp();
 
-    fireEvent.click(screen.getByRole("button", { name: "Submit Work" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit work" }));
 
     await waitFor(() => expect(onSubmitted).toHaveBeenCalledWith(created));
   });

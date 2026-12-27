@@ -21,6 +21,6 @@ export const ClickableCard = ({
     )}
     onClick={onClick}
   >
-    <div className="flex items-center gap-4 p-5">{children}</div>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 p-5">{children}</div>
   </Card>
 );
