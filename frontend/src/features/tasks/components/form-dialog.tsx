@@ -106,10 +106,10 @@ export const TaskFormDialog = ({
     <FormDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={isEdit ? "Edit Task" : "Create Task"}
+      title={isEdit ? "Edit task" : "Create task"}
       actions={{
         onSubmit: handleSave,
-        submitLabel: isEdit ? "Save Changes" : "Create Task",
+        submitLabel: isEdit ? "Save changes" : "Create task",
         isLoading: isSaving,
         submitDisabled: !title.trim(),
       }}
@@ -224,7 +224,7 @@ export const TaskFormDialog = ({
               </p>
             )}
           </FormField>
-          <FormField label="Due Date" error={errors.dueDate}>
+          <FormField label="Due date" error={errors.dueDate}>
             <DateInput
               value={dueDate}
               aria-invalid={!!errors.dueDate}

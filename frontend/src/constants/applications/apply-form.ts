@@ -16,6 +16,13 @@ import {
 export const WALLET_CHAINS = ["evm", "solana", "tron"] as const;
 export type WalletChain = (typeof WALLET_CHAINS)[number];
 
+/** The network names admins see next to a saved wallet address. */
+export const WALLET_CHAIN_LABELS: Record<string, string> = {
+  evm: "EVM",
+  solana: "Solana",
+  tron: "Tron",
+};
+
 const ADDRESS_MESSAGES: Record<WalletChain, string> = {
   // The wizard shows this network as BSC, so the message matches.
   evm: "Enter a valid BSC address (0x + 40 hex characters)",

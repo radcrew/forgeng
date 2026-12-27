@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 interface PageHeaderProps {
   title: string;
   description?: ReactNode;
-  /** Primary actions (e.g. "New Cohort" button) aligned to the right on md+. */
+  /** Primary actions (e.g. "New cohort" button) aligned to the right on md+. */
   actions?: ReactNode;
 }
 

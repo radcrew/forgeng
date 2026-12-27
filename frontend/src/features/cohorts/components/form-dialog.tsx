@@ -121,10 +121,10 @@ export const CohortFormDialog = ({
     <FormDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={isEdit ? "Edit Cohort" : "Create Cohort"}
+      title={isEdit ? "Edit cohort" : "Create cohort"}
       actions={{
         onSubmit: () => void handleSave(),
-        submitLabel: isEdit ? "Save Changes" : "Create",
+        submitLabel: isEdit ? "Save changes" : "Create",
         isLoading: isSaving,
         submitDisabled: !name.trim(),
       }}
@@ -196,7 +196,7 @@ export const CohortFormDialog = ({
           </FormField>
         </FormGrid>
         <FormGrid>
-          <FormField label="Start Date">
+          <FormField label="Start date">
             <DateInput
               value={startDate}
               onChange={(e) => {
@@ -205,7 +205,7 @@ export const CohortFormDialog = ({
               }}
             />
           </FormField>
-          <FormField label="End Date" error={errors.endDate}>
+          <FormField label="End date" error={errors.endDate}>
             <DateInput
               value={endDate}
               min={startDate || undefined}

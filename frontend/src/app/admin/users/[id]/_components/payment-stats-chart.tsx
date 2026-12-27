@@ -58,7 +58,7 @@ export function PaymentStatsChart({ stats }: { stats: MonthlyPaymentStat[] }) {
                 key={`${payment.paidAt}-${i}`}
                 className="ml-[64px] flex items-center gap-2 flex-wrap"
               >
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary-strong">
+                <span className="inline-flex items-center gap-1 rounded-full bg-leaf/15 px-2 py-0.5 text-[11px] font-medium text-leaf-deep">
                   {payment.amount} {payment.currency} paid
                 </span>
                 {payment.txLink && isSafeHref(payment.txLink) && (

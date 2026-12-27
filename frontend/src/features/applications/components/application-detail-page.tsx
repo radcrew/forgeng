@@ -38,7 +38,7 @@ export const ApplicationDetailPage = ({ id }: ApplicationDetailPageProps) => {
           href="/admin/applications"
           className="text-sm text-muted-foreground hover:text-foreground mb-4 inline-block"
         >
-          ← Back to Applications
+          ← Back to applications
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="u-display text-2xl">
@@ -55,7 +55,7 @@ export const ApplicationDetailPage = ({ id }: ApplicationDetailPageProps) => {
       {application.videoUrl && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Video Introduction</CardTitle>
+            <CardTitle className="text-base">Video introduction</CardTitle>
           </CardHeader>
           <CardContent>
             <video

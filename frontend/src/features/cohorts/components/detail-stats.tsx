@@ -37,7 +37,7 @@ export const CohortDetailStats = ({
     />
     <StatCard
       icon={<ClipboardList className="h-4 w-4" />}
-      label="Pending Reviews"
+      label="Pending reviews"
       value={`${pendingReviews}`}
     />
   </div>

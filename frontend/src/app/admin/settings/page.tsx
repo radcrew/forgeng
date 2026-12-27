@@ -62,7 +62,7 @@ const SettingsForm = ({ settings, onSaved }: SettingsFormProps) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Monthly Stipend Amounts (USD)</CardTitle>
+        <CardTitle className="text-base">Monthly stipend amounts (USD)</CardTitle>
         <CardDescription>
           Set the default stipend for each month of a student&apos;s program.
           These appear as presets when recording a payment.

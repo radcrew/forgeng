@@ -116,7 +116,7 @@ describe("admin user detail page", () => {
     ).toBeInTheDocument();
     expect(screen.queryByText("Loading user…")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "← Back to Users" }),
+      screen.getByRole("link", { name: "← Back to users" }),
     ).toHaveAttribute("href", "/admin/users");
   });
 

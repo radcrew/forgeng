@@ -144,7 +144,7 @@ export const Enrollments = ({
                     <span className="flex items-center gap-2 flex-wrap">
                       {e.user?.name ?? e.user?.email ?? "Unknown"}
                       {incomplete && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-forge/10 px-2 py-0.5 text-[11px] font-medium text-forge-deep">
                           <AlertTriangle className="h-3 w-3" />
                           Incomplete profile
                         </span>
@@ -196,7 +196,7 @@ export const Enrollments = ({
         {isFull && (
           <>
             <Separator />
-            <p className="text-sm text-amber-700 dark:text-amber-400">
+            <p className="text-sm text-forge-deep">
               This cohort is full. Raise its capacity to add more students.
             </p>
           </>

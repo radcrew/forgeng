@@ -63,7 +63,7 @@ describe("ReviewSheet", () => {
 
   it("shows the leave-feedback section for a submitted submission", () => {
     render(<ReviewSheet submission={makeSubmission()} open onClose={vi.fn()} />);
-    expect(screen.getByText("Leave Feedback")).toBeInTheDocument();
+    expect(screen.getByText("Leave feedback")).toBeInTheDocument();
   });
 
   it("hides the leave-feedback section once approved", () => {
@@ -74,7 +74,7 @@ describe("ReviewSheet", () => {
         onClose={vi.fn()}
       />,
     );
-    expect(screen.queryByText("Leave Feedback")).not.toBeInTheDocument();
+    expect(screen.queryByText("Leave feedback")).not.toBeInTheDocument();
   });
 
   it("disables submit until feedback text is entered", () => {

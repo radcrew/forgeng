@@ -1,11 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
+import { WALLET_CHAIN_LABELS } from "@constants/applications";
 import { CopyButton } from "./copy-button";
-
-const CHAIN_LABELS: Record<string, string> = {
-  evm: "EVM",
-  solana: "Solana",
-  tron: "Tron",
-};
 
 export type ApplicationWalletsCardProps = {
   wallets: Array<{ chain: string; address: string }>;
@@ -17,13 +12,13 @@ export function ApplicationWalletsCard({ wallets }: ApplicationWalletsCardProps)
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Wallet Addresses</CardTitle>
+        <CardTitle className="text-base">Wallet addresses</CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">
         {wallets.map((w, i) => (
           <div key={i} className="space-y-0.5">
             <p className="text-xs font-medium text-muted-foreground">
-              {CHAIN_LABELS[w.chain] ?? w.chain}
+              {WALLET_CHAIN_LABELS[w.chain] ?? w.chain}
             </p>
             <div className="flex items-center">
               <span className="font-mono text-xs break-all">{w.address}</span>

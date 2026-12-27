@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ApplicationStatusView } from "./status-view";
 
 export const metadata: Metadata = {
-  title: "Application Status",
+  title: "Application status",
   robots: {
     index: false,
     follow: false,

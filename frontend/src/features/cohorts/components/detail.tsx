@@ -28,7 +28,7 @@ const backLink = (
     href="/admin/cohorts"
     className="text-sm text-muted-foreground hover:text-foreground inline-block"
   >
-    ← Back to Cohorts
+    ← Back to cohorts
   </Link>
 );
 

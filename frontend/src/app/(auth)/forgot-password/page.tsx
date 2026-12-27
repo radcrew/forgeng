@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ForgotPasswordView } from "./forgot-password-view";
 
 export const metadata: Metadata = {
-  title: "Reset Your Password",
+  title: "Reset your password",
   description: "Request a link to reset your Forgeng account password.",
   robots: {
     index: false,

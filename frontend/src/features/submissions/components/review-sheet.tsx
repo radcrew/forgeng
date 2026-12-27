@@ -102,7 +102,7 @@ export const ReviewSheet = ({
 
       {feedback.length > 0 && (
         <div className="space-y-3">
-          <SectionTitle>Previous Feedback</SectionTitle>
+          <SectionTitle>Previous feedback</SectionTitle>
           {feedback.map((fb) => (
             <FeedbackCard
               key={fb.id}
@@ -117,7 +117,7 @@ export const ReviewSheet = ({
 
       {submission.status === "submitted" && (
         <div className="space-y-4">
-          <SectionTitle>Leave Feedback</SectionTitle>
+          <SectionTitle>Leave feedback</SectionTitle>
           <VerdictPicker value={verdict} onChange={setVerdict} />
           <FormField label="Feedback" htmlFor="feedback">
             <Textarea
@@ -148,7 +148,7 @@ export const ReviewSheet = ({
           >
             {isSubmitting
               ? "Submitting..."
-              : `Submit — ${verdict === "approved" ? "Approved" : "Needs Work"}`}
+              : `Submit — ${verdict === "approved" ? "Approved" : "Needs work"}`}
           </Button>
         </div>
       )}

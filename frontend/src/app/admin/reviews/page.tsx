@@ -50,7 +50,7 @@ const Page = () => {
   return (
     <PageContainer>
       <PageHeader
-        title="Review Queue"
+        title="Review queue"
         description="Review student submissions and leave feedback."
       />
 
@@ -95,9 +95,10 @@ const Page = () => {
               key={sub.id}
               onClick={() => setSelectedId(sub.id)}
             >
-              <div className="flex-1 min-w-0">
+              {/* A full line on phones, so the title is not squeezed by the status. */}
+              <div className="min-w-0 flex-1 basis-full sm:basis-0">
                 <p className="font-semibold truncate">
-                  {sub.task?.title ?? "Unknown Task"}
+                  {sub.task?.title ?? "Unknown task"}
                 </p>
                 <p className="text-sm text-muted-foreground mt-0.5 truncate">
                   {sub.user?.name ?? sub.user?.email}

@@ -60,7 +60,7 @@ export const AdminView = ({ dashboard }: AdminViewProps) => (
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <ClipboardList className="h-4 w-4" />
-              Pending Reviews
+              Pending reviews
             </CardTitle>
           </CardHeader>
           <CardContent>

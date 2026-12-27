@@ -84,7 +84,7 @@ export function ApplicationReviewPanel({
         </div>
 
         <div className="space-y-1.5">
-          <p className="text-sm font-medium">Reviewer Note</p>
+          <p className="text-sm font-medium">Reviewer note</p>
           <Textarea
             placeholder="Internal notes…"
             rows={3}

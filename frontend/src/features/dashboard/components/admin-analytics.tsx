@@ -76,12 +76,12 @@ export const AdminAnalytics = ({ dashboard }: AdminAnalyticsProps) => {
               {
                 label: "Accepted",
                 value: applicationStats.accepted,
-                color: "bg-primary-strong",
+                color: "bg-leaf",
               },
               {
                 label: "Pending",
                 value: applicationStats.pending,
-                color: "bg-amber-500",
+                color: "bg-panel-amber",
               },
               {
                 label: "Rejected",
@@ -107,15 +107,15 @@ export const AdminAnalytics = ({ dashboard }: AdminAnalyticsProps) => {
               {
                 label: "Approved",
                 value: submissionBreakdown.approved,
-                color: "bg-primary-strong",
+                color: "bg-leaf",
               },
               {
-                label: "In Review",
+                label: "In review",
                 value: submissionBreakdown.submitted,
-                color: "bg-sky-500",
+                color: "bg-panel-sky",
               },
               {
-                label: "Needs Work",
+                label: "Needs work",
                 value: submissionBreakdown.needsWork,
                 color: "bg-destructive",
               },

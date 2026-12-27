@@ -62,7 +62,7 @@ export function ApplicationContent({ application }: ApplicationContentProps) {
       )}
       {hasSocialLinks && (
         <div>
-          <SectionTitle className="mb-2">Social Profiles</SectionTitle>
+          <SectionTitle className="mb-2">Social profiles</SectionTitle>
           <div className="space-y-2 text-sm">
             {SOCIAL_LINKS.filter(({ key }) => !!application[key]).map(
               ({ key, label }) => (

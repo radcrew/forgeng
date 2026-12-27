@@ -6,6 +6,7 @@ import { SectionTitle } from "@components/common";
 import { ErrorState } from "@components/shared";
 import { Button } from "@components/ui/button";
 import { Skeleton } from "@components/ui/skeleton";
+import { WALLET_CHAIN_LABELS } from "@constants/applications";
 
 export type WalletSectionProps = {
   /** Undefined until the payment info has loaded. */
@@ -57,7 +58,9 @@ export const WalletSection = ({
       <div className="space-y-3">
         {wallets.map((w) => (
           <div key={w.chain}>
-            <p className="text-xs font-medium capitalize">{w.chain}</p>
+            <p className="text-xs font-medium">
+              {WALLET_CHAIN_LABELS[w.chain] ?? w.chain}
+            </p>
             <p className="text-xs text-muted-foreground font-mono break-all mt-0.5">
               {w.address}
             </p>

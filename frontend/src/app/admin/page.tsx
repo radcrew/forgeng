@@ -10,7 +10,7 @@ const Page = () => {
     return (
       <PageContainer spacing="8">
         <PageHeader
-          title="Admin Dashboard"
+          title="Admin dashboard"
           description="Platform overview and recent activity."
         />
         <p className="text-sm text-muted-foreground">Loading dashboard…</p>
@@ -21,7 +21,7 @@ const Page = () => {
   return (
     <PageContainer spacing="8">
       <PageHeader
-        title="Admin Dashboard"
+        title="Admin dashboard"
         description="Platform overview and recent activity."
       />
       <AdminView dashboard={dashboard} />

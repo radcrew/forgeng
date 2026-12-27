@@ -16,7 +16,7 @@ export const CohortStudentProgressRow = ({
     <Card>
       <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         <div className="flex flex-1 items-center gap-3 min-w-0">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary-strong">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-primary-strong">
             {progress.name[0]?.toUpperCase() ?? "?"}
           </div>
           <div className="min-w-0">
@@ -41,7 +41,7 @@ export const CohortStudentProgressRow = ({
               <span title="Awaiting review">{progress.submitted} ⏳</span>
             )}
             {progress.needsWork > 0 && (
-              <span className="text-amber-600" title="Needs work">
+              <span className="text-destructive" title="Needs work">
                 {progress.needsWork} ✎
               </span>
             )}

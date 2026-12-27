@@ -9,6 +9,7 @@ export {
   APPLICATION_STEP_SLUGS,
   isApplicationStepSlug,
   WALLET_CHAINS,
+  WALLET_CHAIN_LABELS,
   type ApplicationFormValues,
   type ApplicationStepSlug,
   type WalletChain,

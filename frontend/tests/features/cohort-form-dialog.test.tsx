@@ -49,7 +49,7 @@ afterEach(() => {
 describe("cohort FormDialog", () => {
   it("disables create submit until a name is entered", async () => {
     render(<FormDialog open onOpenChange={vi.fn()} />);
-    expect(screen.getByText("Create Cohort")).toBeInTheDocument();
+    expect(screen.getByText("Create cohort")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Create" })).toBeDisabled();
 
     await userEvent.type(
@@ -80,8 +80,8 @@ describe("cohort FormDialog", () => {
   it("edits an existing cohort via updateCohort", async () => {
     render(<FormDialog cohort={makeCohort()} open onOpenChange={vi.fn()} />);
 
-    expect(screen.getByText("Edit Cohort")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    expect(screen.getByText("Edit cohort")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(updateCohort).toHaveBeenCalledWith(
       3,
@@ -96,7 +96,7 @@ describe("cohort FormDialog", () => {
       screen.getByLabelText("Slack channel ID (optional)"),
       " C0123ABCD ",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(updateCohort).toHaveBeenCalledWith(
       3,
@@ -116,7 +116,7 @@ describe("cohort FormDialog", () => {
     const field = screen.getByLabelText("Slack channel ID (optional)");
     expect(field).toHaveValue("C0123ABCD");
     await userEvent.clear(field);
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     // It asks first, because the students are taken out of the channel.
     expect(updateCohort).not.toHaveBeenCalled();
@@ -145,7 +145,7 @@ describe("cohort FormDialog", () => {
     );
 
     await userEvent.clear(screen.getByLabelText("Slack channel ID (optional)"));
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
     const confirm = await screen.findByRole("dialog", {
       name: "Remove the Slack channel?",
     });
@@ -175,7 +175,7 @@ describe("cohort FormDialog", () => {
     const field = screen.getByLabelText("Slack channel ID (optional)");
     await userEvent.clear(field);
     await userEvent.type(field, "C0999WXYZ");
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(updateCohort).toHaveBeenCalledWith(
       3,
@@ -187,7 +187,7 @@ describe("cohort FormDialog", () => {
     // The page was loaded before the background channel was saved.
     render(<FormDialog cohort={makeCohort()} open onOpenChange={vi.fn()} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     const [, payload] = updateCohort.mock.calls[0] as [number, object];
     expect(payload).not.toHaveProperty("slackChannelId");
@@ -200,7 +200,7 @@ describe("cohort FormDialog", () => {
       screen.getByLabelText("Slack channel ID (optional)"),
       "#spring-cohort",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(
       screen.getByText(/Use the channel ID, for example C0123ABCD/),
@@ -257,7 +257,7 @@ describe("cohort FormDialog", () => {
     const capacity = screen.getByLabelText("Capacity");
     await userEvent.clear(capacity);
     await userEvent.type(capacity, "4");
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(screen.getByText(/5 students are already enrolled/)).toBeInTheDocument();
     expect(updateCohort).not.toHaveBeenCalled();
@@ -275,7 +275,7 @@ describe("cohort FormDialog", () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(
       screen.getByText("The end date must be on or after the start date."),

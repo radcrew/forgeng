@@ -182,7 +182,7 @@ export default function UserDetailPage({
             href="/admin/users"
             className="text-sm text-muted-foreground hover:text-foreground inline-block"
           >
-            ← Back to Users
+            ← Back to users
           </Link>
           {notFound ? (
             <EmptyState
@@ -216,7 +216,7 @@ export default function UserDetailPage({
           href="/admin/users"
           className="text-sm text-muted-foreground hover:text-foreground inline-block"
         >
-          ← Back to Users
+          ← Back to users
         </Link>
 
         {/* Header */}
@@ -237,9 +237,9 @@ export default function UserDetailPage({
         </div>
 
         {profileIncomplete && (
-          <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-900/50 dark:bg-amber-950/30">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-            <p className="text-sm text-amber-800 dark:text-amber-300">
+          <div className="flex items-start gap-3 rounded-2xl border border-forge/20 bg-glow/40 px-4 py-3">
+            <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-forge-deep" />
+            <p className="text-sm text-graphite">
               This student has not completed their profile. Do not approve them
               for a cohort or assign tasks until all profile fields are filled
               in.
@@ -249,7 +249,7 @@ export default function UserDetailPage({
 
         <Separator />
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Left column */}
           <div className="space-y-6">
             <RoleControl
@@ -359,7 +359,7 @@ export default function UserDetailPage({
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-medium">
-                  Monthly Payment
+                  Monthly payment
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-5">
@@ -449,7 +449,7 @@ export default function UserDetailPage({
       >
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Record Payment</DialogTitle>
+            <DialogTitle>Record payment</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-2">

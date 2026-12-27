@@ -52,10 +52,10 @@ afterEach(() => {
 describe("task FormDialog", () => {
   it("renders the create submit disabled until title and cohort", () => {
     render(<FormDialog open onOpenChange={vi.fn()} />);
-    // Both the dialog title and the submit button read "Create Task"; assert
+    // Both the dialog title and the submit button read "Create task"; assert
     // the button (which also confirms create mode) and its disabled state.
     expect(
-      screen.getByRole("button", { name: "Create Task" }),
+      screen.getByRole("button", { name: "Create task" }),
     ).toBeDisabled();
   });
 
@@ -65,7 +65,7 @@ describe("task FormDialog", () => {
       screen.getByPlaceholderText("Task title..."),
       "New task",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Create Task" }));
+    await userEvent.click(screen.getByRole("button", { name: "Create task" }));
 
     expect(screen.getByText("Select a cohort.")).toBeInTheDocument();
     expect(createTask).not.toHaveBeenCalled();
@@ -76,7 +76,7 @@ describe("task FormDialog", () => {
     await userEvent.type(screen.getByPlaceholderText("Task title..."), "   ");
 
     expect(
-      screen.getByRole("button", { name: "Create Task" }),
+      screen.getByRole("button", { name: "Create task" }),
     ).toBeDisabled();
   });
 
@@ -85,7 +85,7 @@ describe("task FormDialog", () => {
     const input = screen.getByPlaceholderText("Task title...");
     await userEvent.clear(input);
     await userEvent.type(input, "  Build a CLI  ");
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(updateTask).toHaveBeenCalledWith(
       5,
@@ -105,8 +105,8 @@ describe("task FormDialog", () => {
       />,
     );
 
-    expect(screen.getByText("Edit Task")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    expect(screen.getByText("Edit task")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(updateTask).toHaveBeenCalledWith(
       5,
@@ -130,7 +130,7 @@ describe("task FormDialog", () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(
       screen.queryByText("Add a due date before publishing."),
@@ -150,7 +150,7 @@ describe("task FormDialog", () => {
     expect(
       screen.queryByText("Add a due date before publishing."),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save Changes" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled();
   });
 
   it("locks the cohort when editing a task", () => {
@@ -172,7 +172,7 @@ describe("task FormDialog", () => {
     updateTask.mockRejectedValue(new Error("nope"));
     render(<FormDialog task={makeTask()} open onOpenChange={vi.fn()} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() => expect(toastError).toHaveBeenCalled());
   });
