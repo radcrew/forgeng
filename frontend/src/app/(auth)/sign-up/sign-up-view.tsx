@@ -59,7 +59,7 @@ export const SignUpView = () => {
     <AuthCard>
       <AuthCard.Header
         title="Create your account"
-        description="Already applied? Sign in to track your status."
+        description={"Already applied? Sign\u00a0in to track your status."}
       />
       <AuthCard.Content
         oauthLabel="Sign up"
