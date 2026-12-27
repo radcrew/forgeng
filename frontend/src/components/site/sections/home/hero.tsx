@@ -21,7 +21,7 @@ export function Hero() {
     <section className="relative isolate pt-12 sm:pt-16 lg:pt-20">
       {/* The flowing forge colors reach up behind the header and fade into the page. */}
       <Glow color="amber" className="-top-32 left-1/2 h-[34rem] w-[min(64rem,100%)] -translate-x-1/2" />
-      <MeshGradient className="inset-x-0 -top-28 h-[50rem] w-full mask-b-from-50% sm:-top-32 lg:h-[54rem]" />
+      <MeshGradient className="inset-x-0 -top-28 h-[50rem] w-full mask-b-from-75% sm:-top-32 lg:h-[49rem]" />
       <Glow color="rose" className="top-[48rem] -right-40 h-[30rem] w-[30rem]" />
       <Drift shape="ring" size={8} depth="far" className="top-28 left-[6%]" />
       <Drift shape="rivet" size={2.5} delay={4} className="top-64 right-[9%]" />

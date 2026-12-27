@@ -826,6 +826,6 @@ p {
    and intros of a few lines. Balanced lines suit it better than pretty ones,
    and they never leave one word alone on the last line. Browsers balance up
    to about six lines and wrap longer text normally. */
-.s-site :is(p, dd, li) {
+.s-site :is(p, dt, dd, li) {
   text-wrap: balance;
 }

@@ -92,11 +92,6 @@ export function FaqLibrary() {
               </section>
             ))}
 
-            {/* Always in the page, so screen readers announce each change of the results. */}
-            <p role="status" className="sr-only">
-              {words ? `${found} ${found === 1 ? "question matches" : "questions match"} your search.` : ""}
-            </p>
-
             {topics.length === 0 && (
               <p className="rounded-[2rem] bg-white/80 p-8 text-lg leading-relaxed text-graphite">
                 No question matches &ldquo;{query.trim()}&rdquo;. Write to us at{" "}
@@ -108,6 +103,12 @@ export function FaqLibrary() {
             )}
           </div>
         </div>
+
+        {/* Always in the page, so screen readers announce each change of the results.
+            It sits outside the list, so it adds no space after the last topic. */}
+        <p role="status" className="sr-only">
+          {words ? `${found} ${found === 1 ? "question matches" : "questions match"} your search.` : ""}
+        </p>
       </Container>
     </Section>
   );

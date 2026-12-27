@@ -96,14 +96,6 @@ export const CREDENTIALS: Credential[] = [
   { issuer: "Google Cloud", name: "Professional Cloud Architect", image: "/site/badges/gcp-cloud-architect.png" },
 ];
 
-/** The circle that keeps the forge running, from one cohort to the next. */
-export const GIVE_BACK_LOOP = [
-  { title: "Forged", text: "Trained on real work" },
-  { title: "Hired", text: "A first role, then senior" },
-  { title: "Give back", text: "Fund a seat or mentor" },
-  { title: "Forge the next", text: "Choose and review a new cohort" },
-];
-
 export interface ForgeStep {
   name: string;
   text: string;

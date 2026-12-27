@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 
-import { Accent, ButtonLink, Container, Drift, Glow, Section, SectionHeading, ToptalBadge } from "@components/site/ui";
-import { CREDENTIALS, GIVE_BACK_LOOP, OUTCOMES, type Achievement } from "@constants/site";
+import { Accent, Container, Drift, Glow, Section, SectionHeading, ToptalBadge } from "@components/site/ui";
+import { CREDENTIALS, OUTCOMES, type Achievement } from "@constants/site";
 
 // The career ladder beside the senior engineers number. Each rung is taller,
 // and the top one is lit in the forge color.
@@ -74,9 +73,8 @@ function StatVisual({ visual }: { visual: Achievement["visual"] }) {
 
 /**
  * The high point of the page: what students become. It stays on the cream
- * page and carries on from the colored step panels above: the numbers, each
- * with a badge or picture, and the circle of giving back that keeps the forge
- * running.
+ * page and carries on from the colored step panels above, with four numbers,
+ * each beside a badge or picture.
  */
 export function Outcomes() {
   return (
@@ -89,7 +87,6 @@ export function Outcomes() {
       <Container size="wide">
         <SectionHeading
           align="center"
-          eyebrow="After the forge"
           title={
             <>
               Forged here. <Accent>Trusted everywhere.</Accent>
@@ -98,7 +95,7 @@ export function Outcomes() {
           intro="Graduates leave with shipped work, senior references, and recognized certifications. Some of them come back to forge the next cohort."
         />
 
-        <dl className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-2">
+        <dl className="mt-14 grid gap-4 sm:gap-5 xl:grid-cols-2">
           {OUTCOMES.map((item) => (
             <div
               key={item.label}
@@ -114,35 +111,6 @@ export function Outcomes() {
           ))}
         </dl>
 
-        {/* The circle of giving back, in one contained dark panel. */}
-        <article className="s-on-dark relative mt-4 overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-paper sm:mt-5 sm:px-12 sm:py-20">
-          <div className="relative mx-auto max-w-2xl">
-            <p className="s-eyebrow text-white/55">Passed forward</p>
-            <h3 className="u-display mt-5 text-4xl leading-[1.04] sm:text-5xl">
-              Forged here, now <Accent>forging others.</Accent>
-            </h3>
-            <p className="mt-5 text-lg leading-relaxed text-white/70">
-              Graduates fund seats, mentor, and choose the next cohort. The forge runs on the people
-              it made.
-            </p>
-          </div>
-          <ol className="relative mx-auto mt-10 flex max-w-4xl flex-col items-center justify-center gap-3 sm:grid sm:max-w-md sm:grid-cols-2 sm:justify-items-center lg:flex lg:max-w-4xl lg:flex-row">
-            {GIVE_BACK_LOOP.map((stage, index) => (
-              <li key={stage.title} className="flex items-center gap-3">
-                <span className="flex items-center gap-2.5 rounded-full bg-white/10 py-2 pr-4 pl-2 text-sm font-semibold">
-                  <span className="u-nums flex h-7 w-7 items-center justify-center rounded-full bg-forge text-ink">{index + 1}</span>
-                  {stage.title}
-                </span>
-                {index < GIVE_BACK_LOOP.length - 1 && (
-                  <ArrowRight aria-hidden="true" className="hidden h-4 w-4 text-forge lg:block" />
-                )}
-              </li>
-            ))}
-          </ol>
-          <ButtonLink href="/about" variant="light" arrow className="relative mt-10">
-            Meet the people who run it
-          </ButtonLink>
-        </article>
       </Container>
     </Section>
   );
