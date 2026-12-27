@@ -50,41 +50,47 @@ export const TaskRow = ({
 
   return (
     <Card>
-      <div className="flex items-center gap-4 p-5">
-        <div className="w-9 h-9 rounded-lg bg-forge/10 flex items-center justify-center text-primary-strong shrink-0">
-          <Icon className="h-4 w-4" />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="font-semibold truncate">{task.title}</p>
-          {task.description && (
-            <p className="text-sm text-muted-foreground truncate">
-              {task.description}
+      {/* On phones the status and actions drop under the text, so the title
+          keeps the full width. */}
+      <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
+          <div className="w-9 h-9 rounded-lg bg-forge/10 flex items-center justify-center text-primary-strong shrink-0">
+            <Icon className="h-4 w-4" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="line-clamp-2 font-semibold sm:truncate">
+              {task.title}
             </p>
-          )}
-          <div className="flex items-center gap-3 mt-1">
-            {cohortName && (
-              <span className="text-xs font-medium text-foreground">
-                {cohortName}
-              </span>
+            {task.description && (
+              <p className="text-sm text-muted-foreground truncate">
+                {task.description}
+              </p>
             )}
-            <Badge variant="outline" className="text-xs capitalize">
-              {task.type}
-            </Badge>
-            {task.dueDate && (
-              <span className="text-xs text-muted-foreground">
-                Due {formatCalendarDate(task.dueDate)}
-              </span>
-            )}
-            {task.submissionCount > 0 && (
-              <span className="text-xs text-muted-foreground">
-                {task.submissionCount === 1
-                  ? "1 submission"
-                  : `${task.submissionCount} submissions`}
-              </span>
-            )}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+              {cohortName && (
+                <span className="text-xs font-medium text-foreground">
+                  {cohortName}
+                </span>
+              )}
+              <Badge variant="outline" className="text-xs capitalize">
+                {task.type}
+              </Badge>
+              {task.dueDate && (
+                <span className="whitespace-nowrap text-xs text-muted-foreground">
+                  Due {formatCalendarDate(task.dueDate)}
+                </span>
+              )}
+              {task.submissionCount > 0 && (
+                <span className="text-xs text-muted-foreground">
+                  {task.submissionCount === 1
+                    ? "1 submission"
+                    : `${task.submissionCount} submissions`}
+                </span>
+              )}
+            </div>
           </div>
         </div>
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-3 shrink-0 pl-13 sm:pl-0">
           <Badge
             variant={task.status === "published" ? "default" : "secondary"}
             className="capitalize"

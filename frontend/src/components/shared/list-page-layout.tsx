@@ -122,9 +122,9 @@ export const ListPageLayout = <
             )}
 
             {total > 0 && (
-                <div className="flex items-center justify-between gap-4 pt-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-2">
                     <div className="flex items-center gap-2">
-                        <span className="text-sm text-muted-foreground">Per page</span>
+                        <span className="whitespace-nowrap text-sm text-muted-foreground">Per page</span>
                         <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                             <SelectTrigger className="h-8 w-[72px]">
                                 <SelectValue />
@@ -148,7 +148,7 @@ export const ListPageLayout = <
                             <ChevronLeft className="h-4 w-4" />
                             Previous
                         </Button>
-                        <span className="text-sm text-muted-foreground">
+                        <span className="whitespace-nowrap text-sm text-muted-foreground">
                             Page {page} of {totalPages}
                         </span>
                         <Button
