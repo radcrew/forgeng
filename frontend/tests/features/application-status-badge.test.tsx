@@ -6,14 +6,14 @@ import { ApplicationStatusBadge as StatusBadge } from "@features/applications/co
 describe("application StatusBadge", () => {
   it("renders the humanized status label", () => {
     render(<StatusBadge status="pending" />);
-    expect(screen.getByText("pending")).toBeInTheDocument();
+    expect(screen.getByText("Pending")).toBeInTheDocument();
   });
 
   it("renders each application status", () => {
     const { rerender } = render(<StatusBadge status="accepted" />);
-    expect(screen.getByText("accepted")).toBeInTheDocument();
+    expect(screen.getByText("Accepted")).toBeInTheDocument();
 
     rerender(<StatusBadge status="rejected" />);
-    expect(screen.getByText("rejected")).toBeInTheDocument();
+    expect(screen.getByText("Rejected")).toBeInTheDocument();
   });
 });

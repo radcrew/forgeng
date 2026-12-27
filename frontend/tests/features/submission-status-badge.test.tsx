@@ -6,7 +6,7 @@ import { SubmissionStatusBadge as StatusBadge } from "@features/submissions/comp
 describe("submission StatusBadge", () => {
   it("renders the humanized status label", () => {
     render(<StatusBadge status="needs_work" />);
-    expect(screen.getByText("needs work")).toBeInTheDocument();
+    expect(screen.getByText("Needs work")).toBeInTheDocument();
   });
 
   it("shows a leading icon for an approved submission by default", () => {

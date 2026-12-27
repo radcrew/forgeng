@@ -6,7 +6,7 @@ export const SUBMISSION_STATUS_FILTER_TABS: LabeledValue<SubmissionStatusFilter>
   [
     { value: "submitted", label: "Pending" },
     { value: "approved", label: "Approved" },
-    { value: "needs_work", label: "Needs Work" },
+    { value: "needs_work", label: "Needs work" },
     { value: "all", label: "All" },
   ];
 
@@ -14,7 +14,7 @@ export const SUBMISSION_STATUS_FILTER_TABS: LabeledValue<SubmissionStatusFilter>
 export const STUDENT_SUBMISSION_FILTER_TABS: LabeledValue<SubmissionStatusFilter>[] =
   [
     { value: "all", label: "All" },
-    { value: "needs_work", label: "Needs Work" },
+    { value: "needs_work", label: "Needs work" },
     { value: "submitted", label: "Pending" },
     { value: "approved", label: "Approved" },
   ];

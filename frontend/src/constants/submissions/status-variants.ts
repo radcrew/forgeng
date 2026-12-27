@@ -2,9 +2,9 @@ import type { SubmissionStatus } from "@types";
 
 export const SUBMISSION_STATUS_VARIANT: Record<
   SubmissionStatus,
-  "default" | "secondary" | "destructive"
+  "success" | "secondary" | "destructive"
 > = {
   submitted: "secondary",
-  approved: "default",
+  approved: "success",
   needs_work: "destructive",
 };

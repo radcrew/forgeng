@@ -14,7 +14,7 @@ describe("VerdictPicker", () => {
     expect(onChange).toHaveBeenCalledWith("approved");
   });
 
-  it("calls onChange with 'needs_work' when Needs Work is clicked", async () => {
+  it("calls onChange with 'needs_work' when Needs work is clicked", async () => {
     const onChange = vi.fn();
     render(<VerdictPicker value="approved" onChange={onChange} />);
 

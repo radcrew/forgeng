@@ -21,9 +21,9 @@ describe("FeedbackCard", () => {
     expect(screen.getByText("Approved")).toBeInTheDocument();
   });
 
-  it("labels a needs_work verdict as Needs Work", () => {
+  it("labels a needs_work verdict as Needs work", () => {
     render(<FeedbackCard {...base} verdict="needs_work" />);
-    expect(screen.getByText("Needs Work")).toBeInTheDocument();
+    expect(screen.getByText("Needs work")).toBeInTheDocument();
   });
 
   it("formats the created date as a friendly string", () => {

@@ -38,7 +38,7 @@ describe("application Row", () => {
     render(<Row application={makeApplication()} onSelect={vi.fn()} />);
     expect(screen.getByText("Ada Lovelace")).toBeInTheDocument();
     expect(screen.getByText("ada@example.com")).toBeInTheDocument();
-    expect(screen.getByText("pending")).toBeInTheDocument();
+    expect(screen.getByText("Pending")).toBeInTheDocument();
   });
 
   it("formats the created date", () => {

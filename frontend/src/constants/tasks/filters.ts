@@ -12,10 +12,10 @@ export type TaskSort = "due" | "recent";
 
 export const TASK_PROGRESS_FILTER_TABS: LabeledValue<TaskProgressFilter>[] = [
   { value: "all", label: "All" },
-  { value: "todo", label: "To Do" },
+  { value: "todo", label: "To do" },
   { value: "submitted", label: "Submitted" },
   { value: "approved", label: "Approved" },
-  { value: "needs_work", label: "Needs Work" },
+  { value: "needs_work", label: "Needs work" },
 ];
 
 export const TASK_SORT_OPTIONS: LabeledValue<TaskSort>[] = [

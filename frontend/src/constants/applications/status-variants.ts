@@ -2,9 +2,9 @@ import type { ApplicationStatus } from "@types";
 
 export const APPLICATION_STATUS_VARIANT: Record<
   ApplicationStatus,
-  "default" | "secondary" | "outline" | "destructive"
+  "success" | "secondary" | "destructive"
 > = {
   pending: "secondary",
-  accepted: "default",
+  accepted: "success",
   rejected: "destructive",
 };

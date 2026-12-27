@@ -28,10 +28,10 @@ export const FeedbackCard = ({
       <div className="flex items-center justify-between">
         <CardTitle className="text-sm font-medium">{authorName}</CardTitle>
         <Badge
-          variant={verdict === "approved" ? "default" : "destructive"}
+          variant={verdict === "approved" ? "success" : "destructive"}
           className="text-xs"
         >
-          {verdict === "approved" ? "Approved" : "Needs Work"}
+          {verdict === "approved" ? "Approved" : "Needs work"}
         </Badge>
       </div>
     </CardHeader>

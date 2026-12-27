@@ -1,18 +1,18 @@
 import { formatStatusLabel, initials } from "@utils/string";
 
 describe("formatStatusLabel", () => {
-  it("replaces underscores with spaces", () => {
-    expect(formatStatusLabel("in_review")).toBe("in review");
+  it("replaces underscores with spaces and capitalizes the first word", () => {
+    expect(formatStatusLabel("in_review")).toBe("In review");
   });
 
   it("replaces every underscore, not just the first", () => {
     expect(formatStatusLabel("waiting_for_payment")).toBe(
-      "waiting for payment",
+      "Waiting for payment",
     );
   });
 
-  it("leaves a single-word status unchanged", () => {
-    expect(formatStatusLabel("pending")).toBe("pending");
+  it("capitalizes a single-word status", () => {
+    expect(formatStatusLabel("pending")).toBe("Pending");
   });
 
   it("returns an empty string unchanged", () => {

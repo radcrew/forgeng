@@ -1,5 +1,4 @@
 import { Badge } from "@components/ui/badge";
-import { cn } from "@utils/cn";
 import { formatStatusLabel } from "@utils/string";
 import type { VariantProps } from "class-variance-authority";
 import type { badgeVariants } from "@components/ui/badge";
@@ -21,7 +20,7 @@ export const StatusBadge = <T extends string>({
   className,
   leadingIcon,
 }: StatusBadgeProps<T>) => (
-  <Badge variant={variantMap[status]} className={cn("capitalize", className)}>
+  <Badge variant={variantMap[status]} className={className}>
     {leadingIcon}
     {label ?? formatStatusLabel(String(status))}
   </Badge>

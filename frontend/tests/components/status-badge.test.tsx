@@ -12,13 +12,13 @@ const variantMap = {
 describe("StatusBadge", () => {
   it("renders the humanized status as its label by default", () => {
     render(<StatusBadge status="pending" variantMap={variantMap} />);
-    expect(screen.getByText("pending")).toBeInTheDocument();
+    expect(screen.getByText("Pending")).toBeInTheDocument();
   });
 
   it("formats an underscored status into spaced words", () => {
     const map = { needs_work: "secondary" } as const;
     render(<StatusBadge status="needs_work" variantMap={map} />);
-    expect(screen.getByText("needs work")).toBeInTheDocument();
+    expect(screen.getByText("Needs work")).toBeInTheDocument();
   });
 
   it("prefers an explicit label over the status text", () => {
@@ -26,7 +26,7 @@ describe("StatusBadge", () => {
       <StatusBadge status="accepted" variantMap={variantMap} label="Approved" />,
     );
     expect(screen.getByText("Approved")).toBeInTheDocument();
-    expect(screen.queryByText("accepted")).not.toBeInTheDocument();
+    expect(screen.queryByText("Accepted")).not.toBeInTheDocument();
   });
 
   it("renders a leading icon when provided", () => {

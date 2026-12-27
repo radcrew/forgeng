@@ -213,7 +213,7 @@ describe("student submissions page", () => {
     });
     render(<Page />);
 
-    await userEvent.click(screen.getByRole("tab", { name: "Needs Work" }));
+    await userEvent.click(screen.getByRole("tab", { name: "Needs work" }));
     expect(screen.getByText("Read the docs")).toBeInTheDocument();
     expect(screen.queryByText("Build a CLI")).not.toBeInTheDocument();
 
