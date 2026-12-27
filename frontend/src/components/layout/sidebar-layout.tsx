@@ -102,25 +102,32 @@ export function SidebarLayout({ children }: SidebarLayoutProps) {
         <Sidebar className="border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
           <SidebarHeader className="p-4 border-b border-sidebar-border">
             <div className="flex items-center justify-between gap-2">
-              <Link href={homeHref} className="flex items-center gap-2">
+              <Link
+                href={homeHref}
+                className="flex items-center gap-2.5 rounded-full py-1 pr-2"
+              >
                 <Logo size={28} priority />
-                <h2 className="font-bold text-lg tracking-tight">Forgeng</h2>
+                <h2 className="u-display text-xl">Forgeng</h2>
               </Link>
               {(role === "student" || role === "admin") && <NotificationBell />}
             </div>
-            <p className="text-sm text-sidebar-foreground/70 capitalize mt-2">
-              {role} Portal
+            <p className="mt-2 text-sm text-muted-foreground first-letter:uppercase">
+              {role} portal
             </p>
           </SidebarHeader>
 
-          <SidebarContent className="p-4">
+          <SidebarContent className="px-3 py-4">
             <SidebarMenu>
               {navItems.map((item) => {
                 const isActive = item.href === activeHref;
                 const Icon = item.icon;
                 return (
                   <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton asChild isActive={isActive}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive}
+                      className="h-10 rounded-full px-3.5 font-medium data-[active=true]:font-semibold data-[active=true]:[&_svg]:text-primary-strong"
+                    >
                       <Link href={item.href} className="flex items-center gap-3">
                         <Icon className="h-4 w-4" />
                         <span>{item.title}</span>
@@ -146,7 +153,7 @@ export function SidebarLayout({ children }: SidebarLayoutProps) {
                 <span className="text-sm font-medium truncate">
                   {user?.name ?? "User"}
                 </span>
-                <span className="text-xs text-sidebar-foreground/70 truncate">
+                <span className="text-xs text-muted-foreground truncate">
                   {user?.email}
                 </span>
               </div>
@@ -155,10 +162,10 @@ export function SidebarLayout({ children }: SidebarLayoutProps) {
               type="button"
               variant="outline"
               onClick={handleSignOut}
-              className="w-full justify-start gap-2 bg-transparent text-sidebar-foreground border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+              className="w-full justify-start"
             >
               <LogOut className="h-4 w-4" />
-              Sign Out
+              Sign out
             </Button>
           </SidebarFooter>
         </Sidebar>
@@ -192,7 +199,7 @@ function MobileTopBar({ role }: { role: UserRole }) {
       </Button>
       <div className="flex items-center gap-2">
         <Logo size={24} />
-        <span className="font-bold tracking-tight">Forgeng</span>
+        <span className="u-display text-lg">Forgeng</span>
       </div>
       {(role === "student" || role === "admin") && (
         <div className="ml-auto">

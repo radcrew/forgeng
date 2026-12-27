@@ -11,9 +11,11 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
     <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="u-display u-tight text-4xl break-words">{title}</h1>
+        <h1 className="u-display text-[2rem] leading-[1.08] break-words sm:text-4xl">
+          {title}
+        </h1>
         {description && (
-          <p className="mt-3 leading-relaxed text-muted-foreground">
+          <p className="mt-2.5 leading-relaxed text-balance text-graphite">
             {description}
           </p>
         )}
