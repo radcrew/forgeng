@@ -3,37 +3,39 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Clock, Mail, PartyPopper, type LucideIcon } from "lucide-react";
 
-import { Logo } from "@components/brand/logo";
 import { Button } from "@components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@components/ui/card";
 import { Skeleton } from "@components/ui/skeleton";
 import { useCurrentUser } from "@contexts";
 import { getMyApplication, ApplicationStatusBadge } from "@features/applications";
+import { AuthCard, AuthShell, authButton } from "@features/auth";
 import { useAsyncResource } from "@hooks/use-async-resource";
 import type { ApplicationStatus } from "@types";
 
-const STATUS_COPY: Record<ApplicationStatus, { title: string; body: string }> =
-  {
-    pending: {
-      title: "Application received",
-      body: "Thanks for applying! Your application is in the queue. We review every application personally and aim to get back to you within a week.",
-    },
-    accepted: {
-      title: "You're in! 🎉",
-      body: "Congratulations, you've been accepted. Open your student portal to get started.",
-    },
-    rejected: {
-      title: "Application decision",
-      body: "Thank you for your interest in Forgeng. We're unable to offer you a place this time, but we'd welcome a future application.",
-    },
-  };
+const STATUS_COPY: Record<
+  ApplicationStatus,
+  { title: string; body: string; icon: LucideIcon; tone: "brand" | "success" }
+> = {
+  pending: {
+    icon: Clock,
+    tone: "brand",
+    title: "Application received",
+    body: "Thanks for applying! Your application is in the queue. We review every application personally and aim to get back to you within a week.",
+  },
+  accepted: {
+    icon: PartyPopper,
+    tone: "success",
+    title: "You're in!",
+    body: "Congratulations, you've been accepted. Open your student portal to get started.",
+  },
+  rejected: {
+    icon: Mail,
+    tone: "brand",
+    title: "Application decision",
+    body: "Thank you for your interest in Forgeng. We're unable to offer you a place this time, but we'd welcome a future application.",
+  },
+};
 
 export const ApplicationStatusView = () => {
   const router = useRouter();
@@ -54,15 +56,16 @@ export const ApplicationStatusView = () => {
 
   if (isLoading || data == null) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="space-y-4">
-            <Skeleton className="h-7 w-40" />
+      <AuthShell>
+        <AuthCard>
+          <div className="space-y-4 px-6 pt-8 sm:px-9 sm:pt-10">
+            <Skeleton className="mx-auto h-14 w-14 rounded-full" />
+            <Skeleton className="mx-auto h-8 w-2/3" />
             <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-2/3" />
-          </CardHeader>
-        </Card>
-      </div>
+            <Skeleton className="mx-auto h-4 w-4/5" />
+          </div>
+        </AuthCard>
+      </AuthShell>
     );
   }
 
@@ -74,36 +77,30 @@ export const ApplicationStatusView = () => {
   });
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Logo size={28} priority />
-            <span className="font-bold text-lg tracking-tight">Forgeng</span>
+    <AuthShell>
+      <AuthCard centered>
+        <AuthCard.Header
+          icon={copy.icon}
+          tone={copy.tone}
+          title={copy.title}
+          description={copy.body}
+        />
+        <AuthCard.Content>
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-white/70 px-4 py-3 text-left">
+            <p className="text-sm text-graphite">Submitted on {submitted}</p>
+            <ApplicationStatusBadge status={data.status} />
           </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <CardTitle className="text-2xl">{copy.title}</CardTitle>
-              <ApplicationStatusBadge status={data.status} />
-            </div>
-            <CardDescription>{copy.body}</CardDescription>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-xs text-muted-foreground">
-            Submitted on {submitted}
-          </p>
           {data.status === "accepted" ? (
-            <Button className="w-full" onClick={goToPortal}>
+            <Button className={authButton.primary} onClick={goToPortal}>
               Go to your portal
             </Button>
           ) : (
-            <Button asChild variant="outline" className="w-full">
+            <Button asChild variant="outline" className={authButton.outline}>
               <Link href="/">Back to home</Link>
             </Button>
           )}
-        </CardContent>
-      </Card>
-    </div>
+        </AuthCard.Content>
+      </AuthCard>
+    </AuthShell>
   );
 };
