@@ -1,6 +1,6 @@
 /**
  * The site's controls, for the shared app components on the sign-in screens:
- * pill buttons and soft, roomy fields. Colors come from the `s-theme` tokens.
+ * pill buttons and soft, roomy fields.
  */
 // A thick focus ring with a gap, like the site's buttons, so it reads around a black pill.
 const pill =

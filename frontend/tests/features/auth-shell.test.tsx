@@ -4,9 +4,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AuthCard, AuthShell } from "@features/auth";
 
-// Next.js fonts only load inside a Next.js build.
-vi.mock("@components/site/fonts", () => ({ siteFontClass: "" }));
-
 // The silk background needs WebGL, which jsdom does not have.
 vi.mock("@components/site/ui/mesh-gradient-engine", () => ({
   createMeshGradient: () => {

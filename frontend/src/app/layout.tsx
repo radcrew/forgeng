@@ -1,27 +1,12 @@
 import type { Metadata } from "next";
-import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 
 import { NavigationLoader } from "@components/common";
+import { siteFontClass } from "@components/site/fonts";
 import { Toaster } from "@components/ui/sonner";
 import { AppProviders } from "@providers";
 
 import "./globals.css";
-
-// The product runs on one grotesque. Archivo is built for signage but reads
-// well at text sizes, so it covers both display and body and replaces the
-// default UI sans the app previously used.
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-});
-
-// Used sparingly: the mission lead and the apprentice quote only. Upright
-// only — nothing on the page sets italic.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  preload: false,
-});
 
 // Anything the system asserts — verdicts, counts, dates, ids, section labels.
 const jetbrainsMono = JetBrains_Mono({
@@ -96,7 +81,7 @@ const RootLayout = ({
 }>) => (
   <html
     lang="en"
-    className={`${archivo.variable} ${newsreader.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    className={`${siteFontClass} ${jetbrainsMono.variable} h-full antialiased`}
     suppressHydrationWarning
   >
     <body className="min-h-full" suppressHydrationWarning>

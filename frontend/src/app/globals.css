@@ -41,13 +41,12 @@
   --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  /* The site and the app share one type: Inter for text, and Bricolage
+     Grotesque for headings. Code, ids, and wallet addresses stay mono. */
+  --font-sans: var(--font-site-body), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Display and body are the same grotesque at different weights; the
-     editorial serif is reserved for pull quotes. */
-  --font-display: var(--font-sans);
-  --font-editorial: var(--font-newsreader), Georgia, serif;
+  --font-display: var(--font-site-display), system-ui, sans-serif;
   --font-tech: var(--font-mono);
 
   /* Landing palette. `quench` is the existing brand cyan at full strength —
@@ -137,13 +136,17 @@
 }
 
 :root {
-  /* Paper and ink, matching the landing palette. */
-  --background: 60 33% 98%;
+  /* The public site's palette as the app's shared tokens: the cream ground,
+     ink for text and the main action, and the forge orange as the brand fire.
+     Contrast: forge-deep marks are 5.7:1 on cream and 6:1 on white. Help
+     text is 4.9:1 on sand, its darkest ground. The forge focus ring is at
+     least 3:1 on cream, white, and sand. */
+  --background: 44 100% 95%;
   --foreground: 220 12% 5%;
 
-  --border: 60 10% 88%;
-  --input: 60 10% 88%;
-  --ring: 187 85% 28%;
+  --border: 43 40% 85%;
+  --input: 40 14% 80%;
+  --ring: 16 88% 53%;
 
   --card: 0 0% 100%;
   --card-foreground: 220 12% 5%;
@@ -151,45 +154,44 @@
   --popover: 0 0% 100%;
   --popover-foreground: 220 12% 5%;
 
-  /* The brand splits in two, because one value cannot do both jobs on a light
-     ground.
+  /* `primary` is a SURFACE with text on it: the ink of the main button.
+     `primary-strong` is the MARK: links, icons, progress fills, and chart
+     bars, anything that has to carry meaning on its own. It is forge-deep,
+     the forge orange darkened to pass as text. */
+  --primary: 220 12% 5%;
+  --primary-foreground: 60 25% 98%;
+  --primary-strong: 17 88% 37%;
 
-     `primary` is the brand cyan at full strength and is only ever a SURFACE —
-     something with text on top of it. It pairs with ink, not white: ink on
-     cyan is 7.9:1, white on cyan is 2.5:1. Pairing it with white is what
-     forced this token dark in the first place.
+  /* A quiet second choice: sand with ink text. */
+  --secondary: 44 71% 91%;
+  --secondary-foreground: 220 12% 5%;
 
-     `primary-strong` is the same hue darkened, and is the MARK — text, icons,
-     borders, progress fills, chart bars: anything that has to carry meaning
-     against paper on its own. 5.3:1 on card white, 5.2:1 on paper. */
-  --primary: 187 85% 43%;
-  --primary-foreground: 220 12% 5%;
-  --primary-strong: 187 85% 28%;
-
-  --secondary: 220 12% 5%;
-  --secondary-foreground: 60 33% 98%;
-
-  --muted: 60 14% 95%;
-  --muted-foreground: 210 6% 44%;
+  --muted: 44 71% 91%;
+  --muted-foreground: 210 6% 41%;
 
   /* Accent drives hover states on ghost and outline controls, so it has to be
      a quiet neutral rather than a colour. */
-  --accent: 60 14% 95%;
+  --accent: 44 71% 91%;
   --accent-foreground: 220 12% 5%;
 
-  --destructive: 17 89% 37%;
+  /* A true red, apart from the forge marks, so a delete never reads as a
+     brand action. 6.9:1 on white. */
+  --destructive: 0 72% 40%;
   --destructive-foreground: 0 0% 100%;
 
-  --sidebar: 220 12% 5%;
-  --sidebar-foreground: 60 33% 98%;
-  --sidebar-border: 220 12% 12%;
-  --sidebar-primary: 187 85% 43%;
-  --sidebar-primary-foreground: 220 12% 5%;
-  --sidebar-accent: 220 12% 12%;
-  --sidebar-accent-foreground: 60 33% 98%;
-  --sidebar-ring: 187 85% 43%;
+  /* A light sidebar in the warm white of the site's cards. The active item
+     sits on sand, like a pressed tab. */
+  --sidebar: 48 100% 98%;
+  --sidebar-foreground: 220 12% 5%;
+  --sidebar-border: 43 40% 87%;
+  --sidebar-primary: 220 12% 5%;
+  --sidebar-primary-foreground: 60 25% 98%;
+  --sidebar-accent: 44 71% 91%;
+  --sidebar-accent-foreground: 220 12% 5%;
+  --sidebar-ring: 16 88% 53%;
 
-  --radius: 0.25rem;
+  /* Fields get 10px corners and cards 16px. Buttons and badges are pills. */
+  --radius: 0.75rem;
 
   /* The sticky header is in flow, so the hero has to subtract it to fill
      exactly one screen. Measured at every breakpoint: it is 77px throughout,
@@ -240,38 +242,6 @@
   --sidebar-ring: 187 85% 43%;
 }
 
-/* The public site's palette, written as the app's shared tokens. Screens
-   inside this class get the cream ground, ink buttons, forge focus rings, and
-   rounder corners from the same components. The sign-in pages use it first.
-   Contrast: forge-deep links are 5.7:1 on cream, steel help text 4.7:1, and
-   the forge focus ring 3.4:1. */
-.s-theme {
-  --background: 44 100% 95%;
-  --foreground: 220 12% 5%;
-
-  --border: 43 40% 85%;
-  --input: 40 14% 80%;
-  --ring: 16 88% 53%;
-
-  --card: 0 0% 100%;
-  --card-foreground: 220 12% 5%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 220 12% 5%;
-
-  /* Ink is the surface of the main button, and forge-deep is the mark:
-     links, icons, and anything that must read on its own. */
-  --primary: 220 12% 5%;
-  --primary-foreground: 60 25% 98%;
-  --primary-strong: 17 88% 37%;
-
-  --muted: 44 71% 91%;
-  --muted-foreground: 210 6% 44%;
-  --accent: 44 71% 91%;
-  --accent-foreground: 220 12% 5%;
-
-  --radius: 1rem;
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -283,10 +253,9 @@
   }
 
   /* One focus treatment for everything, so plain links stop falling back to
-     the browser default while buttons get a designed ring. This colour is the
-     only one that clears 3:1 on all three grounds — paper 5.19, sunk 4.96,
-     ink 3.67. It lives in `base`, so components that define their own
-     focus-visible ring still win. */
+     the browser default while buttons get a designed ring. The forge orange
+     clears 3:1 on every light ground. It lives in `base`, so components that
+     define their own focus-visible ring still win. */
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
@@ -303,8 +272,8 @@
    into display leading, and a `leading-*` utility can set any other value. */
 .u-display {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.022em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .u-tight {
@@ -317,12 +286,6 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.u-editorial {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  line-height: 1.5;
 }
 
 /* The verdict stamp: the page's signature. Hard 2px border, squared corners,
@@ -599,8 +562,8 @@
    they never collide with the older landing classes above.
    --------------------------------------------------------------------------- */
 
-/* The public site sets its own type inside its wrapper, so the signed-in app
-   keeps Archivo. Headings are light and tightly spaced. */
+/* The public site's big headlines are lighter and tighter than the app's
+   titles, so its wrapper sets its own weight and spacing. */
 .s-site {
   font-family: var(--font-site-body), system-ui, sans-serif;
 }
