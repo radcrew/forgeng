@@ -39,7 +39,7 @@ export const WalletSection = ({ control }: Props) => {
   const chain = useWatch({ control, name: "wallet.chain" }) ?? "evm";
 
   return (
-    <div className="space-y-5 border-t pt-6">
+    <div className="space-y-5 border-t border-ink/10 pt-6">
       <div>
         <h3 className="u-display text-lg">{COPY.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{COPY.hint}</p>
@@ -48,9 +48,9 @@ export const WalletSection = ({ control }: Props) => {
         </p>
       </div>
 
-      <div className="flex gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 dark:border-amber-900/50 dark:bg-amber-950/30">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-        <p className="text-sm text-amber-800 dark:text-amber-300">
+      <div className="flex gap-3 rounded-2xl border border-forge/20 bg-glow/40 px-4 py-3.5">
+        <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-forge-deep" />
+        <p className="text-sm text-graphite">
           To minimize fees, stipends are paid in <strong>USDT</strong> on{" "}
           <strong>BNB Smart Chain</strong>, <strong>Solana</strong>, and{" "}
           <strong>Tron</strong> only. Make sure your wallet supports one of these

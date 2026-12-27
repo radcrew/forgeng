@@ -1,18 +1,17 @@
 /** User-facing copy for the multi-step apply wizard. */
 export const APPLICATION_WIZARD_COPY = {
-  backToHome: "← Back to Home",
-  signOut: "Sign Out",
+  signOut: "Sign out",
   pageTitle: "Apply to Forgeng",
   stepIndicator: (step: number, total: number) => `Step ${step} of ${total}`,
   steps: {
     videoIntro: {
-      title: "Video Introduction",
-      hint: "Please record a short video introducing yourself, up to 1 minute long. Say hello, share a little about who you are, and tell us why you want to join. There's no need to make it formal.",
-      allowCameraLabel: "Allow Camera",
-      recordLabel: "Start Recording",
+      title: "Video introduction",
+      hint: "Please record a short video introducing yourself, up to 1\u00a0minute long. Say hello, share a little about who you are, and tell us why you want to join. There's no need to make it formal.",
+      allowCameraLabel: "Allow camera",
+      recordLabel: "Start recording",
       stopLabel: "Stop",
       rerecordLabel: "Re-record",
-      uploadLabel: "Upload Video",
+      uploadLabel: "Upload video",
       retryUploadLabel: "Try again",
       countdownLabel: (s: number) => `Recording — ${s}s left`,
       uploadingLabel: "Uploading...",
@@ -24,7 +23,7 @@ export const APPLICATION_WIZARD_COPY = {
         "Your browser does not support video recording. Try Chrome or Firefox.",
     },
     wallets: {
-      title: "Withdrawal Address",
+      title: "Withdrawal address",
       hint: "Stipends are paid in crypto to a single wallet. Choose a chain and enter the address you'd like to be paid on.",
       evmLabel: "EVM Address",
       evmDescription: "Covers Ethereum, BNB Chain, Base, Arbitrum, Optimism, and all other EVM-compatible networks. Starts with 0x.",
@@ -38,7 +37,7 @@ export const APPLICATION_WIZARD_COPY = {
       atLeastOneHint: "Optional — you can skip this if you prefer.",
     },
     socialProfiles: {
-      title: "Social Profiles",
+      title: "Social profiles",
       hint: "Help us get to know you better. Name, country, and Telegram or WhatsApp are required.",
       nameLabel: "Name",
       namePlaceholder: "Your full name",
@@ -60,9 +59,9 @@ export const APPLICATION_WIZARD_COPY = {
   },
   actions: {
     back: "Back",
-    next: "Next Step",
+    next: "Next step",
     submitting: "Submitting...",
-    submit: "Submit Application",
+    submit: "Submit application",
   },
   toast: {
     submitSuccess: "Application submitted",

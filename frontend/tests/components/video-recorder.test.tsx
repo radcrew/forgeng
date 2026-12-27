@@ -57,7 +57,7 @@ describe("VideoRecorder", () => {
     getUserMedia.mockRejectedValue(new DOMException("none", "NotFoundError"));
     renderRecorder();
 
-    await click("Allow Camera");
+    await click("Allow camera");
 
     expect(screen.getByText(/No camera or microphone was found/)).toBeInTheDocument();
   });
@@ -66,7 +66,7 @@ describe("VideoRecorder", () => {
     getUserMedia.mockResolvedValue(makeStream(false));
     renderRecorder();
 
-    await click("Allow Camera");
+    await click("Allow camera");
 
     expect(screen.getByText(/your voice will not be recorded/)).toBeInTheDocument();
   });
@@ -76,13 +76,13 @@ describe("VideoRecorder", () => {
     getUserMedia.mockResolvedValue(stream);
     const { container } = renderRecorder();
 
-    await click("Allow Camera");
-    await click("Start Recording");
+    await click("Allow camera");
+    await click("Start recording");
     await click("Stop");
     await click("Re-record");
 
     const live = container.querySelector("video[autoplay]") as HTMLVideoElement;
     expect(live.srcObject).toBe(stream);
-    expect(screen.getByRole("button", { name: "Start Recording" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start recording" })).toBeInTheDocument();
   });
 });

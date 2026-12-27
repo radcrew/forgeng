@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LogOut } from "lucide-react";
+import { ArrowRight, LogOut } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -20,7 +19,7 @@ import {
   type ApplicationStepSlug,
 } from "@constants/applications";
 import { Button } from "@components/ui/button";
-import { Card, CardContent, CardFooter } from "@components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader } from "@components/ui/card";
 import { Form } from "@components/ui/form";
 import { Progress } from "@components/ui/progress";
 import { useCurrentUser } from "@contexts";
@@ -30,6 +29,8 @@ import {
   writeStorageJson,
 } from "@utils/storage";
 import { ApiError } from "@lib/api-client";
+import { cn } from "@utils";
+import { AuthShell, authSurface } from "@features/auth";
 import { updateProfile } from "@features/profile";
 import { createApplication, getMyApplication } from "../../api";
 
@@ -199,39 +200,34 @@ export const Wizard = ({ children }: WizardProps) => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-2xl">
-        <div className="mb-8">
-          <div className="flex items-center justify-between gap-4 mb-4">
-            <Link
-              href="/"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground"
-            >
-              {APPLICATION_WIZARD_COPY.backToHome}
-            </Link>
-            <div className="flex items-center gap-3">
-              {user?.email && (
-                <span className="hidden sm:inline text-sm text-muted-foreground">
-                  {user.email}
-                </span>
-              )}
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleSignOut}
-                className="gap-2"
-              >
-                <LogOut className="h-4 w-4" />
-                {APPLICATION_WIZARD_COPY.signOut}
-              </Button>
-            </div>
-          </div>
-          <div className="flex items-center justify-between mb-2">
-            <h1 className="u-display u-tight text-3xl">
+    <AuthShell
+      aside={
+        <div className="flex min-w-0 items-center gap-3">
+          {user?.email && (
+            <span className="hidden truncate text-sm text-muted-foreground sm:inline">
+              {user.email}
+            </span>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleSignOut}
+            className="shrink-0 bg-white/70"
+          >
+            <LogOut aria-hidden="true" />
+            {APPLICATION_WIZARD_COPY.signOut}
+          </Button>
+        </div>
+      }
+    >
+      <Card className={cn("w-full max-w-2xl", authSurface)}>
+        <CardHeader className="space-y-5 px-6 pt-8 pb-0 sm:px-10 sm:pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <h1 className="u-display text-[2rem] leading-[1.08] text-ink">
               {APPLICATION_WIZARD_COPY.pageTitle}
             </h1>
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="pb-1 text-sm font-medium text-muted-foreground">
               {APPLICATION_WIZARD_COPY.stepIndicator(
                 stepIndex + 1,
                 APPLICATION_FORM_TOTAL_STEPS,
@@ -240,39 +236,41 @@ export const Wizard = ({ children }: WizardProps) => {
           </div>
           <Progress
             value={((stepIndex + 1) / APPLICATION_FORM_TOTAL_STEPS) * 100}
-            className="h-2"
+            className="h-1.5"
           />
-        </div>
-
-        <Card className="border-border bg-card">
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit, onInvalid)}>
-              <CardContent className="pt-6 space-y-6">{children}</CardContent>
-              <CardFooter className="flex justify-between border-t p-6">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={goToPrevStep}
-                  disabled={isFirstStep}
-                >
-                  {APPLICATION_WIZARD_COPY.actions.back}
+        </CardHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit, onInvalid)}>
+            <CardContent className="space-y-6 px-6 pt-8 pb-8 sm:px-10">
+              {children}
+            </CardContent>
+            <CardFooter className="justify-between gap-3 border-t border-ink/10 px-6 py-6 sm:px-10 sm:py-8">
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                onClick={goToPrevStep}
+                disabled={isFirstStep}
+                className="bg-white/70"
+              >
+                {APPLICATION_WIZARD_COPY.actions.back}
+              </Button>
+              {!isLastStep ? (
+                <Button type="button" size="lg" onClick={goToNextStep}>
+                  {APPLICATION_WIZARD_COPY.actions.next}
+                  <ArrowRight aria-hidden="true" />
                 </Button>
-                {!isLastStep ? (
-                  <Button type="button" onClick={goToNextStep}>
-                    {APPLICATION_WIZARD_COPY.actions.next}
-                  </Button>
-                ) : (
-                  <Button type="submit" disabled={isSubmitting}>
-                    {isSubmitting
-                      ? APPLICATION_WIZARD_COPY.actions.submitting
-                      : APPLICATION_WIZARD_COPY.actions.submit}
-                  </Button>
-                )}
-              </CardFooter>
-            </form>
-          </Form>
-        </Card>
-      </div>
-    </div>
+              ) : (
+                <Button type="submit" size="lg" disabled={isSubmitting}>
+                  {isSubmitting
+                    ? APPLICATION_WIZARD_COPY.actions.submitting
+                    : APPLICATION_WIZARD_COPY.actions.submit}
+                </Button>
+              )}
+            </CardFooter>
+          </form>
+        </Form>
+      </Card>
+    </AuthShell>
   );
 };

@@ -6,11 +6,11 @@ import { Button } from "@components/ui/button";
 const MAX_SECONDS = 60;
 
 const COPY = {
-  allowCameraLabel: "Allow Camera",
-  recordLabel: "Start Recording",
+  allowCameraLabel: "Allow camera",
+  recordLabel: "Start recording",
   stopLabel: "Stop",
   rerecordLabel: "Re-record",
-  uploadLabel: "Upload Video",
+  uploadLabel: "Upload video",
   retryUploadLabel: "Try again",
   countdownLabel: (s: number) => `Recording — ${s}s left`,
   uploadingLabel: "Uploading...",
@@ -147,7 +147,7 @@ export const VideoRecorder = ({ onUpload, onUploaded }: VideoRecorderProps) => {
   }, [micActive]);
 
   // If the browser already granted camera access (e.g. a returning applicant),
-  // skip the "Allow Camera" step and go straight to the live preview. The
+  // skip the "Allow camera" step and go straight to the live preview. The
   // Permissions API isn't available everywhere, so this is best-effort.
   useEffect(() => {
     let cancelled = false;
@@ -298,7 +298,7 @@ export const VideoRecorder = ({ onUpload, onUploaded }: VideoRecorderProps) => {
               className="h-2 flex-1 overflow-hidden rounded-full bg-muted"
             >
               <div
-                className="h-full bg-green-500 transition-[width] duration-75"
+                className="h-full bg-leaf transition-[width] duration-75"
                 style={{ width: `${Math.round(micLevel * 100)}%` }}
               />
             </div>
@@ -323,7 +323,7 @@ export const VideoRecorder = ({ onUpload, onUploaded }: VideoRecorderProps) => {
             </div>
           )}
           {state.status === "done" && (
-            <div className="absolute top-3 right-3 rounded bg-green-600/90 px-2 py-1 text-xs font-medium text-white">
+            <div className="absolute top-3 right-3 rounded-full bg-leaf-deep/90 px-2.5 py-1 text-xs font-medium text-white">
               {COPY.doneLabel}
             </div>
           )}
@@ -337,19 +337,19 @@ export const VideoRecorder = ({ onUpload, onUploaded }: VideoRecorderProps) => {
       <div className="flex gap-3">
         {(state.status === "idle" ||
           (state.status === "error" && !state.blob && !state.objectUrl)) && (
-          <Button type="button" onClick={requestCamera}>
+          <Button type="button" variant="secondary" onClick={requestCamera}>
             {COPY.allowCameraLabel}
           </Button>
         )}
 
         {state.status === "requesting" && (
-          <Button type="button" disabled>
+          <Button type="button" variant="secondary" disabled>
             {COPY.allowCameraLabel}
           </Button>
         )}
 
         {state.status === "ready" && (
-          <Button type="button" onClick={beginRecording}>
+          <Button type="button" variant="secondary" onClick={beginRecording}>
             {COPY.recordLabel}
           </Button>
         )}
@@ -364,6 +364,7 @@ export const VideoRecorder = ({ onUpload, onUploaded }: VideoRecorderProps) => {
           (state.status === "error" && !!state.blob)) && (
           <Button
             type="button"
+            variant="secondary"
             onClick={() => {
               const blob =
                 state.status === "preview"

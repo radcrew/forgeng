@@ -33,7 +33,7 @@ import { cn } from "@utils";
 import { Divider } from "./divider";
 import { OAuthButtons } from "./oauth-buttons";
 import { Prompt } from "./prompt";
-import { authButton, authInput } from "./styles";
+import { authButton, authInput, authSurface } from "./styles";
 
 type AuthCardProps = {
   /** Centers the brand/text — used by the confirmation cards. */
@@ -42,12 +42,11 @@ type AuthCardProps = {
   children: React.ReactNode;
 };
 
-// Glass, like the site's header menu: a light white wash that lets the silk
-// behind it show through, a bright top edge, and a soft shadow.
 const Root = ({ centered, className, children }: AuthCardProps) => (
   <Card
     className={cn(
-      "w-full max-w-md rounded-[2rem] border-white/70 bg-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_30px_70px_-40px_rgba(11,12,14,0.45)] backdrop-blur-xl",
+      "w-full max-w-md",
+      authSurface,
       // The same space under the last part, so a card with only a message is as balanced as a form.
       "[&>:last-child]:pb-8 sm:[&>:last-child]:pb-10",
       centered && "text-center",
