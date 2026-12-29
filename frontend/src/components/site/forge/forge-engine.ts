@@ -216,7 +216,12 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
     const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
     fit = Math.min((0.78 * visibleHeight * camera.aspect) / 5, (0.72 * visibleHeight) / 3.4);
   };
-  const observer = new ResizeObserver(resize);
+  // The observer calls back after `render` below exists. With reduced motion
+  // the scene is drawn only here, so a new size is drawn again.
+  const observer = new ResizeObserver(() => {
+    resize();
+    if (stillness) render();
+  });
   observer.observe(canvas);
   resize();
 
@@ -229,12 +234,14 @@ export function createForge(stage: HTMLElement, canvas: HTMLCanvasElement, steps
   let frame = 0;
 
   const render = (timestamp?: number) => {
-    frame = requestAnimationFrame(render);
+    // With reduced motion the scene never changes, so it is drawn once and
+    // on resize instead of every frame.
+    if (!stillness) frame = requestAnimationFrame(render);
     timer.update(timestamp);
     const delta = Math.min(0.05, timer.getDelta());
     const time = timer.getElapsed();
     const rect = stage.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > window.innerHeight || document.hidden) return;
+    if (!stillness && (rect.bottom < 0 || rect.top > window.innerHeight || document.hidden)) return;
 
     // How far the visitor has scrolled through the stage, from 0 to 1.
     const target = stillness ? 1 : clamp(-rect.top / Math.max(1, rect.height - window.innerHeight));

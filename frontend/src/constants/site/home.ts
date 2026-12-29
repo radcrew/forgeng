@@ -36,15 +36,15 @@ export interface JourneyStep {
 export const JOURNEY: JourneyStep[] = [
   {
     title: "Apply",
-    text: "Tell us who you are, what you have built, and why you want this.",
+    text: "Tell us who you are, then record a one-minute video about why you want this.",
     details: ["No degree or CV required", "Free, about ten minutes", "Apply from anywhere"],
     outcome: "Your application is read by an engineer",
     photo: PHOTOS.stepApply,
   },
   {
     title: "Get selected",
-    text: "A short task, then a video conversation with a RadCrew engineer.",
-    details: ["Chosen for potential and drive", "An answer within a week", "Honest feedback either way"],
+    text: "A RadCrew engineer reviews your profile and your video.",
+    details: ["Chosen for potential and drive", "Reviewed by a working engineer", "The decision comes by email"],
     outcome: "A funded place in the next cohort",
     photo: PHOTOS.stepInterview,
   },
@@ -153,7 +153,7 @@ export const HELP_WAYS: HelpWay[] = [
   },
   {
     title: "Hire a graduate",
-    text: "Meet engineers who have already shipped real work and passed senior reviews.",
-    action: "Meet our graduates",
+    text: "Meet our first graduates when they finish: engineers who have shipped real work and passed senior reviews.",
+    action: "Get in touch",
   },
 ];

@@ -287,29 +287,6 @@
   text-transform: uppercase;
 }
 
-.u-editorial {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-/* The verdict stamp: the page's signature. Hard 2px border, squared corners,
-   no shadow — it should read as something pressed onto the page. */
-.u-stamp {
-  font-family: var(--font-tech);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4375rem 0.75rem;
-  border: 2px solid currentColor;
-  border-radius: 2px;
-  white-space: nowrap;
-}
-
 /* A single staggered entrance for the hero. Nothing else animates in:
    section-by-section fades read as templated. */
 @keyframes landing-rise {
@@ -333,103 +310,6 @@
     transition: none;
     opacity: 1;
     transform: none;
-  }
-}
-
-/* The headline breaks by hand after "taught." so the sentence lands whole on
-   line one. Holding that on a phone would force the type down to ~27px, which
-   is not a hero, so below 40rem the break is dropped and the line wraps on its
-   own at a size worth reading. */
-.u-hero-title {
-  font-size: clamp(2.5rem, 11vw, 3.5rem);
-}
-
-@media (max-width: 39.9375rem) {
-  .u-hero-title br {
-    display: none;
-  }
-}
-
-/* From 40rem up there is room for the single line. At this face it renders
-   11.14x its font-size against a container of the viewport less the hero
-   padding, so ~7vw keeps it on one line, and the 7rem ceiling holds it there
-   once the container stops growing at 88rem. */
-@media (min-width: 40rem) {
-  .u-hero-title {
-    font-size: clamp(2.75rem, 7vw, 7rem);
-  }
-}
-
-/* A faint engineering grid behind the hero, fading out from the top right so
-   it sits under the review card and never reaches the headline. Static: it is
-   texture, not motion, so there is nothing for reduced-motion to turn off. */
-.u-hero-field {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  background-image:
-    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
-  background-size: 5.5rem 5.5rem;
-  -webkit-mask-image: radial-gradient(
-    115% 85% at 80% 8%,
-    #000 0%,
-    transparent 70%
-  );
-  mask-image: radial-gradient(115% 85% at 80% 8%, #000 0%, transparent 70%);
-}
-
-/* Soft radial atmosphere in cool brand hues: quench light behind the review
-   window, a violet whisper low on the left, and a lift of white behind the
-   headline so the field brightens toward the type instead of tinting it. The
-   earlier 8%/5% version was too faint to register as design; these peaks stay
-   under 15%, so ink text loses almost nothing of its 16.7:1. Warm hues are
-   deliberately absent — at wash alphas ember reads as a brown stain. */
-.u-hero-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      46rem 30rem at 80% 30%,
-      hsl(187 85% 43% / 0.14),
-      transparent 70%
-    ),
-    radial-gradient(
-      40rem 28rem at 6% 78%,
-      hsl(262 60% 60% / 0.08),
-      transparent 70%
-    ),
-    radial-gradient(
-      50rem 30rem at 22% 8%,
-      hsl(0 0% 100% / 0.6),
-      transparent 65%
-    );
-}
-
-/* Short viewports: the hero is sized for a tall desktop window, so on laptop
-   heights it pushed the call to action below the fold. Trim its vertical space
-   and display size rather than letting the buttons disappear. Gated on width
-   too — a phone is short as well as narrow, and without the gate this rule was
-   shrinking the mobile headline to 22px. */
-@media (min-width: 64rem) and (max-height: 920px) {
-  .u-hero {
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .u-hero-title {
-    font-size: clamp(2.75rem, 5.6vw, 5rem);
-  }
-
-  .u-hero-split {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-  }
-
-  .u-hero-quote {
-    font-size: 1.25rem;
   }
 }
 
@@ -550,13 +430,17 @@
 }
 
 /* The default line heights sit in a layer, so a `leading-*` utility on the
-   same element wins. Unlayered, they would beat every utility. */
+   same element wins. Unlayered, they would beat every utility. A size class
+   such as `text-lg` also sets a line height, but it reads `--tw-leading`
+   first, so setting that keeps these defaults under any size. */
 @layer components {
   .u-display {
+    --tw-leading: 1.08;
     line-height: 1.08;
   }
 
   .u-title {
+    --tw-leading: 1.15;
     line-height: 1.15;
   }
 }

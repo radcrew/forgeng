@@ -97,7 +97,7 @@ export function Outcomes() {
               Forged here. <Accent>Trusted everywhere.</Accent>
             </>
           }
-          intro="Graduates leave with shipped work, senior references, and credentials that open doors. Some of them come back to forge the next cohort."
+          intro="Graduates leave with shipped work, senior references, and credentials that open doors. Then they can come back to forge the next cohort."
         />
 
         <dl className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-2">
@@ -159,8 +159,8 @@ export function Outcomes() {
               Forged here, now <Accent>forging others.</Accent>
             </h3>
             <p className="mt-5 text-lg leading-relaxed text-white/70">
-              Graduates fund seats, mentor, and choose the next cohort. The forge runs on the people
-              it made.
+              Graduates can fund seats, mentor, and help choose the next cohort. The forge runs on
+              the people it makes.
             </p>
           </div>
           <ol className="relative mx-auto mt-10 flex max-w-4xl flex-col items-center justify-center gap-3 sm:grid sm:max-w-md sm:grid-cols-2 sm:justify-items-center lg:flex lg:max-w-4xl lg:flex-row">

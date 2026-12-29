@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -77,6 +77,13 @@ describe("site content", () => {
   });
 
   it("gives every job hunt stage an anchor on the page", () => {
-    for (const stage of HUNT_STAGES) expect(stage.target).toMatch(/^#[a-z-]+$/);
+    const folder = join(__dirname, "../../src/components/site/sections/job-hunting");
+    const source = readdirSync(folder)
+      .map((file) => readFileSync(join(folder, file), "utf8"))
+      .join("\n");
+    for (const stage of HUNT_STAGES) {
+      expect(stage.target).toMatch(/^#[a-z-]+$/);
+      expect(source, stage.target).toContain(`id="${stage.target.slice(1)}"`);
+    }
   });
 });
