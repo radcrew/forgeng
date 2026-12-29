@@ -30,10 +30,10 @@ import {
 import { Input } from "@components/ui/input";
 import { cn } from "@utils";
 
-import { Brand } from "./brand";
 import { Divider } from "./divider";
 import { OAuthButtons } from "./oauth-buttons";
 import { Prompt } from "./prompt";
+import { authButton, authInput } from "./styles";
 
 type AuthCardProps = {
   /** Centers the brand/text — used by the confirmation cards. */
@@ -42,33 +42,54 @@ type AuthCardProps = {
   children: React.ReactNode;
 };
 
+// Glass, like the site's header menu: a light white wash that lets the silk
+// behind it show through, a bright top edge, and a soft shadow.
 const Root = ({ centered, className, children }: AuthCardProps) => (
-  <Card className={cn("w-full max-w-md", centered && "text-center", className)}>
+  <Card
+    className={cn(
+      "w-full max-w-md rounded-[2rem] border-white/70 bg-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_30px_70px_-40px_rgba(11,12,14,0.45)] backdrop-blur-xl",
+      // The same space under the last part, so a card with only a message is as balanced as a form.
+      "[&>:last-child]:pb-8 sm:[&>:last-child]:pb-10",
+      centered && "text-center",
+      className,
+    )}
+  >
     {children}
   </Card>
 );
 
+/** The color of the round icon above the title, for each kind of message. */
+const TONES = {
+  brand: "bg-forge/10 text-forge-deep",
+  success: "bg-leaf/15 text-leaf-deep",
+  danger: "bg-destructive/10 text-destructive",
+  pending: "bg-muted text-muted-foreground [&_svg]:animate-spin",
+};
+
 type HeaderProps = {
   title: React.ReactNode;
   description: React.ReactNode;
-  /** When set, a circular badge with this icon renders under the brand. */
+  /** When set, a circular badge with this icon renders above the title. */
   icon?: LucideIcon;
+  /** The badge color: the forge by default, or the state the screen reports. */
+  tone?: keyof typeof TONES;
 };
 
-const Header = ({ title, description, icon: Icon }: HeaderProps) => (
-  <CardHeader className="space-y-4">
-    <Brand centered={!!Icon} />
+const Header = ({ title, description, icon: Icon, tone = "brand" }: HeaderProps) => (
+  <CardHeader className="space-y-5 px-6 pt-8 pb-6 sm:px-9 sm:pt-10">
     {Icon && (
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary-strong">
-        <Icon className="h-6 w-6" />
+      <div className={cn("mx-auto flex h-14 w-14 items-center justify-center rounded-full", TONES[tone])}>
+        <Icon aria-hidden="true" className="h-6 w-6" />
       </div>
     )}
     <div>
       {/* A real heading, not a styled div: these cards are the whole page, so
           the title is its h1. CardTitle renders a div, which left the auth
           screens with no heading at all. */}
-      <h1 className="u-display text-2xl">{title}</h1>
-      <CardDescription>{description}</CardDescription>
+      <h1 className="u-display text-[2rem] leading-[1.08] text-ink">{title}</h1>
+      <CardDescription className="mt-2.5 text-[0.95rem] leading-relaxed text-balance text-graphite">
+        {description}
+      </CardDescription>
     </div>
   </CardHeader>
 );
@@ -162,6 +183,7 @@ const Content = <T extends FieldValues>({
               autoComplete={field.autoComplete}
               placeholder={field.placeholder}
               disabled={isSubmitting}
+              className={authInput}
               {...controllerField}
             />
           </FormControl>
@@ -172,7 +194,7 @@ const Content = <T extends FieldValues>({
   );
 
   return (
-    <CardContent className="space-y-4">
+    <CardContent className="space-y-5 px-6 pb-8 sm:px-9 sm:pb-10">
       {oauthLabel && (
         <>
           <OAuthButtons disabled={isSubmitting} label={oauthLabel} />
@@ -184,7 +206,7 @@ const Content = <T extends FieldValues>({
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(submit)}
-            className="space-y-4"
+            className="space-y-5"
             noValidate
           >
             {fields?.map((row, index) =>
@@ -196,9 +218,9 @@ const Content = <T extends FieldValues>({
                 renderField(row)
               ),
             )}
-            <Button className="w-full" type="submit" disabled={isSubmitting}>
+            <Button className={authButton.primary} type="submit" disabled={isSubmitting}>
               {isSubmitting ? pendingLabel : submitLabel}
-              {!isSubmitting && <ArrowRight className="ml-2 h-4 w-4" />}
+              {!isSubmitting && <ArrowRight aria-hidden="true" className="h-4 w-4" />}
             </Button>
             {prompt && <Prompt {...prompt} />}
           </form>

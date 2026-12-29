@@ -6,7 +6,7 @@ import { Mail } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@components/ui/button";
-import { AuthCard, resendVerification } from "@features/auth";
+import { AuthCard, authButton, resendVerification } from "@features/auth";
 import { ApiError } from "@lib/api-client";
 
 const CheckEmailInner = () => {
@@ -52,7 +52,7 @@ const CheckEmailInner = () => {
       >
         <Button
           variant="outline"
-          className="w-full"
+          className={authButton.outline}
           onClick={handleResend}
           disabled={isSending || !email}
         >

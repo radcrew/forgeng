@@ -1,10 +1,9 @@
 import { Logo } from "@components/brand/logo";
 
-export const Brand = ({ centered = false }: { centered?: boolean }) => (
-  <div
-    className={`flex items-center gap-2${centered ? " justify-center" : ""}`}
-  >
+/** The logo and name, set like the public site's header. */
+export const Brand = () => (
+  <span className="flex items-center gap-2.5">
     <Logo size={28} priority />
-    <span className="font-bold text-lg tracking-tight">Forgeng</span>
-  </div>
+    <span className="u-display text-xl text-ink">Forgeng</span>
+  </span>
 );

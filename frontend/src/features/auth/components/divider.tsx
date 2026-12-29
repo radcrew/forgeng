@@ -1,10 +1,8 @@
+/** A line with a word in the middle. The lines stop short of the word, so it reads on glass. */
 export const Divider = ({ label = "or" }: { label?: string }) => (
-  <div className="relative my-2">
-    <div className="absolute inset-0 flex items-center">
-      <span className="w-full border-t border-border" />
-    </div>
-    <div className="relative flex justify-center text-xs uppercase">
-      <span className="bg-card text-muted-foreground px-2">{label}</span>
-    </div>
+  <div className="my-1 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+    <span className="h-px flex-1 bg-border" />
+    {label}
+    <span className="h-px flex-1 bg-border" />
   </div>
 );

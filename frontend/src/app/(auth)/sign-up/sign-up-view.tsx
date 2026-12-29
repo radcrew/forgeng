@@ -66,7 +66,7 @@ export const SignUpView = () => {
         schema={schema}
         defaultValues={{ firstName: "", lastName: "", email: "", password: "" }}
         onSubmit={handleSubmit}
-        submitLabel="Create Account"
+        submitLabel="Create account"
         pendingLabel="Creating account…"
         prompt={{
           text: "Already have an account?",
