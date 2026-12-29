@@ -8,7 +8,7 @@ const PROMISES = [
   { icon: Wallet, label: "No tuition, ever" },
   { icon: HandCoins, label: "A monthly stipend" },
   { icon: Laptop, label: "Fully remote" },
-  { icon: Rocket, label: "No experience needed" },
+  { icon: Rocket, label: "No degree needed" },
 ];
 
 /**
@@ -40,7 +40,7 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-graphite sm:text-xl">
-            A fully funded, remote apprenticeship for graduates with potential. Train on real work
+            A fully funded, remote apprenticeship for people with potential. Train on real work
             with experienced engineers, from your first task to your first job.
           </p>
 

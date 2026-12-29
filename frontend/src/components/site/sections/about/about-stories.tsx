@@ -26,8 +26,10 @@ export function AboutStories() {
           <section key={story.eyebrow} aria-labelledby={`about-story-${index}`} className="relative isolate">
             <Container size="wide">
               <div className="rounded-[2.25rem] bg-white/70 p-2 shadow-[0_40px_80px_-50px_rgba(11,12,14,0.45)] ring-1 ring-white sm:p-3">
-                <div className="relative overflow-hidden rounded-[1.75rem] bg-sand md:aspect-[16/9]">
-                  <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
+                {/* The card sits over the photo only from lg. At md the photo is
+                    too short for the longest story, so the card goes below it. */}
+                <div className="relative overflow-hidden rounded-[1.75rem] bg-sand lg:aspect-[16/9]">
+                  <div className="relative aspect-[4/3] md:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
                     <Image
                       src={story.photo.src}
                       alt={story.photo.alt}
@@ -39,8 +41,8 @@ export function AboutStories() {
                   </div>
                   <div
                     className={cn(
-                      "relative bg-white/90 p-6 sm:p-8 md:absolute md:bottom-6 md:max-w-md md:rounded-3xl md:border md:border-white/60 md:bg-white/70 md:shadow-[0_24px_60px_-30px_rgba(11,12,14,0.5)] md:backdrop-blur-xl lg:bottom-8 lg:max-w-lg lg:p-10",
-                      story.side === "left" ? "md:left-6 lg:left-8" : "md:right-6 lg:right-8",
+                      "relative bg-white/90 p-6 sm:p-8 lg:absolute lg:bottom-8 lg:max-w-lg lg:rounded-3xl lg:border lg:border-white/60 lg:bg-white/70 lg:p-10 lg:shadow-[0_24px_60px_-30px_rgba(11,12,14,0.5)] lg:backdrop-blur-xl",
+                      story.side === "left" ? "lg:left-8" : "lg:right-8",
                     )}
                   >
                     <p className="s-eyebrow flex items-center gap-2 text-ink/60">

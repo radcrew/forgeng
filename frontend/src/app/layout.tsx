@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Forgeng",
   },
   description:
-    "A fully funded, mentor-led apprenticeship for graduates anywhere, working with US and Canadian teams. Complete real projects with a monthly stipend while you learn, get code reviews from working engineers, and grow into a professional engineer. No CS degree required.",
+    "A fully funded, mentor-led apprenticeship for people anywhere, working with US and Canadian teams. Complete real projects with a monthly stipend while you learn, get code reviews from working engineers, and grow into a professional engineer. No CS degree required.",
   keywords: [
     "software engineering apprenticeship",
     "learn software engineering",
@@ -67,11 +67,10 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  // No title, description, or address here: every page shares these settings,
+  // and Next.js fills the share title and description from each page's own
+  // metadata only when they are left out.
   openGraph: {
-    title: "Forgeng: a software engineering apprenticeship",
-    description:
-      "A fully funded, mentor-led apprenticeship with a monthly stipend while you learn software engineering. Complete real projects and get code reviews from working engineers. No CS degree required.",
-    url: "/",
     siteName: "Forgeng",
     images: [{ url: "/logo.png", alt: "Forgeng" }],
     locale: "en_US",
@@ -79,9 +78,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Forgeng: a software engineering apprenticeship",
-    description:
-      "A fully funded, mentor-led apprenticeship with a monthly stipend while you learn software engineering.",
     images: ["/logo.png"],
   },
 };
