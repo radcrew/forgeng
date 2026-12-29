@@ -1,4 +1,4 @@
-import { Footer, Header } from "@components/landing";
+import { Container } from "@components/site/ui";
 
 interface LegalPageProps {
   title: string;
@@ -8,36 +8,20 @@ interface LegalPageProps {
   children: React.ReactNode;
 }
 
-export function LegalPage({
-  title,
-  lastUpdated,
-  intro,
-  children,
-}: LegalPageProps) {
+/** A legal document inside the public site's frame, which adds the header and footer. */
+export function LegalPage({ title, lastUpdated, intro, children }: LegalPageProps) {
   return (
-    <div className="min-h-screen bg-background flex flex-col text-foreground">
-      <Header />
+    <Container className="py-16 sm:py-20">
+      <article className="mx-auto max-w-3xl">
+        <header className="mb-12 space-y-3">
+          <h1 className="u-display text-4xl text-ink md:text-5xl">{title}</h1>
+          <p className="text-sm text-graphite">Last updated {lastUpdated}</p>
+          {intro ? <p className="leading-relaxed text-graphite">{intro}</p> : null}
+        </header>
 
-      <main className="flex-1 px-6 py-16">
-        <article className="max-w-3xl mx-auto">
-          <header className="space-y-3 mb-12">
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-              {title}
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Last updated {lastUpdated}
-            </p>
-            {intro ? (
-              <p className="text-muted-foreground leading-relaxed">{intro}</p>
-            ) : null}
-          </header>
-
-          <div className="space-y-10">{children}</div>
-        </article>
-      </main>
-
-      <Footer />
-    </div>
+        <div className="space-y-10">{children}</div>
+      </article>
+    </Container>
   );
 }
 
@@ -49,8 +33,8 @@ interface LegalSectionProps {
 export function LegalSection({ heading, children }: LegalSectionProps) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold tracking-tight">{heading}</h2>
-      <div className="space-y-3 text-muted-foreground leading-relaxed [&_a]:text-primary-strong [&_a]:font-medium [&_a:hover]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1.5">
+      <h2 className="u-title text-xl text-ink">{heading}</h2>
+      <div className="space-y-3 leading-relaxed text-graphite [&_a]:font-medium [&_a]:text-forge-deep [&_a:hover]:underline [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6">
         {children}
       </div>
     </section>

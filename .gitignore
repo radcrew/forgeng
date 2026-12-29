@@ -153,3 +153,6 @@ backend/dist
 
 # User-uploaded files (avatars, etc.)
 backend/uploads
+
+# Local planning notes, never committed.
+plan.md
