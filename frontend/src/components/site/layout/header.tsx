@@ -48,7 +48,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="relative mx-auto max-w-[80rem]">
-        <div className="flex h-16 items-center justify-between gap-4 pr-2.5 pl-5">
+        <div className="flex h-16 items-center justify-between gap-3 pr-2.5 pl-4 sm:gap-4 sm:pl-5">
           {/* The glass is its own layer behind the bar. A blur on the bar
               itself would trap the blur of the Learn panel inside it. */}
           <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 -z-10 h-16 rounded-full bg-white/55", GLASS)} />
@@ -102,64 +102,65 @@ export function Header() {
           </div>
         </div>
 
-        {open && (
-          <nav
-            id="site-menu"
-            aria-label="Main"
-            className={cn(
-              "absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-white/70 p-3 lg:hidden",
-              GLASS,
-            )}
-          >
-            <ul>
-              {MAIN_NAV.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    className={cn(
-                      "block rounded-2xl px-4 py-3.5 text-lg font-semibold transition-colors",
-                      isActive(link.href) ? "bg-white/60 text-ink" : "text-ink hover:bg-white/40",
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                  {link.menu && (
-                    <ul className="mb-2 grid gap-0.5 pl-4 sm:grid-cols-2">
-                      {link.menu.map(({ name, href, short }) => (
-                        <li key={href}>
-                          <Link
-                            href={href}
-                            onClick={() => setOpen(false)}
-                            className="group block rounded-2xl px-4 py-2.5 transition-colors hover:bg-white/40"
-                          >
-                            <span className="block font-semibold text-ink transition-colors group-hover:text-forge-deep">
-                              {name}
-                            </span>
-                            <span className="block text-sm text-ink/70">{short}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+        {/* Always in the page, so the menu button's aria-controls points to
+            it. `hidden` keeps it out of view and out of the tab order. */}
+        <nav
+          id="site-menu"
+          hidden={!open}
+          aria-label="Main"
+          className={cn(
+            "absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-white/70 p-3 lg:hidden",
+            GLASS,
+          )}
+        >
+          <ul>
+            {MAIN_NAV.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={cn(
+                    "block rounded-2xl px-4 py-3.5 text-lg font-semibold transition-colors",
+                    isActive(link.href) ? "bg-white/60 text-ink" : "text-ink hover:bg-white/40",
                   )}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-3 grid gap-2 border-t border-ink/10 pt-3 sm:hidden">
-              <ButtonLink href={SUPPORT_LINK.href} variant="outline" size="lg">
-                {SUPPORT_LINK.label}
-              </ButtonLink>
-            </div>
-            <Link
-              href={SIGN_IN_LINK.href}
-              onClick={() => setOpen(false)}
-              className="mt-2 block rounded-2xl px-4 py-3 text-center font-medium text-ink/70 transition-colors hover:bg-white/40 hover:text-ink"
-            >
-              {SIGN_IN_LINK.label}
-            </Link>
-          </nav>
-        )}
+                >
+                  {link.label}
+                </Link>
+                {link.menu && (
+                  <ul className="mb-2 grid gap-0.5 pl-4 sm:grid-cols-2">
+                    {link.menu.map(({ name, href, short }) => (
+                      <li key={href}>
+                        <Link
+                          href={href}
+                          onClick={() => setOpen(false)}
+                          className="group block rounded-2xl px-4 py-2.5 transition-colors hover:bg-white/40"
+                        >
+                          <span className="block font-semibold text-ink transition-colors group-hover:text-forge-deep">
+                            {name}
+                          </span>
+                          <span className="block text-sm text-ink/70">{short}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 grid gap-2 border-t border-ink/10 pt-3 sm:hidden">
+            <ButtonLink href={SUPPORT_LINK.href} variant="outline" size="lg">
+              {SUPPORT_LINK.label}
+            </ButtonLink>
+          </div>
+          <Link
+            href={SIGN_IN_LINK.href}
+            onClick={() => setOpen(false)}
+            className="mt-2 block rounded-2xl px-4 py-3 text-center font-medium text-ink/70 transition-colors hover:bg-white/40 hover:text-ink"
+          >
+            {SIGN_IN_LINK.label}
+          </Link>
+        </nav>
       </div>
     </header>
   );
