@@ -25,16 +25,16 @@ export const FAQ_TOPICS: QuestionTopic[] = [
       },
       {
         question: "How do you choose students?",
-        answer: "A RadCrew engineer reads every application. If yours stands out, we send a short task and then have a conversation with you. You hear back within a week.",
+        answer: "A RadCrew engineer reviews every profile and video. We choose for potential and drive, and we send you the decision by email.",
         top: true,
       },
       {
         question: "How long does it take to apply?",
-        answer: "About ten minutes, and it is free. The Guides page walks you through every step.",
+        answer: "About ten minutes, and it is free. You fill in a short profile and record a video of up to one minute. The Guides page walks you through every step.",
       },
       {
         question: "What happens if I am not selected?",
-        answer: "You get honest feedback either way, so you know what to work on. You can apply again for a later cohort.",
+        answer: "We tell you by email. Keep building and learning in the meantime: the Learn and Guides pages are open to everyone.",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const FAQ_TOPICS: QuestionTopic[] = [
       },
       {
         question: "Can I give back later?",
-        answer: "Yes, and many graduates want to. You can fund a seat, mentor a cohort, or help choose the next students.",
+        answer: "Yes. Graduates will be able to fund a seat, mentor a cohort, or help choose the next students.",
       },
     ],
   },

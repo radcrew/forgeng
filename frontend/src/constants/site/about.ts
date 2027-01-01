@@ -18,7 +18,7 @@ export const ABOUT_STORIES: AboutStory[] = [
   {
     eyebrow: "What we believe",
     title: "Talent is everywhere. The chance to learn is not.",
-    text: "Many graduates have the drive to become great engineers, but they cannot pay for training or find a first role. We think that is a waste of talent, for them and for the industry.",
+    text: "Many people have the drive to become great engineers, but they cannot pay for training or find a first role. We think that is a waste of talent, for them and for the industry.",
     photo: PHOTOS.whiteboardSession,
     side: "left",
     focus: "object-[50%_40%]",
@@ -26,7 +26,7 @@ export const ABOUT_STORIES: AboutStory[] = [
   {
     eyebrow: "Our mission",
     title: "We forge job-ready engineers, at no cost to them.",
-    text: "We choose graduates with potential, cover their training and give them a monthly stipend, and give them real work reviewed by working engineers, until they are ready for their first job.",
+    text: "We choose people with potential, cover their training and give them a monthly stipend, and give them real work reviewed by working engineers, until they are ready for their first job.",
     photo: PHOTOS.chalkboardPlanning,
     side: "right",
     focus: "object-[50%_35%]",

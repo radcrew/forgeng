@@ -92,7 +92,7 @@ export function Outcomes() {
               Forged here. <Accent>Trusted everywhere.</Accent>
             </>
           }
-          intro="Graduates leave with shipped work, senior references, and recognized certifications. Some of them come back to forge the next cohort."
+          intro="Graduates leave with shipped work, senior references, and recognized certifications. Then they can come back to forge the next cohort."
         />
 
         <dl className="mt-14 grid gap-4 sm:gap-5 xl:grid-cols-2">
