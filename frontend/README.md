@@ -48,7 +48,11 @@ Sign in at `/sign-in` with an email that exists in the database (run
 | ------------------------- | --------------------------------------------- |
 | `/`                       | Public site home page                         |
 | `/program`, `/learn`, `/guides`, `/faq`, `/about` | Public site pages (`app/(site)`) |
-| `/learn/roles/[slug]`, `/learn/skills/[slug]` | A page for every role and skill |
+| `/learn/roles`, `/learn/roles/[slug]`, `/learn/skills/[slug]` | The roles page, and a page for every role and skill |
+| `/learn/job-hunting`, `/learn/freelancing`, `/learn/team-practices`, `/learn/mindset` | One guide page each |
+| `/support`, `/contact`    | Ways to help, and how to reach the team       |
+| `/privacy`, `/terms`      | Legal pages                                   |
+| `/design-system`          | The site's design system (not indexed)        |
 | `/apply`                  | 3-step application form → `POST /api/applications` |
 | `/sign-in`, `/sign-up`    | Email sign-in (dev header auth → `/account/me`) |
 | `/student`                | Student dashboard                             |

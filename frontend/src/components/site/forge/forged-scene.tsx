@@ -8,7 +8,9 @@ import type { ForgedEngine } from "./forged-engine";
 /**
  * The see-through canvas the forged objects are drawn on. It covers the
  * screen above the page and below the header, and it lets every click pass
- * through. three.js loads only in the browser, after the page is ready.
+ * through. three.js loads only in the browser, after the page is ready, and
+ * only on screens wide enough to show the objects. Below the `md` width every
+ * object is hidden, so phones never download it or run its drawing loop.
  */
 export function ForgedScene() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -17,13 +19,22 @@ export function ForgedScene() {
 
   useEffect(() => {
     let cancelled = false;
-    void import("./forged-engine").then(({ createForgedEngine }) => {
-      if (cancelled || !canvas.current) return;
-      engine.current = createForgedEngine(canvas.current);
-      engine.current?.scan();
-    });
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const start = () => {
+      if (!wide.matches) return;
+      wide.removeEventListener("change", start);
+      void import("./forged-engine").then(({ createForgedEngine }) => {
+        if (cancelled || !canvas.current) return;
+        engine.current = createForgedEngine(canvas.current);
+        engine.current?.scan();
+      });
+    };
+    // A window that starts narrow loads the engine once it is widened.
+    wide.addEventListener("change", start);
+    start();
     return () => {
       cancelled = true;
+      wide.removeEventListener("change", start);
       engine.current?.destroy();
       engine.current = null;
     };

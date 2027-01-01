@@ -84,7 +84,7 @@ export function Help() {
                   Pull the next <Accent>engineer</Accent> up.
                 </>
               }
-              intro="Students never pay tuition. Supporters make that possible, and every seat you fund is one more graduate who does not have to climb alone."
+              intro="Students never pay tuition. Supporters make that possible, and every seat you fund is one more student who does not have to climb alone."
             />
 
             <div className="mt-10">
